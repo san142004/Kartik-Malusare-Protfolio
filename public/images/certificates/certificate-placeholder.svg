@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600" role="img" aria-labelledby="title desc">
+  <title id="title">Certificate placeholder</title>
+  <desc id="desc">A neutral placeholder illustration for an illustrative or unverified certification.</desc>
+  <rect width="960" height="600" fill="#F3EBDD"/>
+  <rect x="70" y="55" width="820" height="490" rx="12" fill="#FBF8F3" stroke="#D9D2C6" stroke-width="8"/>
+  <circle cx="480" cy="210" r="72" fill="#087F73"/>
+  <path d="M480 150l18 36 40 6-29 28 7 40-36-19-36 19 7-40-29-28 40-6z" fill="#16B8A6"/>
+  <text x="480" y="355" text-anchor="middle" fill="#101C2C" font-family="sans-serif" font-size="42" font-weight="700">DEMO CERTIFICATE</text>
+  <text x="480" y="405" text-anchor="middle" fill="#475569" font-family="sans-serif" font-size="24">Illustrative placeholder only</text>
+  <line x1="260" y1="460" x2="700" y2="460" stroke="#D9D2C6" stroke-width="6"/>
+</svg>

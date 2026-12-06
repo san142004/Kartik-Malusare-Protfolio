@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="640" viewBox="0 0 640 640" role="img" aria-labelledby="title desc">
+  <title id="title">Demo profile placeholder</title>
+  <desc id="desc">A simple abstract profile placeholder marked as demo content.</desc>
+  <rect width="640" height="640" fill="#101C2C"/>
+  <circle cx="320" cy="235" r="112" fill="#16B8A6"/>
+  <path d="M112 640c24-154 112-236 208-236s184 82 208 236H112z" fill="#F3EBDD"/>
+  <text x="320" y="590" text-anchor="middle" fill="#101C2C" font-family="sans-serif" font-size="28" font-weight="700">DEMO PROFILE</text>
+</svg>

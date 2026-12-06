@@ -1,0 +1,26 @@
+export const education = [
+  {
+    id: 'demo-degree',
+    qualification: "Bachelor's Degree",
+    institution: 'Demo University',
+    specialization: '',
+    startDate: '',
+    endDate: '',
+    passingYear: '',
+    description: 'Academic qualification details pending.',
+    coursework: [],
+    isDemo: true,
+  },
+  {
+    id: 'demo-course',
+    qualification: 'Digital Marketing Course',
+    institution: 'Demo Training Institute',
+    specialization: '',
+    startDate: '',
+    endDate: '',
+    passingYear: '',
+    description: 'Professional training details pending.',
+    coursework: [],
+    isDemo: true,
+  },
+]
