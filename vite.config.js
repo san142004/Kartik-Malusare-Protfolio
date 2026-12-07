@@ -74,7 +74,7 @@ function pagesCaseStudyEntries() {
 }
 
 export default defineConfig(({ mode }) => ({
-  base: mode === "pages" ? "/Kartik-Malusare-Protfolio/" : "/",
+  base: mode === "/Kartik-Malusare-Protfolio/",
 
   plugins: [react(), tailwindcss(), preloadCriticalFonts(), mode === "pages" && pagesCaseStudyEntries()],
 
