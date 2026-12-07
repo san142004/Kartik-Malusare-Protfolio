@@ -1,99 +1,76 @@
-import { useLayoutEffect, useRef } from 'react'
-import gsap from 'gsap'
-import { Mail, MapPin, Phone, Download } from 'lucide-react'
+import { ArrowUpRight, Download, Mail, MapPin, Phone } from 'lucide-react'
 import Container from '../ui/Container.jsx'
-import SectionHeading from '../ui/SectionHeading.jsx'
 import SocialLinks from '../ui/SocialLinks.jsx'
+import PremiumIcon from '../ui/PremiumIcon.jsx'
 import Button from '../ui/Button.jsx'
+import { ContactOrbit } from '../graphics/ClosingGraphics.jsx'
 import { profile } from '../../data/profile.js'
-import { isSafeUrl } from '../../utils/urls.js'
+import { emailHref, getSocialLinks, isLocalPdfPath, phoneHref } from '../../utils/urls.js'
+import useSectionTimeline, { sectionMotion } from '../../hooks/useSectionTimeline.js'
+import useReducedMotion from '../../hooks/useReducedMotion.js'
+import useSectionSpotlight from '../../hooks/useSectionSpotlight.js'
 
+function animateContact(timeline, select) {
+  timeline
+    .from(select('.contact-title'), sectionMotion.heading, 0)
+    .from(select('.contact-orbit'), { opacity: 0, scale: 0.98, duration: 0.55 }, 0.08)
+    .from(select('.contact-panel'), { ...sectionMotion.item, y: 5 }, 0.12)
+}
 
-function Contact() {
-  const rootRef = useRef(null)
-
-  useLayoutEffect(() => {
-    const element = rootRef.current
-    if (!element || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
-    const context = gsap.context(() => {
-      gsap.from('[data-contact-reveal]', {
-        opacity: 0,
-        y: 12,
-        duration: 0.5,
-        stagger: 0.06,
-        ease: 'power2.out',
-        scrollTrigger: { trigger: element, start: 'top 78%', once: true },
-      })
-    }, element)
-    return () => context.revert()
-  }, [])
-
-  const resumeAvailable = typeof profile.resumePath === 'string' && profile.resumePath.startsWith('/resume/')
-  const validEmail = typeof profile.email === 'string' && /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(profile.email)
-  const validPhone = typeof profile.phone === 'string' && /^tel:[+\d()[\]\s-]+$/i.test(profile.phone)
-  const socialLinks = Object.fromEntries(
-    Object.entries(profile.socialLinks || {}).filter(([, url]) => isSafeUrl(url)),
+function ContactRow({ icon, label, value, href }) {
+  const content = (
+    <>
+      <PremiumIcon icon={icon} size="sm" tone="dark" iconSize={17} />
+      <span><span className="closing-label">{label}</span><span>{value}</span></span>
+      {href && <ArrowUpRight size={19} aria-hidden="true" />}
+    </>
   )
-  const hasContact = validEmail || validPhone || profile.location || Object.keys(socialLinks).length > 0
+  return href ? <a href={href} className="contact-row">{content}</a> : <p className="contact-row">{content}</p>
+}
+
+export default function Contact({ content = profile }) {
+  const ref = useSectionTimeline(animateContact)
+  const reduced = useReducedMotion()
+  useSectionSpotlight(ref, reduced, 'contact')
+
+  const email = emailHref(content.email)
+  const phone = phoneHref(content.phone)
+  const hasAddress = email || phone || content.location
+  const hasSocials = getSocialLinks(content.socialLinks).length > 0
+  const resume = isLocalPdfPath(content.resumePath)
 
   return (
-    <section
-      ref={rootRef}
-      id="contact"
-      className="scroll-mt-20 bg-ivory py-16 text-primary sm:py-20 lg:py-24"
-      aria-labelledby="contact-heading"
-    >
-      <Container>
-        <div className="grid gap-10 lg:grid-cols-[1fr_0.75fr] lg:items-start">
-          <div data-contact-reveal>
-            <SectionHeading
-              id="contact-heading"
-              eyebrow="08 / CONTACT"
-              title="Let's Connect"
-              description="Open to professional conversations, knowledge sharing, and meaningful connections."
-            />
-          </div>
-
-          <div data-contact-reveal className="rounded-md border border-border-light bg-surface-light p-5 sm:p-6">
-            {hasContact ? (
-              <address className="not-italic">
-                {validEmail && (
-                  <a href={`mailto:${profile.email}`} className="flex min-h-12 items-center gap-3 border-b border-border-light text-sm font-bold text-accent-dark focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-accent-dark">
-                    <Mail size={18} aria-hidden="true" /> {profile.email}
-                  </a>
-                )}
-                {validPhone && (
-                  <a href={profile.phone} className="flex min-h-12 items-center gap-3 border-b border-border-light text-sm font-bold text-accent-dark focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-accent-dark">
-                    <Phone size={18} aria-hidden="true" /> {profile.phone.replace('tel:', '')}
-                  </a>
-                )}
-                {profile.location && (
-                  <p className="flex min-h-12 items-center gap-3 text-sm text-body-dark">
-                    <MapPin size={18} className="text-accent-dark" aria-hidden="true" /> {profile.location}
-                  </p>
-                )}
-              </address>
-            ) : (
-              <p className="text-sm leading-6 text-body-dark">Development demo: approved professional contact information has not been provided yet.</p>
-            )}
-
-            {Object.keys(socialLinks).length > 0 && <SocialLinks links={socialLinks} className="mt-5" />}
-            {resumeAvailable && (
-              <Button
-                href={profile.resumePath}
-                download
-                variant="outline"
-                leadingIcon={<Download size={18} aria-hidden="true" />}
-                className="mt-6"
-              >
-                Download CV
-              </Button>
-            )}
-          </div>
+    <section ref={ref} id="contact" className="closing-contact" aria-labelledby="contact-heading">
+      <div aria-hidden="true" className="contact-field">
+        <ContactOrbit />
+        <div className="contact-field__spotlight" />
+      </div>
+      <Container className="contact-layout">
+        <div className="contact-intro">
+          <p className="closing-label contact-kicker"><span>08</span> Professional connections</p>
+          <h2 id="contact-heading" className="contact-title">Let's <span>Connect</span></h2>
+          <p className="contact-intro__description">Open to professional conversations, knowledge sharing, and meaningful connections.</p>
+        </div>
+        <div className="contact-panel">
+          {hasAddress && (
+            <address>
+              {email && <ContactRow icon={Mail} label="Email" value={content.email} href={email} />}
+              {phone && <ContactRow icon={Phone} label="Phone" value={content.phone.replace(/^tel:/i, '')} href={phone} />}
+              {content.location && <ContactRow icon={MapPin} label="Location" value={content.location} />}
+            </address>
+          )}
+          {!hasAddress && !hasSocials && (
+            <p className="contact-panel__notice">Development demo: approved professional contact information has not been provided yet.</p>
+          )}
+          <SocialLinks links={content.socialLinks} className="contact-panel__socials" />
+          {resume && (
+            <Button href={content.resumePath} download variant="outline" className="button--on-dark contact-panel__resume"
+              leadingIcon={<Download size={18} aria-hidden="true" />}>
+              Download CV
+            </Button>
+          )}
         </div>
       </Container>
     </section>
   )
 }
-
-export default Contact

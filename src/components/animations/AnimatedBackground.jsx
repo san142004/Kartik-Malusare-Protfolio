@@ -1,15 +1,9 @@
-import useReducedMotion from '../../hooks/useReducedMotion.js'
-
-function AnimatedBackground() {
-  const reducedMotion = useReducedMotion()
-
+﻿function AnimatedBackground() {
   return (
-    <div
-      className={`hero-animated-background pointer-events-none absolute inset-0 -z-10 ${reducedMotion ? 'motion-disabled' : ''}`}
-      aria-hidden="true"
-    >
-      <span className="hero-teal-glow" />
-      <span className="hero-grid" />
+    <div className="hero-animated-background" aria-hidden="true">
+      <div className="hero-light" data-hero-light />
+      <div className="hero-grid" />
+      <div className="hero-spotlight" />
     </div>
   )
 }

@@ -1,20 +1,26 @@
-import { projects } from '../../data/projects.js'
+﻿import { projects } from '../../data/projects.js'
+import Container from '../ui/Container.jsx'
 import ProjectCard from './ProjectCard.jsx'
 
-function RelatedProjects({ current }) {
-  const matching = projects.filter((project) => project.id !== current.id && project.category === current.category)
-  const others = projects.filter((project) => project.id !== current.id && project.category !== current.category)
-  const related = [...matching, ...others].slice(0, 2)
+function RelatedProjects({ current, items = projects }) {
+  const alternatives = items.filter(({ id }) => id !== current.id)
+  const related = [
+    ...alternatives.filter(({ category }) => category === current.category),
+    ...alternatives.filter(({ category }) => category !== current.category),
+  ].slice(0, 2)
   if (!related.length) return null
 
   return (
-    <section className="bg-primary py-16 text-white sm:py-20" aria-labelledby="related-heading">
-      <div className="mx-auto max-w-[1280px] px-5 sm:px-8 lg:px-10">
-        <h2 id="related-heading" className="font-heading text-3xl font-bold">Related Projects</h2>
-        <div className="mt-8 grid gap-5 md:grid-cols-2">
-          {related.map((project) => <ProjectCard key={project.id} project={project} related />)}
+    <section className="case-related" aria-labelledby="related-heading">
+      <Container>
+        <h2 id="related-heading">Next Project</h2>
+        <div className="case-related__grid">
+          {related.map((project, index) => (
+            <ProjectCard key={project.id} project={project}
+              number={String(items.indexOf(project) + 1).padStart(2, '0')} variant={index === 0 ? 'next' : 'related'} />
+          ))}
         </div>
-      </div>
+      </Container>
     </section>
   )
 }

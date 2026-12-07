@@ -1,3 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="600" viewBox="0 0 960 600">
-  <rect width="960" height="600" fill="#101C2C"/><rect x="70" y="70" width="820" height="460" rx="12" fill="#FBF8F3"/><rect x="110" y="110" width="230" height="380" rx="8" fill="#D9D2C6"/><rect x="370" y="110" width="480" height="150" rx="8" fill="#16B8A6"/><rect x="370" y="290" width="224" height="200" rx="8" fill="#F3EBDD"/><rect x="626" y="290" width="224" height="200" rx="8" fill="#F3EBDD"/><path d="M400 438l58-70 46 32 70-92 62 40" fill="none" stroke="#087F73" stroke-width="12" stroke-linecap="round"/><text x="480" y="550" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-size="24" font-weight="700">DEMO ANALYTICS DASHBOARD</text>
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600" role="img" aria-labelledby="title">
+<title id="title">Illustrative performance measurement paths</title>
+<defs>
+<radialGradient id="field" cx=".62" cy=".35" r=".76"><stop stop-color="#1c2d40"/><stop offset="1" stop-color="#080f19"/></radialGradient>
+<linearGradient id="panel" x2="1" y2="1"><stop stop-color="#1c2d40"/><stop offset="1" stop-color="#16b8a6" stop-opacity=".26"/></linearGradient>
+<pattern id="grid" width="30" height="30" patternUnits="userSpaceOnUse"><path d="M30 0H0v30" fill="none" stroke="#5eead4" stroke-opacity=".12"/></pattern>
+</defs>
+<path fill="url(#field)" d="M0 0h960v600H0z"/>
+<path fill="url(#grid)" d="M0 0h960v600H0z"/>
+<path d="M42 85V42h43m790 0h43v43m0 430v43h-43m-790 0H42v-43" fill="none" stroke="#5eead4" opacity=".4"/>
+<g fill="none" stroke="#5eead4">
+<path d="M123 142h714v317H123zM123 221h714m-714 79h714m-714 79h714m-535-237v317m179-317v317m178-317v317" opacity=".24"/>
+<path d="M122 399c71 0 100-90 164-90s90 53 153 25 117-127 169-128 77 45 133 4 68-67 97-67" stroke-width="3"/>
+<path d="M122 338c65 0 115 35 168 17s88-117 144-109 96 106 147 73 148-24 257-127" stroke-dasharray="5 8" opacity=".7"/>
+<path d="M122 426h198m243 0h275M320 142v317m243-317v317" stroke-dasharray="3 7" opacity=".42"/>
+<circle cx="608" cy="206" r="38" fill="url(#panel)" opacity=".8"/>
+<circle cx="608" cy="206" r="24"/>
+<path d="M608 156v100m-50-50h100" opacity=".55"/>
+<circle cx="608" cy="206" r="5" fill="#5eead4"/><circle cx="286" cy="309" r="5" fill="#5eead4"/><circle cx="741" cy="210" r="5" fill="#5eead4"/>
+</g>
 </svg>

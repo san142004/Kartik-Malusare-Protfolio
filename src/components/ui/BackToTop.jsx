@@ -1,21 +1,17 @@
 import { ArrowUp } from 'lucide-react'
+import useMagneticInteraction from '../../hooks/useMagneticInteraction.js'
 
-function BackToTop({ className = '' }) {
-  const scrollToTop = () => {
+export default function BackToTop({ className = '' }) {
+  const ref = useMagneticInteraction()
+  const scrollToTop = (event) => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (event.detail === 0) document.querySelector('.skip-link')?.focus({ preventScroll: true })
     window.scrollTo({ top: 0, behavior: reduced ? 'auto' : 'smooth' })
   }
 
   return (
-    <button
-      type="button"
-      onClick={scrollToTop}
-      aria-label="Back to top"
-      className={`back-to-top inline-flex size-11 items-center justify-center rounded-sm border border-white/20 text-ivory transition-colors hover:border-secondary hover:text-secondary focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-secondary ${className}`}
-    >
-      <ArrowUp size={18} aria-hidden="true" />
+    <button ref={ref} data-magnetic type="button" onClick={scrollToTop} aria-label="Back to top" className={`back-to-top ${className}`}>
+      <ArrowUp size={19} aria-hidden="true" />
     </button>
   )
 }
-
-export default BackToTop

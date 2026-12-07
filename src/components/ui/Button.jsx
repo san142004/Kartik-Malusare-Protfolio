@@ -1,17 +1,17 @@
 import { forwardRef } from 'react'
 
 const sizes = {
-  sm: 'min-h-10 px-4 text-sm',
-  md: 'min-h-11 px-5 text-sm',
-  lg: 'min-h-12 px-6 text-base',
+  sm: 'button--sm',
+  md: 'button--md',
+  lg: 'button--lg',
 }
 
 const variants = {
-  primary: 'border-secondary bg-secondary text-primary hover:bg-[#34C9BA]',
-  secondary: 'border-surface-dark bg-surface-dark text-white hover:bg-primary',
-  outline: 'border-accent-dark bg-transparent text-accent-dark hover:bg-accent-dark hover:text-white',
-  ghost: 'border-transparent bg-transparent text-primary hover:bg-primary/5',
-  text: 'border-transparent bg-transparent px-1 text-accent-dark hover:text-primary',
+  primary: 'button--primary',
+  secondary: 'button--secondary',
+  outline: 'button--outline',
+  ghost: 'button--ghost',
+  text: 'button--text',
 }
 
 const Button = forwardRef(function Button(
@@ -44,7 +44,7 @@ const Button = forwardRef(function Button(
   return (
     <Component
       ref={ref}
-      className={`inline-flex items-center justify-center gap-2 rounded-sm border font-semibold transition-colors focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-accent-dark focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-55 ${sizes[size]} ${variants[variant]} ${
+      className={`button focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-accent-dark focus-visible:ring-offset-2 ${sizes[size]} ${variants[variant]} ${
         fullWidth ? 'w-full' : ''
       } ${className}`}
       {...interactionProps}
@@ -56,9 +56,9 @@ const Button = forwardRef(function Button(
           aria-hidden="true"
         />
       )}
-      {!loading && leadingIcon}
-      <span>{loading ? 'Loading...' : children}</span>
-      {!loading && trailingIcon}
+      {!loading && leadingIcon && <span className="button__icon button__icon--leading">{leadingIcon}</span>}
+      <span className="button__label">{loading ? 'Loading...' : children}</span>
+      {!loading && trailingIcon && <span className="button__icon button__icon--trailing">{trailingIcon}</span>}
     </Component>
   )
 })

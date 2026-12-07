@@ -33,9 +33,9 @@ describe('Expertise section', () => {
 describe('Tools section', () => {
   it('renders tool names, categories, and placeholder logos', () => {
     render(<Tools />)
-    expect(screen.getByRole('heading', { level: 2, name: 'My Digital Toolkit' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'My Digital Ecosystem' })).toBeInTheDocument()
     tools.forEach((tool) => {
-      expect(screen.getByRole('heading', { level: 3, name: tool.name })).toBeInTheDocument()
+      expect(screen.getByRole('heading', { level: 4, name: tool.name })).toBeInTheDocument()
       expect(screen.getAllByText(tool.category).length).toBeGreaterThan(0)
     })
   })

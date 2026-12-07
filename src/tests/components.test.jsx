@@ -1,3 +1,4 @@
+import { profile } from '../data/profile.js'
 import { render, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
@@ -72,7 +73,7 @@ describe('Layout and content components', () => {
         }}
       />,
     )
-    expect(screen.getByRole('link', { name: 'Visit linkedin profile' })).toHaveAttribute('rel', 'noopener noreferrer')
+    expect(screen.getByRole('link', { name: 'Visit LinkedIn profile' })).toHaveAttribute('rel', 'noopener noreferrer')
     expect(screen.getByRole('link', { name: 'Send email' })).not.toHaveAttribute('target')
   })
 
@@ -101,7 +102,7 @@ describe('NotFound', () => {
           <App />
         </MemoryRouter>,
       )
-      expect(screen.getByRole('heading', { name: "Hello, I'm Demo Marketer." })).toBeInTheDocument()
+      expect(screen.getByRole('heading', { level: 1, name: profile.heroHeadline })).toBeInTheDocument()
     })
 
     it('renders the custom 404 for unknown paths', () => {

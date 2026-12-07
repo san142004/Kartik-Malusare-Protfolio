@@ -47,3 +47,12 @@ Automated axe scans do not constitute formal WCAG conformance. Screen-reader tes
 ## Accessibility
 
 The end-to-end suite uses axe-core through `@axe-core/playwright` against relevant WCAG A/AA tags. Automated results do not replace manual keyboard, screen-reader, zoom, or reflow review.
+
+## Phase 6B.6 Executed Results
+
+- ESLint passed; Vitest passed all 106 tests.
+- Production build passed; full and production-only `npm audit` each reported zero vulnerabilities.
+- Playwright ran serially across Chromium, Firefox, and WebKit: 70 passed, with two intentional screenshot-only skips.
+- The eight-width matrix (320px through 1920px) passed, including 320px single-column and 375px two-column Expertise layouts.
+- Automated axe scans, route transitions/interruption, reduced-motion handling, pointer cleanup, and fixed project-link hitboxes passed.
+- Screen-reader verification remains open; no new Lighthouse run was performed for this phase.

@@ -1,93 +1,68 @@
-import { useEffect, useRef } from 'react'
-import { X } from 'lucide-react'
+import { useId, useLayoutEffect, useRef } from 'react'
+import { Download, ExternalLink, X } from 'lucide-react'
+import CertificatePreview from './CertificatePreview.jsx'
+import { isLocalPdfPath } from '../../utils/urls.js'
 
-function isSafeHttpUrl(value) {
-  if (!value) return false
-  try {
-    const url = new URL(value)
-    return url.protocol === 'https:' || url.protocol === 'http:'
-  } catch {
-    return false
-  }
-}
-
-function CertificateModal({ certificate, open, onClose }) {
+export default function CertificateModal({ certificate, credentialUrl, triggerRef, onClose }) {
   const dialogRef = useRef(null)
+  const closeRef = useRef(null)
+  const titleId = useId()
+  const pdf = !certificate.isDemo && isLocalPdfPath(certificate.pdfPath) ? certificate.pdfPath : ''
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const dialog = dialogRef.current
-    if (!open || !dialog) return undefined
-
-    if (typeof dialog.showModal === 'function') dialog.showModal()
-    dialog.querySelector('button')?.focus()
+    const trigger = triggerRef.current
     const previousOverflow = document.body.style.overflow
+    dialog.showModal()
     document.body.style.overflow = 'hidden'
+    closeRef.current?.focus({ preventScroll: true })
 
-    const handleCancel = (event) => {
+    return () => {
+      if (dialog.open) dialog.close()
+      document.body.style.overflow = previousOverflow
+      if (trigger?.isConnected) trigger.focus({ preventScroll: true })
+    }
+  }, [triggerRef])
+
+  function handleKeyDown(event) {
+    if (event.key === 'Escape') {
       event.preventDefault()
       onClose()
     }
-    const handleKeyDown = (event) => {
-      if (event.key === 'Escape') {
-        event.preventDefault()
-        onClose()
-      }
+    if (event.key !== 'Tab') return
+    const controls = event.currentTarget.querySelectorAll('button, a[href]')
+    const first = controls[0]
+    const last = controls[controls.length - 1]
+    if (event.shiftKey && document.activeElement === first) {
+      event.preventDefault()
+      last.focus()
+    } else if (!event.shiftKey && document.activeElement === last) {
+      event.preventDefault()
+      first.focus()
     }
-    dialog.addEventListener('cancel', handleCancel)
-    document.addEventListener('keydown', handleKeyDown)
-
-    return () => {
-      dialog.removeEventListener('cancel', handleCancel)
-      document.removeEventListener('keydown', handleKeyDown)
-      document.body.style.overflow = previousOverflow
-      if (dialog.open) dialog.close()
-    }
-  }, [open, onClose])
-
-  if (!certificate) return null
+  }
 
   return (
-    <dialog
-      ref={dialogRef}
-      aria-labelledby="certificate-modal-title"
-      className="m-auto max-h-[calc(100vh-2rem)] w-[calc(100%-2rem)] max-w-4xl rounded-md border border-border-light bg-surface-light p-0 text-primary backdrop:bg-primary/80"
-    >
-      <div className="flex items-center justify-between border-b border-border-light px-5 py-4">
-        <h2 id="certificate-modal-title" className="font-heading text-lg font-bold">{certificate.title}</h2>
-        <button
-          type="button"
-          aria-label="Close certificate preview"
-          onClick={onClose}
-          className="inline-flex size-11 items-center justify-center rounded-sm text-primary focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-accent-dark"
-        >
-          <X size={20} aria-hidden="true" />
+    <dialog ref={dialogRef} aria-labelledby={titleId} className="credential-dialog" onKeyDown={handleKeyDown}
+      onCancel={(event) => { event.preventDefault(); onClose() }}>
+      <header className="credential-dialog__header">
+        <div>
+          {(certificate.isDemo || certificate.issuer) && <p className="closing-label">{certificate.isDemo ? 'Illustrative demo' : certificate.issuer}</p>}
+          <h2 id={titleId}>{certificate.title}</h2>
+        </div>
+        <button ref={closeRef} type="button" aria-label="Close certificate preview" onClick={onClose}>
+          <X size={22} aria-hidden="true" />
         </button>
-      </div>
-      <div className="p-5">
-        {certificate.image ? (
-          <img
-            src={certificate.image}
-            alt={certificate.imageAlt || ''}
-            width="960"
-            height="600"
-            className="aspect-[16/10] w-full rounded-md border border-border-light object-contain"
-          />
-        ) : (
-          <p className="rounded-md border border-border-light p-6 text-sm text-body-dark">Certificate preview unavailable.</p>
-        )}
-        {isSafeHttpUrl(certificate.credentialUrl) && (
-          <a
-            href={certificate.credentialUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="mt-5 inline-flex min-h-11 items-center rounded-sm border border-accent-dark px-4 py-2 text-sm font-bold text-accent-dark focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-accent-dark"
-          >
-            Verify Credential
-          </a>
+      </header>
+      <div className="credential-dialog__body">
+        <CertificatePreview certificate={certificate} eager />
+        {(credentialUrl || pdf) && (
+          <div className="credential-dialog__actions">
+            {credentialUrl && <a className="closing-text-link" href={credentialUrl} target="_blank" rel="noopener noreferrer">Verify Credential <ExternalLink size={15} aria-hidden="true" /></a>}
+            {pdf && <a className="closing-text-link" href={pdf} download>Download certificate PDF <Download size={15} aria-hidden="true" /></a>}
+          </div>
         )}
       </div>
     </dialog>
   )
 }
-
-export default CertificateModal

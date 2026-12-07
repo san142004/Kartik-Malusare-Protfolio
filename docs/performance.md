@@ -74,3 +74,15 @@ Desktop Lighthouse homepage:
 The mobile homepage did not reach the 90 performance target. Preloading the profile asset improved LCP from 2.6s to 2.2s. TBT remained dominated by initial JavaScript work and GSAP initialization in the current architecture. The SEO score is intentionally reduced by demo noindex directives.
 
 Reports are stored under `reports/performance/`.
+
+## Phase 6B.6 Build Output
+
+The final Phase 6B.6 production build produced 801,181 bytes across `dist`. Vite reported:
+
+| Asset | Raw | Gzip |
+| --- | ---: | ---: |
+| Initial JavaScript | 469.07 kB | 153.84 kB |
+| CSS | 84.50 kB | 16.95 kB |
+| Lazy case-study JavaScript | 6.19 kB | 2.39 kB |
+
+Compared with the Phase 6B.5 output (799,279 bytes), the total build grew by 1,902 bytes (0.24%). No Lighthouse run was repeated for this motion and layout polish; the existing Phase 7 and Phase 6B measurements above remain unchanged.

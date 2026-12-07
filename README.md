@@ -43,6 +43,18 @@ The website will present skills, experience, projects, case studies, certificati
 
 **Phase 7 - Responsive, Accessibility, Performance, and SEO: Completed**
 
+**Phase 6B.1 - Premium Creative Design System and Navigation: Implemented**
+
+**Phase 6B.2 - Cinematic Hero Experience: Completed**
+
+**Phase 6B.3 - Editorial About, Expertise Bento Grid, and Tools Ecosystem: Completed**
+
+**Phase 6B.4 - Professional Journey, Selected Work, and Editorial Case Studies: Completed**
+
+**Phase 6B.5 - Credential Gallery, Editorial Education, Cinematic Contact, and Signature Footer: Completed**
+
+**Phase 6B.6 - Advanced Motion, Transitions, and Final Creative Polish: Completed**
+
 Phase 8 and Phase 9 are pending.
 
 ## Documentation
@@ -77,6 +89,8 @@ npm run preview
 The development server uses port 5173. The preview server uses port 4173.
 
 Open `http://localhost:5173/dev/design-system` only during development.
+
+See the [Phase 6B redesign](docs/phase-6b-redesign.md) for implementation details, verification, and screenshot comparisons. Phase 7R remains pending and was not part of Phase 6B.6.
 
 ## Deployment Plan
 

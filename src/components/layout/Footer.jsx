@@ -1,40 +1,46 @@
+import { ArrowUpRight } from 'lucide-react'
 import { Link, useLocation } from 'react-router-dom'
 import Container from '../ui/Container.jsx'
 import SocialLinks from '../ui/SocialLinks.jsx'
 import BackToTop from '../ui/BackToTop.jsx'
+import Monogram from '../ui/Monogram.jsx'
 import { profile } from '../../data/profile.js'
 import { navigation } from '../../data/navigation.js'
+import useSectionTimeline, { sectionMotion } from '../../hooks/useSectionTimeline.js'
 
-function Footer() {
+function animateFooter(timeline, select) {
+  timeline
+    .from(select('.signature-footer__identity'), sectionMotion.heading, 0)
+    .from(select('.signature-footer__rule'), { scaleX: 0, duration: 0.54 }, 0.06)
+    .from(select('.signature-footer__wordmark'), { opacity: 0, y: 10, duration: 0.55 }, 0.12)
+}
+
+export default function Footer({ content = profile }) {
   const location = useLocation()
+  const ref = useSectionTimeline(animateFooter)
   const year = new Date().getFullYear()
   const availableItems = navigation.filter((item) => item.available)
 
   return (
-    <footer className="bg-primary py-12 text-ivory">
+    <footer ref={ref} className="signature-footer">
       <Container>
-        <div className="grid gap-10 md:grid-cols-[1fr_auto] md:items-start">
-          <div className="max-w-md">
-            <Link to="/#home" className="font-heading text-2xl font-bold text-white focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-secondary">
-              {profile.initials}<span className="text-secondary">.</span>
+        <div className="signature-footer__rule" aria-hidden="true" />
+        <div className="signature-footer__layout">
+          <div className="signature-footer__identity">
+            <Link to="/#home" className="signature-footer__brand">
+              <Monogram initials={content.initials} name={content.name} decorative={false} />
+              <span>{content.name}</span>
             </Link>
-            <p className="mt-4 text-sm font-semibold text-ivory">{profile.name}</p>
-            <p className="mt-2 text-sm text-muted">{profile.designation}</p>
-            {Object.keys(profile.socialLinks || {}).length > 0 && (
-              <SocialLinks links={profile.socialLinks} className="mt-5 text-white" />
-            )}
+            {content.designation && <p>{content.designation}</p>}
+            <SocialLinks links={content.socialLinks} />
           </div>
-
           <nav aria-label="Footer navigation">
-            <p className="mb-4 text-xs font-bold uppercase tracking-[0.18em] text-secondary">Quick navigation</p>
-            <ul className="grid grid-cols-2 gap-x-8 gap-y-3">
+            <p className="closing-label">Explore the portfolio</p>
+            <ul className="signature-footer__nav">
               {availableItems.map((item) => (
                 <li key={item.id}>
-                  <Link
-                    to={location.pathname === '/' ? item.href : `/${item.href}`}
-                    className="inline-flex min-h-11 items-center text-sm text-ivory hover:text-secondary focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-secondary"
-                  >
-                    {item.label}
+                  <Link to={location.pathname === '/' ? item.href : `/${item.href}`}>
+                    <span>{item.label}</span><ArrowUpRight size={14} aria-hidden="true" />
                   </Link>
                 </li>
               ))}
@@ -42,13 +48,13 @@ function Footer() {
           </nav>
         </div>
 
-        <div className="mt-10 flex items-center justify-between border-t border-white/10 pt-6">
-          <p className="text-xs text-muted">© {year} {profile.name}. All rights reserved.</p>
+        <div className="signature-footer__wordmark" aria-hidden="true">{content.name}</div>
+
+        <div className="signature-footer__base">
+          <p>© {year} {content.name}. All rights reserved.</p>
           <BackToTop />
         </div>
       </Container>
     </footer>
   )
 }
-
-export default Footer

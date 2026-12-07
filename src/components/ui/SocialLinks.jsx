@@ -1,32 +1,26 @@
-import { Linkedin, Instagram, Mail } from 'lucide-react'
-import { isSafeUrl } from '../../utils/urls.js'
+﻿import { Globe, Instagram, Linkedin, Mail } from 'lucide-react'
+import { getSocialLinks } from '../../utils/urls.js'
 
-const platformIcons = {
-  linkedin: Linkedin,
-  instagram: Instagram,
-  email: Mail,
-}
+const platformDetails = new Map([
+  ['linkedin', { icon: Linkedin, label: 'LinkedIn' }],
+  ['instagram', { icon: Instagram, label: 'Instagram' }],
+  ['email', { icon: Mail, label: 'Email' }],
+])
 
-function SocialLinks({ links = {}, size = 20, className = '' }) {
-  const items = Object.entries(links).filter(([, value]) => isSafeUrl(value))
+function SocialLinks({ links, size = 20, className = '' }) {
+  const items = getSocialLinks(links)
+  if (!items.length) return null
 
   return (
-    <div className={`flex flex-wrap gap-3 ${className}`} aria-label="Professional profiles">
-      {items.map(([platform, url]) => {
-        const Icon = platformIcons[platform]
-        if (!Icon) return null
-        const external = !url.startsWith('mailto:')
-
+    <div className={`professional-links ${className}`} role="group" aria-label="Professional profiles">
+      {items.map(({ platform, href }) => {
+        const details = platformDetails.get(platform)
+        const Icon = details?.icon ?? Globe
+        const label = details?.label ?? platform.replace(/[-_]/g, ' ')
+        const isEmail = platform === 'email'
         return (
-          <a
-            key={platform}
-            href={url}
-            aria-label={platform === 'email' ? 'Send email' : `Visit ${platform} profile`}
-            className="inline-flex size-11 items-center justify-center rounded-full border border-border-light text-current transition-colors hover:border-secondary hover:text-secondary focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-secondary"
-            {...(external
-              ? { target: '_blank', rel: 'noopener noreferrer' }
-              : {})}
-          >
+          <a key={platform} href={href} aria-label={isEmail ? 'Send email' : `Visit ${label} profile`}
+            {...(!isEmail && { target: '_blank', rel: 'noopener noreferrer' })}>
             <Icon size={size} aria-hidden="true" />
           </a>
         )

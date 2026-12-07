@@ -1,55 +1,38 @@
-import { useState } from 'react'
-import { ArrowRight } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import Badge from '../ui/Badge.jsx'
+import Card from '../ui/Card.jsx'
+import ProjectArtwork from './ProjectArtwork.jsx'
+import useMagneticInteraction from '../../hooks/useMagneticInteraction.js'
 
-function ProjectCard({ project, related = false }) {
-  const [imageFailed, setImageFailed] = useState(false)
+function ProjectCard({ project, variant = 'editorial', number, related = false }) {
+  const layout = related ? 'related' : variant
+  const context = layout === 'related' || layout === 'next'
+  const magneticArrow = useMagneticInteraction()
 
   return (
-    <article className="group overflow-hidden rounded-md border border-white/10 bg-surface-dark">
-      <div className="aspect-[16/10] overflow-hidden border-b border-white/10 bg-primary">
-        {project.thumbnail && !imageFailed ? (
-          <img
-            src={project.thumbnail}
-            alt={project.thumbnailAlt || ''}
-            width="960"
-            height="600"
-            loading={related ? 'eager' : 'lazy'}
-            onError={() => setImageFailed(true)}
-            className="project-thumbnail h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-          />
-        ) : (
-          <div className="flex h-full items-center justify-center px-6 text-center text-sm font-bold text-muted" role="img" aria-label="Project thumbnail unavailable">
-            Project thumbnail unavailable
-          </div>
+    <Card variant="spotlight" className="showcase-card" data-layout={layout}>
+      <ProjectArtwork project={project} />
+      <div className="showcase-card__copy">
+        <p className="showcase-card__meta journey-label">
+          {number && <span>{number}</span>}
+          {project.category && <span>{project.category}</span>}
+          {project.isDemo && <span>Demo project</span>}
+        </p>
+        <h3>{project.title}</h3>
+        {!context && project.shortDescription && <p className="showcase-card__description">{project.shortDescription}</p>}
+        {!context && !!project.platforms?.length && (
+          <ul className="showcase-card__platforms" aria-label="Platforms">
+            {project.platforms.map((platform) => <li key={platform}>{platform}</li>)}
+          </ul>
         )}
-      </div>
-      <div className="p-5 sm:p-6">
-        <div className="flex flex-wrap items-center gap-2">
-          <Badge variant="teal">{project.category}</Badge>
-          {project.isDemo && (
-            <span className="text-[10px] font-bold uppercase tracking-[0.14em] text-muted">Demo project</span>
-          )}
-        </div>
-        <h3 className="mt-4 font-heading text-xl font-bold leading-tight text-ivory">{project.title}</h3>
-        <p className="mt-3 text-sm leading-6 text-muted">{project.shortDescription}</p>
-        {project.platforms?.length > 0 && (
-          <div className="mt-4 flex flex-wrap gap-2">
-            {project.platforms.map((platform) => (
-              <span key={platform} className="text-xs text-secondary">{platform}</span>
-            ))}
-          </div>
-        )}
-        <Link
-          to={`/projects/${project.slug}`}
-          className="mt-6 inline-flex min-h-11 items-center gap-2 text-sm font-bold text-secondary transition-colors hover:text-white focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-secondary"
-        >
+        <Link to={`/projects/${project.slug}`} aria-label={`View Case Study: ${project.title}`} className="showcase-link">
           View Case Study
-          <ArrowRight size={17} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
+          <span ref={magneticArrow} className="showcase-link__icon" data-magnetic aria-hidden="true">
+            <ArrowUpRight size={18} aria-hidden="true" />
+          </span>
         </Link>
       </div>
-    </article>
+    </Card>
   )
 }
 

@@ -1,22 +1,24 @@
-function CampaignMetrics({ metrics = [] }) {
-  const verified = metrics.filter((metric) => metric.verificationStatus === 'verified' && metric.value !== null)
-  if (verified.length === 0) {
+﻿function CampaignMetrics({ metrics, isDemo = false }) {
+  const verified = isDemo ? [] : (metrics ?? []).filter((metric) =>
+    metric?.verificationStatus === 'verified' && metric.approved !== false &&
+    (typeof metric.value === 'number' ? Number.isFinite(metric.value) : typeof metric.value === 'string' && metric.value.trim()),
+  )
+
+  if (!verified.length) {
     return (
-      <aside className="rounded-md border border-border-light bg-white p-5 text-sm leading-6 text-body-dark" aria-label="Campaign results status">
-        Verified campaign results are awaiting client approval. No unverified values are displayed.
+      <aside className="case-results" aria-label="Campaign results status">
+        Verified campaign results are awaiting client approval.
       </aside>
     )
   }
 
   return (
-    <dl className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+    <dl className="case-metrics">
       {verified.map((metric) => (
-        <div key={metric.id} className="rounded-md border border-border-light bg-white p-4">
-          <dt className="text-xs font-bold uppercase tracking-wider text-accent-dark">{metric.label}</dt>
-          <dd className="mt-2 font-heading text-2xl font-bold text-primary">
-            {metric.value}{metric.unit || ''}
-          </dd>
-          {metric.description && <p className="mt-2 text-xs text-body-dark">{metric.description}</p>}
+        <div key={metric.id}>
+          <dt className="journey-label">{metric.label}</dt>
+          <dd>{metric.value}{metric.unit || ''}</dd>
+          {metric.description && <dd className="case-metrics__description">{metric.description}</dd>}
         </div>
       ))}
     </dl>

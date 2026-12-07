@@ -1,18 +1,51 @@
-function Card({ children, variant = 'light', hover = false, className = '', as: Component = 'article', ...props }) {
-  const variants = {
-    dark: 'border-white/10 bg-surface-dark text-white',
-    light: 'border-border-light/70 bg-white text-primary',
-    outline: 'border-border-light bg-transparent text-primary',
-  }
+import { useRef } from 'react'
+import useReducedMotion from '../../hooks/useReducedMotion.js'
+
+import usePointerEffect from '../../hooks/usePointerEffect.js'
+
+function renderSpotlight(element, x, y) {
+  element.style.setProperty('--spotlight-x', x + 'px')
+  element.style.setProperty('--spotlight-y', y + 'px')
+  element.style.setProperty('--spotlight-opacity', '1')
+}
+
+function resetSpotlight(element) {
+  element.style.removeProperty('--spotlight-x')
+  element.style.removeProperty('--spotlight-y')
+  element.style.setProperty('--spotlight-opacity', '0')
+}
+
+const variants = {
+  dark: 'premium-card--dark',
+  cinematic: 'premium-card--cinematic',
+  light: 'premium-card--light',
+  editorial: 'premium-card--editorial',
+  glass: 'premium-card--glass',
+  outline: 'premium-card--outline',
+  spotlight: 'premium-card--spotlight',
+}
+
+function Card({
+  children,
+  variant = 'light',
+  hover = false,
+  className = '',
+  as: Component = 'article',
+  ...props
+}) {
+  const cardRef = useRef(null)
+  const reducedMotion = useReducedMotion()
+  const premiumVariant = variants[variant] || variants.light
+
+  usePointerEffect(cardRef, variant === 'spotlight' && !reducedMotion, renderSpotlight, resetSpotlight)
 
   return (
     <Component
-      className={`rounded-md border p-5 sm:p-6 ${variants[variant]} ${
-        hover ? 'transition-transform duration-200 hover:-translate-y-1' : ''
-      } ${className}`}
+      ref={cardRef}
+      className={`premium-card ${premiumVariant} ${hover ? 'premium-card--hover' : ''} p-5 sm:p-6 ${className}`}
       {...props}
     >
-      {children}
+      <div className="premium-card__content">{children}</div>
     </Component>
   )
 }

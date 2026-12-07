@@ -34,10 +34,12 @@ function useActiveSection(sectionIds, fallback = 'home') {
 
     sections.forEach((section) => observer.observe(section))
     window.addEventListener('hashchange', updateFromHash)
+    window.addEventListener('popstate', updateFromHash)
 
     return () => {
       observer.disconnect()
       window.removeEventListener('hashchange', updateFromHash)
+      window.removeEventListener('popstate', updateFromHash)
     }
   }, [sectionIds])
 

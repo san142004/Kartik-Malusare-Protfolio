@@ -5,9 +5,12 @@ export const profile = {
   eyebrow: 'DIGITAL MARKETING PROFESSIONAL',
   designation: 'Digital Marketer & Performance Marketing Specialist',
   specialization: 'Meta Ads and Google Ads',
-  heroHeadline: "Hello, I'm Demo Marketer.",
+  heroHeadline: 'Where strategy meets performance.',
+  heroHeadlineAccent: 'performance.',
+  heroSpecializations: ['Meta Ads', 'Google Ads', 'Performance Marketing'],
   headline: 'Focused on Meta Ads, Google Ads, and data-driven marketing strategies.',
   aboutHeading: 'Driven by data. Inspired by creativity.',
+  aboutHeadingAccent: 'Inspired by creativity.',
   biography: [
     'This clearly identified demo biography introduces a marketing professional focused on building structured, measurable campaigns.',
     'The approach combines analytical thinking with creative strategy, with emphasis on testing, performance review, and continuous learning.',

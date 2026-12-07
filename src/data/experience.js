@@ -1,6 +1,7 @@
 export const experience = [
   {
     id: 'demo-specialist',
+    graphic: 'optimization',
     company: 'Demo Company A',
     designation: 'Performance Marketing Specialist',
     startDate: '2025',
@@ -16,6 +17,7 @@ export const experience = [
   },
   {
     id: 'demo-executive',
+    graphic: 'strategy',
     company: 'Demo Company B',
     designation: 'Digital Marketing Executive',
     startDate: '2024',
@@ -31,6 +33,7 @@ export const experience = [
   },
   {
     id: 'demo-intern',
+    graphic: 'research',
     company: 'Demo Company C',
     designation: 'Digital Marketing Intern',
     startDate: '2023',

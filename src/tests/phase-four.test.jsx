@@ -29,7 +29,7 @@ describe('Featured projects', () => {
   it('renders a project card link and demo label', () => {
     render(<MemoryRouter><ProjectCard project={projects[0]} /></MemoryRouter>)
     expect(screen.getByRole('heading', { level: 3, name: projects[0].title })).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'View Case Study' })).toHaveAttribute('href', `/projects/${projects[0].slug}`)
+    expect(screen.getByRole('link', { name: /View Case Study:/ })).toHaveAttribute('href', `/projects/${projects[0].slug}`)
   })
 
   it('uses unique project IDs and slugs', () => {
@@ -49,7 +49,7 @@ describe('Case study routing', () => {
     )
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
     expect(screen.getByRole('heading', { level: 1, name: projects[0].title })).toBeInTheDocument()
-    expect(screen.getByText('Verified campaign results are awaiting client approval. No unverified values are displayed.')).toBeInTheDocument()
+    expect(screen.getByText('Verified campaign results are awaiting client approval.')).toBeInTheDocument()
   })
 
   it('renders NotFound for an unknown project slug', () => {

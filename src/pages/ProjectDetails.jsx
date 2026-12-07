@@ -1,6 +1,5 @@
-import { useEffect, useLayoutEffect, useRef } from 'react'
-import gsap from 'gsap'
-import { useParams } from 'react-router-dom'
+import { useEffect, useRef } from 'react'
+import { useNavigationType, useParams } from 'react-router-dom'
 import Navbar from '../components/layout/Navbar.jsx'
 import Container from '../components/ui/Container.jsx'
 import CaseStudyHeader from '../components/projects/CaseStudyHeader.jsx'
@@ -12,88 +11,64 @@ import Footer from '../components/layout/Footer.jsx'
 import NotFound from './NotFound.jsx'
 import { projects } from '../data/projects.js'
 import SEO from '../components/seo/SEO.jsx'
+import useSectionTimeline, { sectionMotion } from '../hooks/useSectionTimeline.js'
+import useScrollProgress from '../hooks/useScrollProgress.js'
+import { motion } from '../utils/animationConfig.js'
 
-function ProjectDetails() {
-  const { slug } = useParams()
-  const project = projects.find((item) => item.slug === slug)
-  const rootRef = useRef(null)
+function animateHeader(timeline, select) {
+  timeline.from(select('.case-header__intro'), { y: 6, duration: motion.duration.route }, 0)
+  const artwork = select('[data-showcase-art]')
+  if (artwork.length) timeline.fromTo(artwork, { clipPath: 'inset(0 0 8% 0)' },
+    { clipPath: 'inset(0 0 0% 0)', duration: motion.duration.route }, 0.06)
+}
+
+function animateChapters(timeline, select) {
+  timeline
+    .from(select('.case-chapter__headline'), { ...sectionMotion.heading, stagger: { amount: 0.2 } }, 0)
+    .from(select('[data-case-copy]'), { ...sectionMotion.item, stagger: { amount: 0.2 } }, 0.08)
+  const gallery = select('.case-gallery figure')
+  if (gallery.length) timeline.from(gallery, { ...sectionMotion.item, stagger: { amount: 0.18 } }, 0.12)
+}
+
+function CaseStudy({ project, number }) {
+  const header = useSectionTimeline(animateHeader, true, true)
+  const chapters = useSectionTimeline(animateChapters)
+  const main = useRef(null)
+  const progress = useRef(null)
+  const navigationType = useNavigationType()
+
+  useScrollProgress(main, progress, 'top top', 'bottom bottom')
 
   useEffect(() => {
-    window.scrollTo({ top: 0, behavior: 'auto' })
-    document.title = project ? `${project.title} | Marketing Portfolio` : 'Project Not Found | Marketing Portfolio'
-    return () => {
-      document.title = 'Marketing Portfolio'
-    }
-  }, [project])
+    if (navigationType !== 'POP') window.scrollTo({ top: 0, behavior: 'instant' })
+    main.current?.focus({ preventScroll: true })
+  }, [navigationType])
 
-  useLayoutEffect(() => {
-    const element = rootRef.current
-    if (!project || !element || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
-    const context = gsap.context(() => {
-      gsap.from('[data-case-reveal]', { opacity: 0, y: 12, duration: 0.5, stagger: 0.06, ease: 'power2.out' })
-    }, element)
-    return () => context.revert()
-  }, [project])
-
-  if (!project) return <NotFound />
+  const screenshots = project.isDemo ? [] : (project.screenshots ?? []).filter((shot) =>
+    shot?.src && (shot.approvalStatus === 'approved' || shot.approved === true) && shot.approved !== false,
+  )
+  const sections = [
+    project.overview && { heading: 'Project Overview', paragraphs: [project.overview] },
+    project.objectives?.length > 0 && { heading: 'Campaign Objectives', items: project.objectives },
+    project.strategy && { heading: 'Marketing Strategy', paragraphs: [project.strategy] },
+    project.execution && { heading: 'Campaign Execution', paragraphs: [project.execution] },
+    { heading: 'Verified Results', children: <CampaignMetrics metrics={project.metrics} isDemo={project.isDemo} /> },
+    screenshots.length > 0 && { heading: 'Project Gallery', children: <ProjectGallery screenshots={screenshots} /> },
+    project.learnings?.length > 0 && { heading: 'Key Learnings', items: project.learnings },
+  ].filter(Boolean)
 
   return (
     <>
-      <SEO
-        title={`${project.title} | Marketing Portfolio`}
-        description={project.shortDescription || 'Demo marketing portfolio case study.'}
-      />
+      <SEO title={`${project.title} | Marketing Portfolio`} description={project.shortDescription || 'Marketing portfolio case study.'} />
       <Navbar />
-      <main ref={rootRef} id="main-content">
-        <CaseStudyHeader project={project} />
-        {project.thumbnail && (
-          <div className="bg-primary pb-10">
-            <Container>
-              <img
-                data-case-reveal
-                src={project.thumbnail}
-                alt={project.thumbnailAlt || ''}
-                width="960"
-                height="600"
-                className="aspect-[16/10] w-full rounded-md border border-white/10 object-cover"
-              />
-            </Container>
-          </div>
-        )}
-
-        <div className="bg-ivory py-12 sm:py-16">
+      <div className="case-reading-bar" aria-hidden="true"><span ref={progress} /></div>
+      <main ref={main} id="main-content" className="case-reading" tabIndex={-1} aria-labelledby="case-title">
+        <div ref={header}><CaseStudyHeader project={project} number={number} /></div>
+        <div className="case-body" ref={chapters}>
           <Container>
-            <div className="mx-auto max-w-4xl space-y-10">
-              {project.overview && (
-                <CaseStudySection number="01" heading="Project Overview" paragraphs={[project.overview]} />
-              )}
-              {project.objectives?.length > 0 && (
-                <CaseStudySection number="02" heading="Campaign Objectives" items={project.objectives} />
-              )}
-              {project.role && (
-                <CaseStudySection number="03" heading="Professional Role" paragraphs={[project.role]} />
-              )}
-              {project.platforms?.length > 0 && (
-                <CaseStudySection number="04" heading="Platforms" items={project.platforms} />
-              )}
-              {project.strategy && (
-                <CaseStudySection number="05" heading="Marketing Strategy" paragraphs={[project.strategy]} />
-              )}
-              {project.execution && (
-                <CaseStudySection number="06" heading="Campaign Execution" paragraphs={[project.execution]} />
-              )}
-              <CaseStudySection number="07" heading="Verified Results">
-                <CampaignMetrics metrics={project.metrics} />
-              </CaseStudySection>
-              {project.screenshots?.length > 0 && (
-                <CaseStudySection number="08" heading="Project Gallery">
-                  <ProjectGallery screenshots={project.screenshots} />
-                </CaseStudySection>
-              )}
-              {project.learnings?.length > 0 && (
-                <CaseStudySection number="09" heading="Key Learnings" items={project.learnings} />
-              )}
-            </div>
+            {sections.map((section, index) => (
+              <CaseStudySection key={section.heading} number={String(index + 1).padStart(2, '0')} {...section} />
+            ))}
           </Container>
         </div>
         <RelatedProjects current={project} />
@@ -101,6 +76,15 @@ function ProjectDetails() {
       <Footer />
     </>
   )
+}
+
+function ProjectDetails() {
+  const { slug } = useParams()
+  const index = projects.findIndex((item) => item.slug === slug)
+  const project = projects[index]
+
+  if (!project) return <NotFound />
+  return <CaseStudy key={project.id} project={project} number={String(index + 1).padStart(2, '0')} />
 }
 
 export default ProjectDetails

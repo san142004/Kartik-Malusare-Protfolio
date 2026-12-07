@@ -15,7 +15,7 @@ function renderWithRouter(component) {
 describe('Phase 2 Navbar', () => {
   it('renders the identity, available navigation, and no unavailable section links', () => {
     renderWithRouter(<Navbar />)
-    expect(screen.getByRole('link', { name: 'DM - Demo Marketer, back to home' })).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: /DM Demo Marketer/ })).toBeInTheDocument()
     const primaryNav = screen.getByRole('navigation', { name: 'Primary navigation' })
     expect(within(primaryNav).getByRole('link', { name: 'Home' })).toBeInTheDocument()
     expect(within(primaryNav).getByRole('link', { name: 'About' })).toBeInTheDocument()

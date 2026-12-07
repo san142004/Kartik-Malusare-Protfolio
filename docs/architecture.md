@@ -207,3 +207,53 @@ A client-rendered React SPA supplies only one initial HTML shell unless prerende
 - Reusable animation components include `Reveal`, `StaggerReveal`, and `AnimatedBackground`.
 - GSAP contexts are reverted by component effects; no continuous animation loop is used.
 - Hero and mobile-menu motion remain scoped, short, and GPU-friendly.
+
+## Phase 6B.1 Implementation Decisions
+
+- Tailwind CSS v4 theme tokens in `src/index.css` extend the approved palette and provide semantic materials, responsive type sizes, mono labels, focus, shadow, glow, and motion tokens.
+- Shared primitives retain their existing variants and accept optional premium treatments: `PremiumIcon`, `Monogram`, and the extended `Button`, `Card`, `Badge`, and `SectionHeading`.
+- The existing section and centralized content architecture is unchanged. Expertise only adopts the shared icon treatment; no new section layout or client content was introduced.
+- Navbar identity and link labels continue to come from `src/data/profile.js` and `src/data/navigation.js`. The sticky glass capsule changes only visual state on scroll; resume UI remains hidden unless data provides a local path.
+- MobileMenu keeps the existing modal-dialog pattern and adds safe-area-aware full-screen layout, inert exit, close focus, and reduced-motion-aware GSAP entrance with context cleanup.
+- Spotlight cards update element-local CSS custom properties with a passive pointer listener, disabled on reduced-motion and hoverless devices, and remove listeners on unmount.
+- `/dev/design-system` remains conditionally routed only in development.
+- No dependencies or third-party visual assets were added.
+
+
+## Phase 6B.2 Implementation Decisions
+
+- `Hero` reads the identity, headline accent, and specialization strip from `profile.js`. Shared `Button`, `SocialLinks`, and `PremiumIcon` components supply the controls and icon treatment. The CV action requires a configured local PDF.
+- `AnimatedBackground` layers radial lighting, a masked grid, and a translated radial spotlight inside a clipped decorative layer. `useHeroPointer` batches pointer coordinates to one animation frame, caches hero bounds until resize, scroll, or pointer exit, and applies local CSS properties. Portrait displacement is bounded to 8px per axis. Listener and frame cleanup runs on preference changes and unmount.
+- `HeroPortrait` reserves a frame independently of image dimensions. It supports source dimensions and alternative text from profile data and falls back to the existing local placeholder if a replacement is missing or fails. `OrbitalGraphics` and the signal graphic render inline SVGs hidden from assistive technology.
+- A finite, scoped GSAP timeline overlaps lighting, identity, headline, description, a shallow portrait mask, orbital artwork, and the scroll arrow. The headline and image retain visible pixels during entry, and controls are available immediately. Reduced motion disables the GSAP entrance and pointer effects. Touch devices retain static lighting and the pointer interaction schedules no idle frames.
+
+
+## Phase 6B.3 Implementation Decisions
+
+- `About`, `Expertise`, and `Tools` keep their existing anchors and consume centralized data. Expertise metadata selects card spans, icon keys, and SVG artwork through finite mappings. Unknown graphic identifiers render a neutral geometric fallback.
+- `useSectionTimeline` registers one scoped, one-shot ScrollTrigger for each rendered section that needs animation. Timelines begin on viewport entry and revert with their contexts when reduced-motion preferences change or components unmount. Text remains in semantic markup and visible at rest. The About image mask, SVG strokes, and card transitions do not change layout.
+- Expertise uses the shared Card spotlight. Coordinates stay local to each card, touch and coarse pointers skip updates, and reduced-motion users get a static surface. Pointer exit, cancellation, media changes, and unmount reset the effect. Hover translates artwork inside informational cards.
+- Tools groups records by category into semantic lists. SVG routes and the central orbit decorate the list. The responsive layout moves the same nodes from two desktop rails to mobile category groups without duplicating DOM content. The neutral icon fallback retains tool names when an asset is absent or fails.
+
+
+## Phase 6B.4 Implementation Decisions
+
+- `Experience` keeps one ordered list and uses centralized role graphics metadata. `Projects` preserves source order and stable numbering when filtering, choosing the first featured entry in the filtered collection as the lead tile. Shared `Card` spotlight coordinates and a single contextual link per card keep interactions independent of content order.
+- `ProjectArtwork` reserves its aspect ratio and handles source changes and failures. The four SVG illustrations are local assets. The shared component serves the showcase, the lazy-loaded case-study route and related project links.
+- `useScrollProgress` attaches scoped GSAP ScrollTriggers to the career rail and the case-study reading bar. Both update a CSS value that drives a transform. Route unmount, remount and reduced-motion changes revert the GSAP context. `useSectionTimeline` runs the finite entrances separately from scroll progress.
+- Route slugs resolve to keyed case studies and direct visits reuse the existing SEO component. Case-study navigation focuses the main landmark without forcing a jump on browser history traversal. Optional metadata and sections collapse when data is missing. Campaign metrics need verified status and are suppressed for demo projects. A screenshot requires an approved status or explicit approval, valid source, and a non-demo project.
+
+
+## Phase 6B.5 Implementation Decisions
+
+- Certifications and Education keep their existing anchors and render centralized data in source order. The original inline decorative geometry is separate from the approved-asset slots. Empty section arrays omit their sections.
+- Certificate cards use a shared preview surface with reserved dimensions and an image error state. The active preview mounts a native dialog with a unique accessible title. The browser makes the background inert, and the component manages focus, a keyboard loop, body scroll locking, Escape, and cleanup. Approved credential URLs require HTTP(S). Optional certificate PDFs require a local PDF path. Demo cards suppress both.
+- Contact shares the existing frame-coalesced spotlight engine with the hero. Contact supplies its own local CSS variables and draws its static orbit under the text and controls. Approved contact values remain in profile data and use context-specific email, phone, URL and PDF validation.
+- Navbar, MobileMenu, Hero and Contact share the local PDF rule for resume availability. SocialLinks returns no wrapper when its inputs contain no usable links. The shared footer on the homepage and case studies exposes the profile identity once per brand link and hides the duplicate decorative wordmark from assistive technology. Keyboard back-to-top moves focus to the skip link, and reduced motion uses immediate scroll.
+
+## Phase 6B.6 Implementation Decisions
+
+- A route-content wrapper runs a short GSAP entrance only when `location.pathname` changes. Initial mount, hash-only navigation, and reduced-motion preferences skip the animation. A scoped GSAP context reverts interrupted transitions; focus, history, and scroll handling remain in the existing route logic.
+- The project-card arrow reuses `useMagneticInteraction` on a decorative icon wrapper, not on the link target. Pointer listeners and CSS variables are cleaned up on exit and unmount, leaving the 44px link hitbox fixed.
+- Expertise uses two columns from 375px through tablet widths and remains one column at 320px. Desktop bento breakpoints and card content are unchanged.
+- No dependencies or network assets were added.

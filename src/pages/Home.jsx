@@ -19,7 +19,7 @@ function Home() {
         description="Demo personal portfolio for a Digital Marketing and Performance Marketing professional."
       />
       <Navbar />
-      <main id="main-content">
+      <main id="main-content" tabIndex={-1}>
         <Hero />
         <About />
         <Expertise />

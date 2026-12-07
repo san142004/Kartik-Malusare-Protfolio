@@ -2,7 +2,7 @@
 
 ## Current Project Status
 
-- Current phase: Phase 7 - Responsive, Accessibility, Performance and SEO
+- Current redesign phase: Phase 6B.6 - Advanced Motion, Transitions and Final Creative Polish
 - Phase 0 status: Completed
 - Application implementation: Phase 7 complete
 - Phase 1 status: Completed
@@ -19,6 +19,7 @@
 - Phase 6: Completed
 - Phase 7 status: Completed
 - Phase 7: Completed
+- Phase 7R status: Pending; not executed in Phase 6B.6
 - Phase 8: Pending
 - Phase 9: Pending
 
@@ -427,6 +428,60 @@
 - Known issue: Mobile homepage performance remains below the 90 target; profile preload improved LCP from 2.6s to 2.2s but TBT remained around 790ms.
 - Known issue: Demo noindex directives intentionally reduce Lighthouse SEO; real indexing awaits Phase 8/9 approval.
 
+### Phase 7 Regression Note
+
+Phase 7 remains completed as originally recorded. Changes to the shared navigation, UI components, and design tokens in Phase 6B.1 require regression checks for all responsive breakpoints, keyboard/axe behavior, production route handling, and bundle output. New Phase 6B.1 results are recorded below rather than rewriting the original Phase 7 evidence.
+
+## Phase 6B.1 - Premium Design System, Typography, UI Components, Icon System, and Navigation
+
+### Objectives
+
+- [x] Audit the existing desktop, tablet, mobile, mobile-menu, design-system, and case-study presentation.
+- [x] Establish a documented creative direction and reusable visual tokens.
+- [x] Improve typography, shared UI primitives, monogram, icons, and navigation.
+- [x] Preserve sections, centralized demo content, and route architecture.
+
+### Implementation Tasks
+
+- [x] Extend Tailwind CSS v4 theme and semantic CSS tokens.
+- [x] Implement responsive editorial typography and flexible section headings.
+- [x] Upgrade buttons, badges, cards, and decorative/meaningful icon handling.
+- [x] Add profile-data-driven monogram and floating navbar.
+- [x] Redesign the mobile menu with focus, scroll-lock, and reduced-motion behavior.
+- [x] Upgrade the development-only design-system preview.
+- [x] Document the visual audit, design direction, and 6B.2–6B.6 roadmap.
+
+### Baseline Checks
+
+- ESLint: Passed.
+- Unit tests: 62 passed.
+- Production build: Passed.
+- Production dependency audit: 0 vulnerabilities.
+- Full dependency audit: 0 vulnerabilities.
+- Baseline screenshots: `docs/phase-6b-reports/before/`.
+
+### Final Regression and Acceptance Checks
+
+- [x] Responsive matrix and visual review.
+- [x] Keyboard behavior and automated accessibility scan.
+- [x] Homepage, case-study, 404, and development-only routes.
+- [x] Unit tests, lint, production build, and dependency audit.
+- [x] Before/after screenshots and output-size comparison.
+
+### Completion Status
+
+- Status: Completed.
+- Unit tests: 68 of 68 passed; ESLint passed.
+- Production build: Passed; production and full dependency audits reported 0 vulnerabilities.
+- Playwright: 8 of 8 Chromium tests passed, including homepage, case-study, 404, development-only route, mobile menu, project filters, certificate dialog, and screenshots.
+- Accessibility: Homepage passed the automated WCAG 2.2 AA axe scan; mobile-menu Escape/focus restoration passed.
+- Responsive matrix: 320px, 375px, 425px, 768px, 1024px, 1280px, 1440px, and 1920px; no horizontal overflow.
+- Production output: 744,248 bytes, up 24,944 bytes (3.5%) from the Phase 7 baseline of 719,304 bytes. Main JS: 446.73 KB raw / 147.40 KB gzip; CSS: 52.33 KB raw / 10.62 KB gzip; ProjectDetails: 6.97 KB raw / 2.50 KB gzip.
+- Production bundle contains no development design-system route strings; `/dev/design-system` falls through to NotFound.
+- Before/after visual evidence: `docs/phase-6b-reports/before/` and `docs/phase-6b-reports/after/`.
+- Firefox and WebKit were not rerun for this phase; Chromium was the available browser engine.
+- Phase 7 records are preserved; later Phase 6B stages are not started.
+
 ## Phase 8 - Real Client Content Integration
 
 ### Objectives
@@ -493,3 +548,69 @@
 - [ ] Confirm professional email and social profiles.
 - [ ] Confirm resume PDF.
 - [ ] Confirm final domain preference.
+
+
+## Phase 6B.2 - Cinematic Hero
+
+- [x] Record the Phase 6B.1 hero before changes and preserve the original Phase 7 evidence.
+- [x] Implement the editorial headline, interactive background, portrait, orbital SVGs, specialization strip, and hero navigation.
+- [x] Verify the local placeholder and optional CV behavior, reduced motion, and StrictMode cleanup.
+- [x] Capture and review the settled hero and spotlight state.
+- [x] Re-run the affected Phase 7 checks for responsive layout, motion preferences, keyboard controls, automated accessibility, production routes and demo indexing, and bundle size.
+- [ ] Screen-reader verification remains open from Phase 7.
+- [ ] Phase 8 portrait integration and photography-specific crop review remain pending.
+
+See the [Phase 6B.2 verification evidence](phase-6b-redesign.md#phase-6b2-verification) for the current results. Phase 6B.3 requires approval.
+
+
+## Phase 6B.3 - Editorial About, Expertise and Tools
+
+- [x] Confirm and preserve the Phase 6B.2 hero implementation and prior verification record.
+- [x] Capture the Phase 6B.2 About, Expertise and Tools baselines at 375, 768 and 1440px.
+- [x] Implement the editorial portrait and focus list, eight illustrated expertise tiles, and eight-tool ecosystem.
+- [x] Verify responsive bounds, content fallback, reduced motion, pointer behavior, navigation, and the redesigned section accessibility scans.
+- [x] Capture and review the redesigned sections, desktop spotlight, and full homepage.
+- [x] Regress affected Phase 7 responsive, accessibility, preview, route, indexing and bundle checks.
+- [ ] Screen-reader testing remains open from Phase 7.
+- [ ] Phase 8 approved portrait and platform logos remain pending.
+
+See the [Phase 6B.3 verification report](phase-6b-redesign.md#phase-6b3-verification). Phase 6B.4 requires approval.
+
+
+## Phase 6B.4 - Professional Journey, Selected Work and Case Studies
+
+- [x] Rebuild and verify the Phase 6B.3 baseline and capture current layouts.
+- [x] Redesign the ordered career trail, selected work gallery and case-study route.
+- [x] Replace generic project thumbnails with original local illustrations.
+- [x] Verify filter, spotlight, scroll progress, history, metric approval, image fallback and related navigation behavior.
+- [x] Capture and review the three widths, filter and hover states, related navigation and full homepage.
+- [x] Regress Phase 7 layout, accessibility, routing, demo indexing and bundle checks.
+- [ ] Manual screen-reader verification remains open.
+- [ ] Approved client project assets, employment history and verified campaign data remain pending.
+
+See the [Phase 6B.4 verification report](phase-6b-redesign.md#phase-6b4-verification). Phase 6B.5 requires approval.
+
+
+## Phase 6B.5 - Credentials, Education, Contact and Footer
+
+- [x] Rebuild and test the Phase 6B.4 baseline and preserve its evidence.
+- [x] Capture the baseline closing sections and dialog on phones, tablets and desktop.
+- [x] Implement the credential gallery, native preview, numbered academic rows, cinematic contact, and shared signature footer.
+- [x] Regress certificate focus and scroll locking, navigation, optional links and resume, reduced motion, and back-to-top.
+- [x] Review final screenshots, responsive reflow, accessibility and performance.
+- [ ] Manual screen-reader testing remains open.
+- [ ] Approved client contact details, credentials, education and resume pending Phase 8.
+
+See the [Phase 6B.5 verification report](phase-6b-redesign.md#phase-6b5-verification).
+
+## Phase 6B.6 - Advanced Motion, Transitions and Final Creative Polish
+
+- [x] Capture verified before/after homepage and case-study screenshots at 375px, 768px and 1440px.
+- [x] Add a brief pathname-only route entrance with first-render, hash-navigation, reduced-motion and interruption safeguards.
+- [x] Apply magnetic movement to project-card arrows without moving their link hitboxes; verify listener cleanup.
+- [x] Reflow Expertise into two readable columns from 375px while retaining one column at 320px.
+- [x] Run lint, unit tests, production build, dependency audits, responsive checks and the Chromium/Firefox/WebKit suite.
+- [ ] Manual screen-reader verification remains open.
+- [ ] Phase 7R remains pending and outside this phase.
+
+Verification: ESLint passed; Vitest passed 106/106; the production build passed at 801,181 bytes; both dependency audits reported zero vulnerabilities; Playwright passed 70 checks with two intentional screenshot-only skips across the three configured browsers. No Lighthouse run was repeated. See the [Phase 6B.6 report and visual evidence](phase-6b-redesign.md#phase-6b6-final-motion-and-creative-polish).

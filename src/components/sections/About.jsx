@@ -1,89 +1,82 @@
-import { useLayoutEffect, useRef } from 'react'
-import gsap from 'gsap'
+import { useState } from 'react'
 import { BarChart3, BrainCircuit, Sparkles } from 'lucide-react'
 import Container from '../ui/Container.jsx'
-import SectionHeading from '../ui/SectionHeading.jsx'
+import PremiumIcon from '../ui/PremiumIcon.jsx'
 import { profile } from '../../data/profile.js'
+import useSectionTimeline, { sectionMotion } from '../../hooks/useSectionTimeline.js'
+import { motion } from '../../utils/animationConfig.js'
 
 const focusIcons = [BarChart3, BrainCircuit, Sparkles]
+const placeholder = { src: profile.aboutImage, alt: profile.aboutImageAlt }
 
-function About() {
-  const rootRef = useRef(null)
+function animateAbout(timeline, select) {
+  timeline
+    .from(select('[data-about-intro]'), { ...sectionMotion.heading, stagger: motion.stagger }, 0)
+    .from(select('[data-about-rule]'), { scaleX: 0, duration: motion.duration.reveal }, 0)
+  const image = select('[data-about-image]')
+  if (image.length) {
+    timeline.fromTo(image, { clipPath: 'inset(0 0 14% 0)' },
+      { clipPath: 'inset(0 0 0% 0)', duration: motion.duration.image }, 0.06)
+  }
+  const copy = select('[data-about-copy]')
+  if (copy.length) timeline.from(copy, sectionMotion.item, 0.15)
+}
 
-  useLayoutEffect(() => {
-    const element = rootRef.current
-    if (!element || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
-
-    const context = gsap.context(() => {
-      gsap.from('[data-about-reveal]', {
-        opacity: 0,
-        y: 14,
-        duration: 0.55,
-        stagger: 0.07,
-        ease: 'power2.out',
-        scrollTrigger: {
-          trigger: element,
-          start: 'top 78%',
-          once: true,
-        },
-      })
-    }, element)
-
-    return () => context.revert()
-  }, [])
+function About({ content = profile }) {
+  const ref = useSectionTimeline(animateAbout)
+  const [failedImage, setFailedImage] = useState(null)
+  const accent = content.aboutHeadingAccent
+  const hasAccent = accent && content.aboutHeading.endsWith(' ' + accent)
+  const imageFailed = Boolean(content.aboutImage) && failedImage === content.aboutImage
+  const image = imageFailed ? placeholder : { src: content.aboutImage, alt: content.aboutImageAlt }
 
   return (
-    <section
-      ref={rootRef}
-      id="about"
-      className="scroll-mt-20 bg-ivory py-16 text-primary sm:py-20 lg:py-24"
-      aria-labelledby="about-heading"
-    >
+    <section ref={ref} id="about" className="editorial-about" aria-labelledby="about-heading">
       <Container>
-        <div className="grid items-center gap-12 lg:grid-cols-[0.78fr_1.22fr] lg:gap-16">
-          {profile.aboutImage && (
-            <div data-about-reveal className="relative max-w-md">
-              <div className="absolute -bottom-4 -left-4 h-full w-full border-b-2 border-l-2 border-secondary/70" aria-hidden="true" />
-              <img
-                src={profile.aboutImage}
-                alt={profile.aboutImageAlt}
-                width="640"
-                height="640"
-                loading="lazy"
-                decoding="async"
-                className="relative aspect-[4/5] w-full rounded-md border border-border-light object-cover"
-              />
-            </div>
+        <div className="editorial-about__grid">
+          <header className="editorial-about__header">
+            <p className="editorial-kicker" data-about-intro>01 <span>The professional</span></p>
+            {content.isDemo && <p className="editorial-about__demo" data-about-intro>Development demo profile</p>}
+            <h2 id="about-heading" data-about-intro>
+              {hasAccent ? <>{content.aboutHeading.slice(0, -accent.length)}<span>{accent}</span></> : content.aboutHeading}
+            </h2>
+          </header>
+
+          {image.src && (
+            <figure className="editorial-about__portrait">
+              <span className="editorial-about__folio" aria-hidden="true">01</span>
+              <div className="editorial-about__image" data-about-image>
+                <img
+                  src={image.src}
+                  alt={image.alt}
+                  width={imageFailed ? 640 : content.aboutImageWidth ?? 640}
+                  height={imageFailed ? 640 : content.aboutImageHeight ?? 640}
+                  loading="lazy"
+                  decoding="async"
+                  onError={() => setFailedImage(content.aboutImage)}
+                />
+              </div>
+              <figcaption>{content.name}{content.isDemo && <span>Profile placeholder</span>}</figcaption>
+            </figure>
           )}
 
-          <div>
-            <div data-about-reveal>
-              <SectionHeading
-                id="about-heading"
-                eyebrow="01 — ABOUT ME"
-                title={profile.aboutHeading}
-                description={profile.isDemo ? 'Development demo profile' : undefined}
-              />
-            </div>
-
-            <div data-about-reveal className="mt-7 space-y-5 text-base leading-7 text-body-dark">
-              {profile.biography.map((paragraph) => (
-                <p key={paragraph}>{paragraph}</p>
-              ))}
-            </div>
-
-            <div className="mt-9 grid gap-4 sm:grid-cols-3" data-about-reveal>
-              {profile.focusPoints.map((point, index) => {
-                const Icon = focusIcons[index] || Sparkles
-                return (
-                  <article key={point.title} className="border-t-2 border-secondary pt-4">
-                    <Icon size={20} className="mb-3 text-accent-dark" aria-hidden="true" />
-                    <h3 className="font-heading text-base font-bold text-primary">{point.title}</h3>
-                    <p className="mt-2 text-sm leading-6 text-body-dark">{point.description}</p>
-                  </article>
-                )
-              })}
-            </div>
+          <div className="editorial-about__body">
+            <div className="editorial-about__rule" data-about-rule aria-hidden="true" />
+            {(content.biography ?? []).map((paragraph) => <p key={paragraph} data-about-copy>{paragraph}</p>)}
+            {!!content.focusPoints?.length && (
+              <ol className="editorial-about__focus" aria-label="Professional focus">
+                {content.focusPoints.map((point, index) => (
+                  <li key={point.title} data-about-copy>
+                    <span className="editorial-about__focus-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                    <div>
+                      <h3>{point.title}</h3>
+                      <p>{point.description}</p>
+                    </div>
+                    <PremiumIcon icon={focusIcons[index] ?? Sparkles} tone="quiet" iconSize={17} />
+                  </li>
+                ))}
+              </ol>
+            )}
           </div>
         </div>
       </Container>

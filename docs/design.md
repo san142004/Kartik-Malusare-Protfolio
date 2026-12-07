@@ -168,3 +168,51 @@ Prefer opacity and transform. Avoid layout shifts, scroll hijacking, continuous 
 - Cards, timeline items, projects, certifications, education, and contact sections use restrained reveal stagger.
 - Project thumbnails and back-to-top controls use small transform transitions.
 - Reduced-motion preferences disable entrance movement, stagger, decorative motion, scaling, and smooth anchor scrolling.
+
+## Phase 6B.1 Premium Creative System
+
+- Creative direction: Cinematic Luxury × Digital Intelligence; the personal-portfolio purpose and approved core palette remain unchanged.
+- Added Deep Navy `#080F19`, Luminous Teal `#5EEAD4`, supporting Deep Teal `#087F73`, semantic material/text/focus/glow/gradient/shadow tokens, and responsive type-size tokens. The Phase 7 contrast-adjusted text accent remains `#05665F`.
+- Manrope and Inter remain locally bundled. A system mono stack supports section numbering and technical labels.
+- `SectionHeading` supports optional numbers, accent words, split editorial layout, and dark/light variants while retaining existing props.
+- `Button` retains established variants and loading/disabled behavior with clearer hover, shine, press, and focus treatment.
+- `PremiumIcon` and `Monogram` provide consistent, accessible presentation without client-specific or official platform-logo imitation.
+- `Card` retains old variants and adds cinematic, editorial, glass, and reduced-motion-safe spotlight surfaces. Cards remain informational unless existing markup makes them interactive.
+- The navbar is a floating, translucent sticky capsule; the accessible mobile menu is full-height, numbered, scrollable, and safe-area aware.
+- Glass is reserved for navigation and focused overlays; motion is brief, optional, and uses existing GSAP/configuration.
+- The development preview remains development-only at `/dev/design-system`.
+- See [Phase 6B redesign record](phase-6b-redesign.md) for audit findings, screenshots, and verification.
+
+
+## Phase 6B.2 Cinematic Hero
+
+The homepage opens on a Deep Navy stage that extends behind the existing floating navbar. Manrope sets a three-line editorial headline in Warm Ivory and signature teal, followed by the professional designation and concise specialization copy. The monospace eyebrow, demo label, and specialization strip provide a quieter second scale. The original local profile illustration sits inside an offset double arch, framed by two SVG ellipses, technical rings, a targeting mark, and a small abstract signal. The signal has no scale or campaign data.
+
+At desktop widths the portrait and type share the stage asymmetrically. Tablet retains the side-by-side composition with a shorter stage and fewer marks. Below 768px the copy and actions precede the portrait and the footer wraps naturally. The layout uses a minimum height on larger screens and can grow when viewport height is short. The placeholder remains visually illustrative until Phase 8 supplies the approved portrait. The final photograph will need a crop and focal-point review.
+
+
+## Phase 6B.3 Editorial Sections
+
+The About section uses a Warm Ivory editorial spread, a two-part Manrope headline, an offset portrait frame, and a numbered list of professional focus points. On mobile the headline leads, followed by the captioned portrait, biography, and focus list.
+
+The Deep Navy Expertise grid gives Performance Marketing a double-width lead tile on larger screens. Meta Ads and Google Ads sit alongside it. Compact and horizontal supporting tiles give all eight skills an individual composition. The artwork uses the approved teal palette for abstract bars, networks, search intent, targeting, segmentation, analytics, comparison, and radar. These drawings carry no campaign measurements.
+
+Tools uses a Midnight Navy backdrop and a central orbit surrounded by category rails. The layout becomes a top hub and vertical connected groups on smaller screens. Tool names and categories stay visible during pointer interaction. The portrait and tool logos use the existing neutral assets pending Phase 8 approvals.
+
+
+## Phase 6B.4 Career and Selected Work
+
+The career rail sets large dates opposite offset role panels, with a diamond at each entry and distinct optimization, campaign-flow and research illustrations. The selected work gallery pairs the lead project with larger art, two differently sized supporting cards and a horizontal closing card. The four original SVGs depict retail, search intent, audience and measurement concepts in the existing palette.
+
+Case studies pair an oversized dark header and artwork with numbered Warm Ivory and Soft Ivory chapters. A metadata strip shows available facts, and the final dark panel makes the next project prominent beside a smaller alternative. On mobile the case-study text and cards stack, and metadata wraps into fewer columns.
+
+
+## Phase 6B.5 Closing Sections
+
+The Warm Ivory credential gallery leads with a horizontal certificate spread and smaller framed entries beneath it on desktop. The existing illustrative artwork stays intact. An abstract geometric mark decorates the gallery heading, and the dark native preview gives the credential image a dedicated reading surface.
+
+Education uses numbered lines on Soft Ivory with an original open-book drawing. Contact opens a Deep Navy closing spread with oversized two-line display type, a low-opacity grid, and orbital linework. The shared footer continues that surface with a monogram, a compact navigation grid, and an outlined profile name. The name wraps at small widths and can use additional lines for longer client names.
+
+## Phase 6B.6 Motion and Responsive Finish
+
+Route changes use a brief opacity and 4px vertical entrance; first render and hash-only navigation remain static. The transition respects reduced motion and reverts safely if navigation changes before completion. Project-card arrows shift subtly on fine-pointer desktops while their links retain fixed hitboxes. Expertise tiles form two columns from 375px and retain a single column at 320px, with artwork and copy remaining readable.

@@ -6,7 +6,7 @@ export const projects = [
     category: 'Meta Ads',
     industry: 'E-commerce',
     thumbnail: '/images/projects/ecommerce-campaign.svg',
-    thumbnailAlt: 'Illustrative e-commerce campaign dashboard graphic',
+    thumbnailAlt: 'Illustrative shopping bag and campaign routing lines',
     shortDescription: 'An illustrative paid social campaign strategy for an e-commerce business.',
     overview: 'A demo case study outlining how an e-commerce paid social campaign could be structured around relevant audiences, conversion-focused messages, and measurable framework.',
     objectives: ['Define relevant target audiences.', 'Plan conversion-focused campaigns.', 'Establish a measurement framework.'],
@@ -45,6 +45,7 @@ export const projects = [
   },
   {
     id: 'demo-awareness',
+    layout: 'compact',
     slug: 'brand-awareness',
     title: 'Social Media Brand Awareness Campaign',
     category: 'Meta Ads',
@@ -67,6 +68,7 @@ export const projects = [
   },
   {
     id: 'demo-analytics',
+    layout: 'wide',
     slug: 'performance-analytics',
     title: 'Campaign Performance Analytics',
     category: 'Analytics',

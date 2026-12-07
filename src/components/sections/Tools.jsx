@@ -1,82 +1,97 @@
-import { useLayoutEffect, useRef, useState } from 'react'
-import gsap from 'gsap'
-import { Wrench } from 'lucide-react'
+import { useState } from 'react'
+import { ChartNoAxesCombined, Layers, Network, Palette, Search, Table2, Tag, Wrench } from 'lucide-react'
 import Container from '../ui/Container.jsx'
 import SectionHeading from '../ui/SectionHeading.jsx'
+import PremiumIcon from '../ui/PremiumIcon.jsx'
 import { tools } from '../../data/tools.js'
+import useSectionTimeline, { sectionMotion } from '../../hooks/useSectionTimeline.js'
+import { motion } from '../../utils/animationConfig.js'
 
+const fallbackIcons = new Map([
+  ['chart', ChartNoAxesCombined], ['layers', Layers], ['palette', Palette],
+  ['search', Search], ['table', Table2], ['tag', Tag],
+])
 
-function ToolCard({ tool }) {
-  const [imageFailed, setImageFailed] = useState(false)
+function ToolCard({ tool, grouped = false }) {
+  const [failedLogo, setFailedLogo] = useState(null)
+  const Icon = fallbackIcons.get(tool.fallbackIcon) ?? Wrench
+  const Heading = grouped ? 'h4' : 'h3'
 
   return (
-    <article className="flex min-h-36 flex-col items-center justify-center rounded-md border border-border-light bg-white p-4 text-center transition-[transform,border-color] duration-200 hover:-translate-y-1 hover:border-accent-dark/50">
-      {tool.logoPath && !imageFailed ? (
-        <img
-          src={tool.logoPath}
-          alt=""
-          width="96"
-          height="96"
-          loading="lazy"
-          onError={() => setImageFailed(true)}
-          className="h-12 w-20 object-contain"
-        />
+    <article className="tool-node" data-tool-node>
+      {tool.logoPath && tool.logoPath !== failedLogo ? (
+        <span className="tool-node__image" aria-hidden="true">
+          <img src={tool.logoPath} alt="" width="192" height="96" loading="lazy" decoding="async"
+            onError={() => setFailedLogo(tool.logoPath)} />
+        </span>
       ) : (
-        <Wrench size={28} className="text-accent-dark" aria-hidden="true" />
+        <PremiumIcon icon={Icon} size="sm" tone="dark" className="tool-node__image" iconSize={19} />
       )}
-      <h3 className="mt-4 text-sm font-bold text-primary">{tool.name}</h3>
-      {tool.category && <p className="mt-1 text-xs text-body-dark">{tool.category}</p>}
-      {tool.isDemo && <span className="sr-only">Demo tool placeholder</span>}
+      <div className="tool-node__copy">
+        <Heading>{tool.name}</Heading>
+        {!grouped && tool.category && <p>{tool.category}</p>}
+        {tool.isDemo && <span className="sr-only">Demo tool placeholder</span>}
+      </div>
     </article>
   )
 }
 
-function Tools() {
-  const rootRef = useRef(null)
+function animateTools(timeline, select) {
+  timeline
+    .from(select('.section-heading__title'), sectionMotion.heading, 0)
+    .from(select('.tools-ecosystem__core'), { scale: 0.94, opacity: 0.65, duration: motion.duration.reveal }, 0.08)
+    .from(select('.tools-ecosystem__orbit'), { opacity: 0, duration: motion.duration.reveal }, 0.14)
+    .fromTo(select('.tools-ecosystem__branch'), { strokeDashoffset: 1 },
+      { strokeDashoffset: 0, duration: motion.duration.reveal }, 0.17)
+    .from(select('[data-tool-node]'), { ...sectionMotion.item, stagger: { amount: 0.23 } }, 0.23)
+    .from(select('.tool-cluster__label'), { ...sectionMotion.item, stagger: { amount: 0.11 } }, 0.36)
+}
 
-  useLayoutEffect(() => {
-    const element = rootRef.current
-    if (!element || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+function Tools({ items = tools }) {
+  const ref = useSectionTimeline(animateTools, items.length > 0)
+  if (!items.length) return null
 
-    const context = gsap.context(() => {
-      gsap.from('[data-tool-reveal]', {
-        opacity: 0,
-        y: 10,
-        duration: 0.45,
-        stagger: 0.035,
-        ease: 'power2.out',
-        scrollTrigger: { trigger: element, start: 'top 80%', once: true },
-      })
-    }, element)
-
-    return () => context.revert()
-  }, [])
-
-  if (!tools.length) return null
+  const categories = new Map()
+  for (const tool of items) {
+    const category = tool.category || 'Other tools'
+    if (!categories.has(category)) categories.set(category, [])
+    categories.get(category).push(tool)
+  }
 
   return (
-    <section
-      ref={rootRef}
-      id="tools"
-      className="scroll-mt-20 bg-surface-light py-16 text-primary sm:py-20 lg:py-24"
-      aria-labelledby="tools-heading"
-    >
+    <section ref={ref} id="tools" className="ecosystem-tools" aria-labelledby="tools-heading">
       <Container>
-        <div data-tool-reveal>
-          <SectionHeading
-            id="tools-heading"
-            eyebrow="03 / TOOLS & PLATFORMS"
-            title="My Digital Toolkit"
-            description="Platforms and tools for campaign management, analytics, and creative execution."
-          />
-        </div>
+        <SectionHeading id="tools-heading" number="03" eyebrow="Connected intelligence" title="My Digital Ecosystem"
+          description="Platforms and tools for campaign management, analytics, and creative execution." theme="dark" layout="split" />
 
-        <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-4">
-          {tools.map((tool) => (
-            <div key={tool.id} data-tool-reveal>
-              <ToolCard tool={tool} />
+        <div className="tools-ecosystem">
+          <div className="tools-ecosystem__hub">
+            <svg className="tools-ecosystem__orbit" viewBox="0 0 300 300" fill="none" aria-hidden="true">
+              <circle cx="150" cy="150" r="137" stroke="currentColor" strokeDasharray="2 7" />
+              <circle cx="150" cy="150" r="110" stroke="currentColor" opacity=".43" />
+              <ellipse cx="150" cy="150" rx="143" ry="77" transform="rotate(-36 150 150)" stroke="currentColor" opacity=".58" />
+              <path d="M150 7v21m0 244v21M7 150h21m244 0h21" stroke="currentColor" />
+              <circle cx="261" cy="70" r="3" fill="currentColor" />
+              <circle cx="39" cy="230" r="3" fill="currentColor" />
+            </svg>
+            <div className="tools-ecosystem__core">
+              <PremiumIcon icon={Network} tone="dark" size="sm" iconSize={20} />
+              <p>Digital<br />Marketing</p>
             </div>
-          ))}
+          </div>
+          <ul className="tools-ecosystem__clusters" aria-label="Tool categories">
+            {[...categories].map(([category, entries]) => (
+              <li className="tool-cluster" key={category}>
+                <svg className="tool-cluster__connector" viewBox="0 0 120 24" preserveAspectRatio="none" aria-hidden="true">
+                  <path className="tools-ecosystem__branch" d="M0 12h62l13 9h45" pathLength="1" fill="none" stroke="currentColor" />
+                </svg>
+                <h3 className="tool-cluster__label">{category}</h3>
+                <ul className="tool-cluster__nodes">
+                  {entries.map((tool) => <li key={tool.id}><ToolCard tool={tool} grouped /></li>)}
+                </ul>
+              </li>
+            ))}
+          </ul>
         </div>
       </Container>
     </section>

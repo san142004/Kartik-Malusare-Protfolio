@@ -1,125 +1,111 @@
+import { isLocalPdfPath } from '../../utils/urls.js'
 import { useLayoutEffect, useRef } from 'react'
-import gsap from 'gsap'
-import { ArrowDown, Download } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Download, ScanSearch, Target, TrendingUp } from 'lucide-react'
 import Container from '../ui/Container.jsx'
 import SocialLinks from '../ui/SocialLinks.jsx'
+import useMagneticInteraction from '../../hooks/useMagneticInteraction.js'
 import Button from '../ui/Button.jsx'
+import PremiumIcon from '../ui/PremiumIcon.jsx'
 import { profile } from '../../data/profile.js'
 import AnimatedBackground from '../animations/AnimatedBackground.jsx'
+import HeroPortrait from '../hero/HeroPortrait.jsx'
+import useSectionSpotlight from '../../hooks/useSectionSpotlight.js'
+import useReducedMotion from '../../hooks/useReducedMotion.js'
+import { gsap } from '../../utils/gsap.js'
 import { motion } from '../../utils/animationConfig.js'
 
-function Hero() {
+const specializationIcons = [Target, ScanSearch, TrendingUp]
+
+function Hero({ content = profile }) {
   const rootRef = useRef(null)
+  const projectLink = useMagneticInteraction()
+  const resumeLink = useMagneticInteraction()
+  const reducedMotion = useReducedMotion()
+  useSectionSpotlight(rootRef, reducedMotion)
 
   useLayoutEffect(() => {
-    const element = rootRef.current
-    if (!element || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
+    if (reducedMotion) return undefined
 
-    const context = gsap.context(() => {
-      gsap.from('[data-hero-reveal]', {
-        opacity: 0,
-        y: 16,
-        duration: motion.duration.reveal,
-        stagger: 0.08,
-        ease: motion.ease,
+    const context = gsap.context(() => {}, rootRef)
+    try {
+      context.add(() => {
+        gsap.timeline({ defaults: { ease: motion.easeStrong, clearProps: 'all' } })
+          .from('[data-hero-light]', { opacity: 0.5, duration: motion.duration.atmosphere }, 0)
+          .from('[data-hero-intro]', { opacity: 0, y: 8, duration: motion.duration.menu, stagger: motion.stagger }, 0)
+          .from('[data-hero-title]', { y: 12, duration: motion.duration.reveal }, 0.05)
+          .from('[data-hero-description]', { opacity: 0, y: 10, duration: motion.duration.menu, stagger: motion.stagger }, 0.13)
+          .fromTo('[data-hero-frame]',
+            { clipPath: 'inset(5% 0 4% 0 round 48% 48% 4px 4px / 36% 36% 4px 4px)' },
+            { clipPath: 'inset(0% 0 0% 0 round 48% 48% 4px 4px / 36% 36% 4px 4px)', duration: motion.duration.image },
+            0.04,
+          )
+          .from('[data-hero-orbit]', { opacity: 0, scale: 0.97, duration: motion.duration.atmosphere }, 0.14)
+          .from('[data-hero-detail]', { opacity: 0, y: 5, duration: motion.duration.menu, stagger: motion.stagger }, 0.27)
+          .from('[data-hero-scroll-arrow]', { y: -4, duration: motion.duration.menu }, 0.35)
       })
-    }, element)
+    } catch {
+      context.revert()
+    }
 
     return () => context.revert()
-  }, [])
+  }, [reducedMotion])
 
-  const resumeAvailable =
-    typeof profile.resumePath === 'string' &&
-    profile.resumePath.length > 0 &&
-    profile.resumePath.startsWith('/')
+  const resumeAvailable = isLocalPdfPath(content.resumePath)
+  const accent = content.heroHeadlineAccent
+  const hasAccent = accent && content.heroHeadline.endsWith(' ' + accent)
 
   return (
-    <section
-      ref={rootRef}
-      id="home"
-      className="relative isolate scroll-mt-20 overflow-hidden bg-primary text-white"
-      aria-labelledby="hero-heading"
-    >
+    <section ref={rootRef} id="home" className="cinematic-hero" aria-labelledby="hero-heading">
       <AnimatedBackground />
 
-      <Container>
-        <div className="grid min-h-[calc(100vh-4.5rem)] items-center gap-12 py-16 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16 lg:py-20">
-          <div className="max-w-2xl">
-            {profile.isDemo && (
-              <p data-hero-reveal className="mb-5 text-xs font-bold uppercase tracking-[0.18em] text-secondary">
-                Development demo
-              </p>
-            )}
-            <p data-hero-reveal className="mb-4 text-sm font-bold uppercase tracking-[0.18em] text-secondary">
-              {profile.eyebrow}
-            </p>
-            <h1
-              id="hero-heading"
-              data-hero-reveal
-              className="font-heading text-4xl font-bold leading-[1.08] sm:text-5xl lg:text-6xl"
-            >
-              {profile.heroHeadline}
-            </h1>
-            <p data-hero-reveal className="mt-5 font-heading text-xl font-semibold text-ivory sm:text-2xl">
-              {profile.designation}
-            </p>
-            <p data-hero-reveal className="mt-5 max-w-xl text-base leading-7 text-muted sm:text-lg">
-              {profile.headline}
-            </p>
+      <Container className="cinematic-hero__layout">
+        <div className="cinematic-hero__copy">
+          <p data-hero-intro className="cinematic-hero__eyebrow type-mono-label">{content.eyebrow}</p>
+          <p data-hero-intro className="cinematic-hero__name">
+            {content.name}
+            {content.isDemo && <span className="type-mono-label">Development demo</span>}
+          </p>
 
-            <div data-hero-reveal className="mt-8 flex flex-wrap gap-3">
-              <Button
-                href="#projects"
-                variant="primary"
-                leadingIcon={<ArrowDown size={18} aria-hidden="true" />}
-              >
-                Explore My Work
+          <h1 id="hero-heading" data-hero-title className="cinematic-hero__title">
+            {hasAccent ? (
+              <>{content.heroHeadline.slice(0, -accent.length)}<span>{accent}</span></>
+            ) : content.heroHeadline}
+          </h1>
+          <p data-hero-description className="cinematic-hero__designation">{content.designation}</p>
+          <p data-hero-description className="cinematic-hero__description">{content.headline}</p>
+
+          <div className="cinematic-hero__actions">
+            <Button ref={projectLink} data-magnetic href="#projects" trailingIcon={<ArrowUpRight size={18} aria-hidden="true" />}>
+              Explore My Work
+            </Button>
+            <Button href="#about" variant="outline" className="button--on-dark">
+              About Me
+            </Button>
+            {resumeAvailable && (
+              <Button ref={resumeLink} data-magnetic href={content.resumePath} download variant="outline" className="button--on-dark"
+                leadingIcon={<Download size={18} aria-hidden="true" />}>
+                Download CV
               </Button>
-              {resumeAvailable && (
-                <Button
-                  href={profile.resumePath}
-                  download
-                  variant="outline"
-                  leadingIcon={<Download size={18} aria-hidden="true" />}
-                  className="border-secondary text-secondary hover:text-primary"
-                >
-                  Download CV
-                </Button>
-              )}
-            </div>
-
-            {Object.keys(profile.socialLinks).length > 0 && (
-              <div data-hero-reveal className="mt-8 text-white">
-                <SocialLinks links={profile.socialLinks} />
-              </div>
             )}
-
-            <div data-hero-reveal className="mt-9 flex flex-wrap gap-2" aria-label="Specializations">
-              {['Meta Ads', 'Google Ads', 'Performance Marketing'].map((item) => (
-                <span
-                  key={item}
-                  className="border-l-2 border-secondary pl-3 text-sm font-semibold text-ivory"
-                >
-                  {item}
-                </span>
-              ))}
-            </div>
           </div>
+          {Object.keys(content.socialLinks ?? {}).length > 0 && <SocialLinks links={content.socialLinks} />}
+        </div>
 
-          <div data-hero-reveal className="relative mx-auto w-full max-w-[470px] lg:mr-0">
-            <div className="absolute -inset-3 -z-10 rounded-md border border-secondary/35" aria-hidden="true" />
-            <div className="overflow-hidden rounded-md border border-white/10 bg-surface-dark">
-              <img
-                src={profile.profileImage}
-                alt={profile.profileImageAlt}
-                width="640"
-                height="640"
-                fetchPriority="high"
-                decoding="async"
-                className="aspect-square w-full object-cover"
-              />
-            </div>
-          </div>
+        <HeroPortrait content={content} />
+
+        <div className="cinematic-hero__footer">
+          <ul className="cinematic-hero__specializations type-mono-label" aria-label="Specializations">
+            {content.heroSpecializations.map((item, index) => (
+              <li key={item} data-hero-detail>
+                <PremiumIcon icon={specializationIcons[index]} tone="quiet" iconSize={14} />
+                {item}
+              </li>
+            ))}
+          </ul>
+          <a className="cinematic-hero__scroll type-mono-label" href="#about" aria-label="Scroll to About Me">
+            <span>Scroll to About Me</span>
+            <ArrowDown size={16} aria-hidden="true" data-hero-scroll-arrow />
+          </a>
         </div>
       </Container>
     </section>

@@ -1,87 +1,50 @@
-import { useLayoutEffect, useRef } from 'react'
-import gsap from 'gsap'
-import {
-  Target,
-  Megaphone,
-  Search,
-  MousePointerClick,
-  Users,
-  ChartNoAxesCombined,
-  FlaskConical,
-  ChartLine,
-} from 'lucide-react'
+import { Target, Megaphone, Search, MousePointerClick, Users, ChartNoAxesCombined, FlaskConical, ChartLine } from 'lucide-react'
 import Container from '../ui/Container.jsx'
 import SectionHeading from '../ui/SectionHeading.jsx'
+import PremiumIcon from '../ui/PremiumIcon.jsx'
+import Card from '../ui/Card.jsx'
+import ExpertiseGraphic from '../graphics/ExpertiseGraphic.jsx'
 import { expertise } from '../../data/expertise.js'
+import useSectionTimeline, { sectionMotion } from '../../hooks/useSectionTimeline.js'
+import { motion } from '../../utils/animationConfig.js'
 
+const icons = new Map([
+  ['target', Target], ['megaphone', Megaphone], ['search', Search], ['mousePointer', MousePointerClick],
+  ['users', Users], ['chart', ChartNoAxesCombined], ['flask', FlaskConical], ['lineChart', ChartLine],
+])
 
-const iconMap = {
-  target: Target,
-  megaphone: Megaphone,
-  search: Search,
-  mousePointer: MousePointerClick,
-  users: Users,
-  chart: ChartNoAxesCombined,
-  flask: FlaskConical,
-  lineChart: ChartLine,
+function animateExpertise(timeline, select) {
+  timeline
+    .from(select('.section-heading__title'), sectionMotion.heading, 0)
+    .from(select('.expertise-card'), { ...sectionMotion.item, stagger: { amount: 0.24 } }, 0.08)
+    .from(select('[data-art-ink]'), { opacity: 0, y: 4, duration: motion.duration.menu, stagger: { amount: 0.25 } }, 0.16)
+    .fromTo(select('[data-art-trace]'), { strokeDashoffset: 1 },
+      { strokeDashoffset: 0, duration: motion.duration.reveal }, 0.14)
 }
 
-function Expertise() {
-  const rootRef = useRef(null)
-
-  useLayoutEffect(() => {
-    const element = rootRef.current
-    if (!element || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
-
-    const context = gsap.context(() => {
-      gsap.from('[data-expertise-reveal]', {
-        opacity: 0,
-        y: 14,
-        duration: 0.5,
-        stagger: 0.05,
-        ease: 'power2.out',
-        scrollTrigger: { trigger: element, start: 'top 78%', once: true },
-      })
-    }, element)
-
-    return () => context.revert()
-  }, [])
-
-  if (!expertise.length) return null
+function Expertise({ items = expertise }) {
+  const ref = useSectionTimeline(animateExpertise, items.length > 0)
+  if (!items.length) return null
 
   return (
-    <section
-      ref={rootRef}
-      id="expertise"
-      className="scroll-mt-20 bg-ivory py-16 text-primary sm:py-20 lg:py-24"
-      aria-labelledby="expertise-heading"
-    >
+    <section ref={ref} id="expertise" className="expertise-bento" aria-labelledby="expertise-heading">
       <Container>
-        <div data-expertise-reveal>
-          <SectionHeading
-            id="expertise-heading"
-            eyebrow="02 / CORE EXPERTISE"
-            title="Areas of Expertise"
-            description="A combination of strategic thinking, paid media expertise, and analytical skills."
-          />
-        </div>
+        <SectionHeading id="expertise-heading" number="02" eyebrow="Digital expertise"
+          title="Areas of Expertise" theme="dark" layout="split"
+          description="A combination of strategic thinking, paid media expertise, and analytical skills." />
 
-        <div className="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {expertise.map((item) => {
-            const Icon = iconMap[item.icon] || Target
-            return (
-              <article
-                key={item.id}
-                data-expertise-reveal
-                className="min-h-52 rounded-md border border-border-light bg-surface-light p-5 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-accent-dark/60 hover:shadow-subtle sm:p-6"
-              >
-                <Icon size={24} className="text-accent-dark" aria-hidden="true" />
-                <h3 className="mt-5 font-heading text-lg font-bold text-primary">{item.title}</h3>
-                <p className="mt-3 text-sm leading-6 text-body-dark">{item.description}</p>
+        <div className="expertise-bento__grid">
+          {items.map((item) => (
+            <Card key={item.id} variant="spotlight" className="expertise-card" data-layout={item.layout}>
+              <div className="expertise-card__copy">
+                <PremiumIcon icon={icons.get(item.icon) ?? Target} size="sm" tone="dark" iconSize={17} />
+                <h3>{item.title}</h3>
+                <p>{item.description}</p>
                 {item.isDemo && <span className="sr-only">Demo expertise category</span>}
-              </article>
-            )
-          })}
+              </div>
+              <ExpertiseGraphic graphic={item.graphic} />
+            </Card>
+          ))}
         </div>
       </Container>
     </section>

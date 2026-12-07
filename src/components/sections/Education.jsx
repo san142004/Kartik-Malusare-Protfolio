@@ -1,76 +1,58 @@
-import { useLayoutEffect, useRef } from 'react'
-import gsap from 'gsap'
-import { GraduationCap, CalendarDays } from 'lucide-react'
+import { BookOpen } from 'lucide-react'
 import Container from '../ui/Container.jsx'
 import SectionHeading from '../ui/SectionHeading.jsx'
+import PremiumIcon from '../ui/PremiumIcon.jsx'
+import { AcademicGraphic } from '../graphics/ClosingGraphics.jsx'
 import { education } from '../../data/education.js'
+import useSectionTimeline, { sectionMotion } from '../../hooks/useSectionTimeline.js'
 
+function animateEducation(timeline, select) {
+  timeline
+    .from(select('.section-heading__title'), sectionMotion.heading, 0)
+    .from(select('.closing-rule'), { scaleX: 0, duration: 0.48 }, 0.08)
+    .from(select('.academic-entry__number'), { ...sectionMotion.item, stagger: { amount: 0.16 } }, 0.14)
+    .from(select('.academic-entry__copy'), { ...sectionMotion.item, stagger: { amount: 0.16 } }, 0.17)
+    .from(select('[data-closing-art]'), { opacity: 0, scale: 0.96, duration: 0.4 }, 0.2)
+}
 
-function Education() {
-  const rootRef = useRef(null)
-
-  useLayoutEffect(() => {
-    const element = rootRef.current
-    if (!element || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined
-    const context = gsap.context(() => {
-      gsap.from('[data-education-reveal]', {
-        opacity: 0,
-        y: 12,
-        duration: 0.5,
-        stagger: 0.06,
-        ease: 'power2.out',
-        scrollTrigger: { trigger: element, start: 'top 78%', once: true },
-      })
-    }, element)
-    return () => context.revert()
-  }, [])
-
-  if (!education.length) return null
+export default function Education({ items = education }) {
+  const ref = useSectionTimeline(animateEducation, items.length > 0)
+  if (!items.length) return null
 
   return (
-    <section
-      ref={rootRef}
-      id="education"
-      className="scroll-mt-20 bg-surface-light py-16 text-primary sm:py-20 lg:py-24"
-      aria-labelledby="education-heading"
-    >
+    <section ref={ref} id="education" className="academic-section" aria-labelledby="education-heading">
       <Container>
-        <div data-education-reveal>
-          <SectionHeading
-            id="education-heading"
-            eyebrow="07 / EDUCATION"
-            title="Academic Background"
-            description="Academic foundations and professional learning."
-          />
+        <div className="closing-section-intro">
+          <SectionHeading id="education-heading" number="07" eyebrow="Academic foundation"
+            title="Academic Background" description="Academic foundations and professional learning." />
+          <AcademicGraphic />
         </div>
-        <div className="mt-10 grid gap-5 md:grid-cols-2">
-          {education.map((item) => (
-            <article key={item.id} data-education-reveal className="rounded-md border border-border-light bg-white p-5 sm:p-6">
-              <GraduationCap size={24} className="text-accent-dark" aria-hidden="true" />
-              <div className="mt-5 flex flex-wrap items-center gap-2">
-                <h3 className="font-heading text-xl font-bold text-primary">{item.qualification}</h3>
-                {item.isDemo && <span className="text-[10px] font-bold uppercase tracking-wider text-accent-dark">Demo</span>}
-              </div>
-              <p className="mt-2 text-sm font-semibold text-accent-dark">{item.institution}</p>
-              {(item.startDate || item.endDate || item.passingYear) && (
-                <p className="mt-4 inline-flex items-center gap-2 text-xs text-body-dark">
-                  <CalendarDays size={15} aria-hidden="true" />
-                  {[item.startDate, item.endDate, item.passingYear].filter(Boolean).join(' — ') || 'Details pending'}
-                </p>
-              )}
-              {item.specialization && <p className="mt-4 text-sm text-body-dark">{item.specialization}</p>}
-              {item.description && <p className="mt-4 text-sm leading-6 text-body-dark">{item.description}</p>}
-              {item.coursework?.length > 0 && (
-                <ul className="mt-4 list-disc space-y-1 pl-5 text-sm text-body-dark">
-                  {item.coursework.map((course) => <li key={course}>{course}</li>)}
-                </ul>
-              )}
-            </article>
-          ))}
-        </div>
+        <div className="closing-rule" aria-hidden="true" />
+        <ol className="academic-section__list" role="list">
+          {items.map((item, index) => {
+            const dates = [item.startDate, item.endDate].filter(Boolean).join(' — ')
+            return (
+              <li key={item.id} className="academic-entry">
+                <span className="academic-entry__number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                <div className="academic-entry__copy">
+                  <div className="academic-entry__meta closing-label">
+                    {item.institution && <span>{item.institution}</span>}
+                    {item.isDemo && <span>Demo</span>}
+                  </div>
+                  <h3>{item.qualification}</h3>
+                  {(dates || item.passingYear) && (
+                    <p className="academic-entry__dates">{dates}{dates && item.passingYear && ' · '}{item.passingYear && `Passing year ${item.passingYear}`}</p>
+                  )}
+                  {item.specialization && <p>{item.specialization}</p>}
+                  {item.description && <p>{item.description}</p>}
+                  {!!item.coursework?.length && <ul>{item.coursework.map((course) => <li key={course}>{course}</li>)}</ul>}
+                </div>
+                <PremiumIcon icon={BookOpen} tone="quiet" className="academic-entry__icon" size="lg" />
+              </li>
+            )
+          })}
+        </ol>
       </Container>
     </section>
   )
 }
-
-export default Education
