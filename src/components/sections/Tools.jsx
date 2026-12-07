@@ -1,3 +1,4 @@
+import { publicAssetUrl } from '../../utils/urls.js'
 import { useState } from 'react'
 import { ChartNoAxesCombined, Layers, Network, Palette, Search, Table2, Tag, Wrench } from 'lucide-react'
 import Container from '../ui/Container.jsx'
@@ -21,7 +22,7 @@ function ToolCard({ tool, grouped = false }) {
     <article className="tool-node" data-tool-node>
       {tool.logoPath && tool.logoPath !== failedLogo ? (
         <span className="tool-node__image" aria-hidden="true">
-          <img src={tool.logoPath} alt="" width="192" height="96" loading="lazy" decoding="async"
+          <img src={publicAssetUrl(tool.logoPath)} alt="" width="192" height="96" loading="lazy" decoding="async"
             onError={() => setFailedLogo(tool.logoPath)} />
         </span>
       ) : (

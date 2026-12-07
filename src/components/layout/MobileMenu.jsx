@@ -1,4 +1,4 @@
-import { isLocalPdfPath } from '../../utils/urls.js'
+import { publicAssetUrl, isLocalPdfPath } from '../../utils/urls.js'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { ArrowDownToLine, ArrowRight, Menu, X } from 'lucide-react'
@@ -188,7 +188,7 @@ function MobileMenu({ items, activeSection, open, onOpenChange }) {
                 <div className="decorative-rule w-36 text-luminous" />
               </div>
               {isLocalPdfPath(profile.resumePath) && (
-                <a href={profile.resumePath} download className="closing-text-link">
+                <a href={publicAssetUrl(profile.resumePath)} download className="closing-text-link">
                   <ArrowDownToLine size={16} aria-hidden="true" /> Download CV
                 </a>
               )}

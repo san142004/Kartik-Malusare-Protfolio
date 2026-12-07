@@ -1,4 +1,5 @@
-﻿import { useState } from 'react'
+import { publicAssetUrl } from '../../utils/urls.js'
+import { useState } from 'react'
 import { Crosshair } from 'lucide-react'
 import { profile } from '../../data/profile.js'
 import PremiumIcon from '../ui/PremiumIcon.jsx'
@@ -20,7 +21,7 @@ function HeroPortrait({ content }) {
         <div className="hero-portrait__frame" data-hero-frame>
           <img
             key={source}
-            src={source}
+            src={publicAssetUrl(source)}
             alt={usePlaceholder ? placeholderAlt : content.profileImageAlt}
             width={usePlaceholder ? 640 : content.profileImageWidth ?? 640}
             height={usePlaceholder ? 640 : content.profileImageHeight ?? 640}

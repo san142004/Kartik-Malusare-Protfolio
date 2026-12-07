@@ -99,3 +99,9 @@ See the [Phase 6B redesign](docs/phase-6b-redesign.md) and [Phase 7R report](doc
 ## Deployment Plan
 
 The final Vite build is planned for deployment on Vercel. SPA route rewrites and client-rendered SEO limitations must be handled during implementation and deployment.
+
+### GitHub Pages preview
+
+Run `npm run build -- --mode pages`, then `npm run preview -- --mode pages`. Open the repository-prefixed URL printed by Vite. This build uses the Pages subpath and includes static entry files for direct visits to the case studies.
+
+The **Deploy portfolio to GitHub Pages** workflow runs only when manually dispatched from `main`. After deployment is approved, select **GitHub Actions** as the repository's Pages publishing source and run the workflow. The demo robots metadata is included in each built entry.

@@ -5,7 +5,7 @@ import PremiumIcon from '../ui/PremiumIcon.jsx'
 import Button from '../ui/Button.jsx'
 import { ContactOrbit } from '../graphics/ClosingGraphics.jsx'
 import { profile } from '../../data/profile.js'
-import { emailHref, getSocialLinks, isLocalPdfPath, phoneHref } from '../../utils/urls.js'
+import { publicAssetUrl, emailHref, getSocialLinks, isLocalPdfPath, phoneHref } from '../../utils/urls.js'
 import useSectionTimeline, { sectionMotion } from '../../hooks/useSectionTimeline.js'
 import useReducedMotion from '../../hooks/useReducedMotion.js'
 import useSectionSpotlight from '../../hooks/useSectionSpotlight.js'
@@ -64,7 +64,7 @@ export default function Contact({ content = profile }) {
           )}
           <SocialLinks links={content.socialLinks} className="contact-panel__socials" />
           {resume && (
-            <Button href={content.resumePath} download variant="outline" className="button--on-dark contact-panel__resume"
+            <Button href={publicAssetUrl(content.resumePath)} download variant="outline" className="button--on-dark contact-panel__resume"
               leadingIcon={<Download size={18} aria-hidden="true" />}>
               Download CV
             </Button>

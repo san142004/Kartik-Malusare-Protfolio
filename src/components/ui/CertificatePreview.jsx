@@ -1,4 +1,5 @@
-﻿import { useState } from 'react'
+import { publicAssetUrl } from '../../utils/urls.js'
+import { useState } from 'react'
 import { ImageOff } from 'lucide-react'
 
 export default function CertificatePreview({ certificate, eager = false }) {
@@ -8,7 +9,7 @@ export default function CertificatePreview({ certificate, eager = false }) {
   return (
     <div className="credential-preview" data-credential-image>
       {image && image !== failedSource ? (
-        <img src={image} alt={imageAlt || `Preview of ${certificate.title}`}
+        <img src={publicAssetUrl(image)} alt={imageAlt || `Preview of ${certificate.title}`}
           width={imageWidth ?? 960} height={imageHeight ?? 600}
           loading={eager ? 'eager' : 'lazy'} decoding="async" onError={() => setFailedSource(image)} />
       ) : (

@@ -1,4 +1,5 @@
-﻿import { useState } from 'react'
+import { publicAssetUrl } from '../../utils/urls.js'
+import { useState } from 'react'
 import { ImageOff } from 'lucide-react'
 
 export default function ProjectArtwork({ project, priority = false }) {
@@ -8,7 +9,7 @@ export default function ProjectArtwork({ project, priority = false }) {
   return (
     <div className="project-artwork" data-showcase-art>
       {thumbnail && failed !== thumbnail ? (
-        <img src={thumbnail} alt={thumbnailAlt || ''} width={project.thumbnailWidth ?? 960}
+        <img src={publicAssetUrl(thumbnail)} alt={thumbnailAlt || ''} width={project.thumbnailWidth ?? 960}
           height={project.thumbnailHeight ?? 600} loading={priority ? undefined : 'lazy'}
           fetchPriority={priority ? 'high' : undefined} decoding="async" onError={() => setFailed(thumbnail)} />
       ) : (

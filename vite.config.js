@@ -1,4 +1,5 @@
 import { defineConfig } from "vite";
+import { projects } from "./src/data/projects.js";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 
@@ -50,10 +51,32 @@ function preloadCriticalFonts() {
   };
 }
 
-export default defineConfig({
-  base: "/Kartik-Malusare-Protfolio/",
+function pagesCaseStudyEntries() {
+  return {
+    name: "pages-case-study-entries",
+    enforce: "post",
+    apply: "build",
+    generateBundle(_options, bundle) {
+      const html = bundle["index.html"];
+      if (!html || typeof html.source !== "string") {
+        this.error("Could not generate GitHub Pages case-study entries.");
+      }
 
-  plugins: [react(), tailwindcss(), preloadCriticalFonts()],
+      for (const { slug } of projects) {
+        this.emitFile({
+          type: "asset",
+          fileName: `projects/${slug}/index.html`,
+          source: html.source,
+        });
+      }
+    },
+  };
+}
+
+export default defineConfig(({ mode }) => ({
+  base: mode === "pages" ? "/Kartik-Malusare-Protfolio/" : "/",
+
+  plugins: [react(), tailwindcss(), preloadCriticalFonts(), mode === "pages" && pagesCaseStudyEntries()],
 
   test: {
     environment: "jsdom",
@@ -61,4 +84,4 @@ export default defineConfig({
     globals: true,
     exclude: ["tests/e2e/**", "node_modules/**", "dist/**"],
   },
-});
+}));

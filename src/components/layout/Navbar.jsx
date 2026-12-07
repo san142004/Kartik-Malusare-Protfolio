@@ -1,4 +1,4 @@
-import { isLocalPdfPath } from '../../utils/urls.js'
+import { publicAssetUrl, isLocalPdfPath } from '../../utils/urls.js'
 import { useEffect, useRef, useState } from 'react'
 import { Link, useLocation } from 'react-router-dom'
 import { ArrowDownToLine } from 'lucide-react'
@@ -86,7 +86,7 @@ function Navbar() {
 
           {resumeAvailable ? (
             <a
-              href={profile.resumePath}
+              href={publicAssetUrl(profile.resumePath)}
               download
               className="hidden min-h-11 shrink-0 items-center gap-2 rounded-lg border border-white/20 px-3 text-xs font-bold text-luminous transition-colors hover:border-luminous/70 hover:bg-white/5 md:inline-flex focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-secondary"
             >

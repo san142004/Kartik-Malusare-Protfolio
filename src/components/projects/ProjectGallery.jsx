@@ -1,4 +1,5 @@
-﻿import { useState } from 'react'
+import { publicAssetUrl } from '../../utils/urls.js'
+import { useState } from 'react'
 
 function ProjectGallery({ screenshots = [] }) {
   const [failed, setFailed] = useState(new Set())
@@ -12,7 +13,7 @@ function ProjectGallery({ screenshots = [] }) {
             {failed.has(shot.src) ? (
               <div className="project-artwork__fallback">Image unavailable</div>
             ) : (
-              <img src={shot.src} alt={shot.alt || shot.caption || ''}
+              <img src={publicAssetUrl(shot.src)} alt={shot.alt || shot.caption || ''}
                 width={shot.width ?? 960} height={shot.height ?? 600} loading="lazy"
                 onError={() => setFailed((current) => new Set(current).add(shot.src))} />
             )}

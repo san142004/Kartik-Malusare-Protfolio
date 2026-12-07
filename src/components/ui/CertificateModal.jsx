@@ -1,7 +1,7 @@
 import { useId, useLayoutEffect, useRef } from 'react'
 import { Download, ExternalLink, X } from 'lucide-react'
 import CertificatePreview from './CertificatePreview.jsx'
-import { isLocalPdfPath } from '../../utils/urls.js'
+import { publicAssetUrl, isLocalPdfPath } from '../../utils/urls.js'
 
 export default function CertificateModal({ certificate, credentialUrl, triggerRef, onClose }) {
   const dialogRef = useRef(null)
@@ -59,7 +59,7 @@ export default function CertificateModal({ certificate, credentialUrl, triggerRe
         {(credentialUrl || pdf) && (
           <div className="credential-dialog__actions">
             {credentialUrl && <a className="closing-text-link" href={credentialUrl} target="_blank" rel="noopener noreferrer">Verify Credential <ExternalLink size={15} aria-hidden="true" /></a>}
-            {pdf && <a className="closing-text-link" href={pdf} download>Download certificate PDF <Download size={15} aria-hidden="true" /></a>}
+            {pdf && <a className="closing-text-link" href={publicAssetUrl(pdf)} download>Download certificate PDF <Download size={15} aria-hidden="true" /></a>}
           </div>
         )}
       </div>

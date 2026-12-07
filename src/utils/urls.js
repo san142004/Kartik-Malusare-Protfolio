@@ -1,3 +1,9 @@
+export function publicAssetUrl(path) {
+  return typeof path === 'string' && path.startsWith('/') && !path.startsWith('//')
+    ? import.meta.env.BASE_URL + path.slice(1)
+    : path
+}
+
 function isSafeUrl(value) {
   if (!value) return false
   try {

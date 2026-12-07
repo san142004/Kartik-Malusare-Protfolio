@@ -1,4 +1,4 @@
-import { isLocalPdfPath } from '../../utils/urls.js'
+import { publicAssetUrl, isLocalPdfPath } from '../../utils/urls.js'
 import { useLayoutEffect, useRef } from 'react'
 import { ArrowDown, ArrowUpRight, Download, ScanSearch, Target, TrendingUp } from 'lucide-react'
 import Container from '../ui/Container.jsx'
@@ -82,7 +82,7 @@ function Hero({ content = profile }) {
               About Me
             </Button>
             {resumeAvailable && (
-              <Button ref={resumeLink} data-magnetic href={content.resumePath} download variant="outline" className="button--on-dark"
+              <Button ref={resumeLink} data-magnetic href={publicAssetUrl(content.resumePath)} download variant="outline" className="button--on-dark"
                 leadingIcon={<Download size={18} aria-hidden="true" />}>
                 Download CV
               </Button>

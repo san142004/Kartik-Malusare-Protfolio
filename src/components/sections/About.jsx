@@ -1,3 +1,4 @@
+import { publicAssetUrl } from '../../utils/urls.js'
 import { useState } from 'react'
 import { BarChart3, BrainCircuit, Sparkles } from 'lucide-react'
 import Container from '../ui/Container.jsx'
@@ -47,7 +48,7 @@ function About({ content = profile }) {
               <span className="editorial-about__folio" aria-hidden="true">01</span>
               <div className="editorial-about__image" data-about-image>
                 <img
-                  src={image.src}
+                  src={publicAssetUrl(image.src)}
                   alt={image.alt}
                   width={imageFailed ? 640 : content.aboutImageWidth ?? 640}
                   height={imageFailed ? 640 : content.aboutImageHeight ?? 640}
