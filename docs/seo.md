@@ -30,3 +30,7 @@ Person structured data is prepared but disabled until approved client name and p
 ## Sitemap
 
 No fictional sitemap is published. Generate a sitemap only after the production domain and approved public routes are known.
+
+## Phase 7R Regression
+
+The production-preview regression checks confirm route-specific titles and descriptions, one Open Graph title and description per case study, no canonical URL without an approved domain, and `noindex, nofollow, noarchive` metadata across demo and not-found pages. The `robots.txt` disallow rule remains in place. Lighthouse SEO scores of 66 reflect the intentional indexing restrictions; they are not evidence that the demo should be indexed. No Phase 8 content integration or Phase 9 deployment settings were changed.

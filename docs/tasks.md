@@ -2,7 +2,7 @@
 
 ## Current Project Status
 
-- Current redesign phase: Phase 6B.6 - Advanced Motion, Transitions and Final Creative Polish
+- Current redesign phase: Phase 7R - Final Regression and Responsive Quality Pass
 - Phase 0 status: Completed
 - Application implementation: Phase 7 complete
 - Phase 1 status: Completed
@@ -19,7 +19,7 @@
 - Phase 6: Completed
 - Phase 7 status: Completed
 - Phase 7: Completed
-- Phase 7R status: Pending; not executed in Phase 6B.6
+- Phase 7R status: Completed with documented limitations
 - Phase 8: Pending
 - Phase 9: Pending
 
@@ -432,6 +432,34 @@
 
 Phase 7 remains completed as originally recorded. Changes to the shared navigation, UI components, and design tokens in Phase 6B.1 require regression checks for all responsive breakpoints, keyboard/axe behavior, production route handling, and bundle output. New Phase 6B.1 results are recorded below rather than rewriting the original Phase 7 evidence.
 
+## Phase 7R - Final Regression and Responsive Quality Pass
+
+### Objectives
+
+- [x] Regress responsive layouts, navigation, routes, metadata, interactions, and accessibility after Phase 6B.
+- [x] Measure final production output and repeat Lighthouse checks after the critical-font preload changes.
+- [x] Resolve verified responsive, loading, and test stability issues without changing approved scope.
+- [x] Preserve demo content and noindex safeguards; leave Phase 8 and Phase 9 on hold.
+
+### Testing Checklist
+
+- [x] Run ESLint, all Vitest tests, production build, and full/production-only npm audits.
+- [x] Run Playwright in Chromium, Firefox, and WebKit across the documented responsive matrix.
+- [x] Audit home, case-study, dialog, menu, filter, and NotFound states with axe and keyboard assertions.
+- [x] Check direct hash offsets, images, local font preloads, browser console, case-study metadata, and dialog bounds.
+- [x] Review production security-sensitive rendering patterns, external-link protections, local SVGs, and dependency audit results.
+- [ ] Manual screen-reader testing and physical iOS Safari testing remain unavailable.
+
+### Completion Status
+
+- Status: Completed with documented limitations.
+- ESLint passed; Vitest passed 106/106; production build passed at 801,742 bytes.
+- Full and production-only `npm audit` each reported zero vulnerabilities.
+- Playwright passed 79 tests with two intentional screenshot-only skips across Chromium 159.0.8154.6, Firefox 159.0, and WebKit 27.2.
+- All eight documented widths, both short-landscape sizes, case-study routes, mobile menu, filters, certificate dialog, NotFound, direct hashes, and demo noindex safeguards passed.
+- Lighthouse scores and security review findings are recorded in [the Phase 7R report](phase-7r-report.md).
+- Known limitations: The app is a client-rendered SPA; demo routes remain noindex; screen-reader testing and physical iOS Safari verification remain open.
+
 ## Phase 6B.1 - Premium Design System, Typography, UI Components, Icon System, and Navigation
 
 ### Objectives
@@ -611,6 +639,6 @@ See the [Phase 6B.5 verification report](phase-6b-redesign.md#phase-6b5-verifica
 - [x] Reflow Expertise into two readable columns from 375px while retaining one column at 320px.
 - [x] Run lint, unit tests, production build, dependency audits, responsive checks and the Chromium/Firefox/WebKit suite.
 - [ ] Manual screen-reader verification remains open.
-- [ ] Phase 7R remains pending and outside this phase.
+- Phase 7R was intentionally outside Phase 6B.6 and was executed separately afterward; see the [Phase 7R report](phase-7r-report.md).
 
 Verification: ESLint passed; Vitest passed 106/106; the production build passed at 801,181 bytes; both dependency audits reported zero vulnerabilities; Playwright passed 70 checks with two intentional screenshot-only skips across the three configured browsers. No Lighthouse run was repeated. See the [Phase 6B.6 report and visual evidence](phase-6b-redesign.md#phase-6b6-final-motion-and-creative-polish).

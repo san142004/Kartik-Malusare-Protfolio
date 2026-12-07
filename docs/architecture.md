@@ -199,6 +199,13 @@ A client-rendered React SPA supplies only one initial HTML shell unless prerende
 - Person structured data remains disabled until real approved identity and URL fields exist.
 - Vercel SPA rewrites and security headers are prepared in `vercel.json`; hosting activation requires deployment.
 
+## Phase 7R Regression Decisions
+
+- The Vite production build injects preload links for the emitted local Inter 400 and Manrope 700 WOFF2 files. The build fails explicitly if either expected font asset is missing.
+- The unconditional profile-image preload was removed from the shared HTML shell because it was unused on case-study routes. The homepage hero image retains high fetch priority.
+- On phone layouts, supporting Expertise titles use the full copy width and artwork stacks below. At 320px the feature title also steps down slightly to prevent mid-word wrapping; the tile grid remains one column at 320px and two columns from 375px.
+- Route-specific metadata remains client-rendered and demo pages remain `noindex`; no canonical domain, sitemap, server rendering, or production indexing is introduced in this phase.
+
 ## Phase 6 Implementation Decisions
 
 - ScrollTrigger registration is centralized in `src/utils/gsap.js`.

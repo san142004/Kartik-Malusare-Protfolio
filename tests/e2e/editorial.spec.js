@@ -24,9 +24,11 @@ test('redesigned sections fit the full responsive matrix and expose readable con
 test('expertise tiles use two columns on roomier phones while staying readable', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/')
+  await page.evaluate(() => document.fonts.ready)
   const grid = page.locator('.expertise-bento__grid')
   for (const width of [320, 375, 425]) {
     await page.setViewportSize({ width, height: 900 })
+    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
     const layout = await grid.evaluate((element) => {
       const cards = [...element.querySelectorAll('.expertise-card')]
       const columns = getComputedStyle(element).gridTemplateColumns.split(' ').length
@@ -34,10 +36,22 @@ test('expertise tiles use two columns on roomier phones while staying readable',
       const readable = cards.every((card) => [...card.querySelectorAll('h3, p')].every((text) =>
         text.scrollWidth <= text.clientWidth + 1,
       ))
-      return { columns, cardWidths, readable }
+      const headingsUnbroken = cards.every((card) => {
+        const heading = card.querySelector('h3')
+        const text = heading.firstChild
+        if (!text || text.nodeType !== Node.TEXT_NODE) return false
+        const range = document.createRange()
+        return [...text.textContent.matchAll(/\S+/g)].every((word) => {
+          range.setStart(text, word.index)
+          range.setEnd(text, word.index + word[0].length)
+          return range.getClientRects().length === 1
+        })
+      })
+      return { columns, cardWidths, readable, headingsUnbroken }
     })
     expect(layout.columns, 'expertise columns at ' + width).toBe(width >= 375 ? 2 : 1)
     expect(layout.readable, 'expertise text at ' + width).toBe(true)
+    expect(layout.headingsUnbroken, 'expertise heading word wrapping at ' + width).toBe(true)
     if (width >= 375) expect(layout.cardWidths[0]).toBeGreaterThan(layout.cardWidths[1] * 1.8)
   }
 })

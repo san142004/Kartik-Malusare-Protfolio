@@ -216,3 +216,7 @@ Education uses numbered lines on Soft Ivory with an original open-book drawing. 
 ## Phase 6B.6 Motion and Responsive Finish
 
 Route changes use a brief opacity and 4px vertical entrance; first render and hash-only navigation remain static. The transition respects reduced motion and reverts safely if navigation changes before completion. Project-card arrows shift subtly on fine-pointer desktops while their links retain fixed hitboxes. Expertise tiles form two columns from 375px and retain a single column at 320px, with artwork and copy remaining readable.
+
+## Phase 7R Responsive Refinement
+
+- On phone widths through 639px, supporting Expertise headings use the full available copy width instead of sharing a narrow row with the icon; their artwork stacks below. At 320px the featured heading uses a slightly smaller size. These adjustments prevent mid-word breaks while retaining the one-column tile grid at 320px and two columns from 375px.

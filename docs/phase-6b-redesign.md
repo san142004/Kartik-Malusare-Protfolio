@@ -333,4 +333,4 @@ ESLint passed. Vitest passed all 106 tests. The production build passed; full an
 
 The build output is 801,181 bytes, 1,902 bytes (0.24%) above Phase 6B.5. Initial JavaScript is 469.07 kB raw / 153.84 kB gzip; CSS is 84.50 / 16.95 kB; and lazy case-study JavaScript is 6.19 / 2.39 kB. No dependencies were added. Lighthouse and manual screen-reader testing were not repeated; the previously documented Lighthouse results and screen-reader limitation remain unchanged.
 
-Phase 6B.6 is complete. Phase 7R remains pending and was not executed.
+Phase 6B.6 is complete. The subsequent Phase 7R final regression found and corrected a phone-width Expertise heading-wrap issue; see the [Phase 7R report](phase-7r-report.md). Phase 7R does not change the recorded 6B.6 implementation or its original test results.

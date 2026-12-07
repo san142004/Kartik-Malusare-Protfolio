@@ -41,6 +41,8 @@ The website will present skills, experience, projects, case studies, certificati
 
 ## Current Development Phase
 
+**Phase 7R - Final Regression and Responsive Quality Pass: Completed with documented limitations**
+
 **Phase 7 - Responsive, Accessibility, Performance, and SEO: Completed**
 
 **Phase 6B.1 - Premium Creative Design System and Navigation: Implemented**
@@ -69,10 +71,10 @@ Phase 8 and Phase 9 are pending.
 
 ## Setup Instructions
 
-Installed runtime:
+Latest QA runtime:
 
-- Node.js 24.18.0
-- npm 12.2.0
+- Node.js 26.13.0
+- npm 12.2.1
 
 Run the project:
 
@@ -86,11 +88,13 @@ npm run test:watch
 npm run preview
 ```
 
+If `npm run dev` reports that `vite` is not recognized, install the project dependencies from this repository directory with `npm install`, then run `npm run dev` again.
+
 The development server uses port 5173. The preview server uses port 4173.
 
 Open `http://localhost:5173/dev/design-system` only during development.
 
-See the [Phase 6B redesign](docs/phase-6b-redesign.md) for implementation details, verification, and screenshot comparisons. Phase 7R remains pending and was not part of Phase 6B.6.
+See the [Phase 6B redesign](docs/phase-6b-redesign.md) and [Phase 7R report](docs/phase-7r-report.md) for implementation details, verification, and visual evidence. Phase 8 real-content integration and Phase 9 deployment remain pending.
 
 ## Deployment Plan
 

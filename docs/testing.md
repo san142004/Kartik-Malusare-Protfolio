@@ -56,3 +56,14 @@ The end-to-end suite uses axe-core through `@axe-core/playwright` against releva
 - The eight-width matrix (320px through 1920px) passed, including 320px single-column and 375px two-column Expertise layouts.
 - Automated axe scans, route transitions/interruption, reduced-motion handling, pointer cleanup, and fixed project-link hitboxes passed.
 - Screen-reader verification remains open; no new Lighthouse run was performed for this phase.
+
+## Phase 7R Executed Results
+
+- ESLint passed; Vitest passed all 106 tests; the production build passed.
+- Full and production-only `npm audit` each reported zero vulnerabilities.
+- Playwright: 79 passed and two intentional screenshot-only skips, serially across Chromium 159.0.8154.6, Firefox 159.0, and WebKit 27.2. No retries were needed.
+- Responsive checks cover 320px, 375px, 425px, 768px, 1024px, 1280px, 1440px, and 1920px. Additional checks cover 667 × 375 and 844 × 390 landscape.
+- Axe checks cover the homepage, all four case-study routes, mobile navigation, project filtering, certificate dialog, and NotFound. Keyboard checks cover menu and dialog focus/escape/restoration, filters, route navigation, and back-to-top.
+- All eight direct section hashes leave the section below the 72px sticky header (measured at about 80px).
+- Native Chrome 158 and Edge 156 were smoke-tested; Playwright WebKit is not a physical iOS Safari test.
+- Screen-reader verification remains open. Axe and browser automation do not establish full WCAG conformance.

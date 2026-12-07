@@ -592,6 +592,7 @@
   }
 
   .expertise-card:not([data-layout="feature"]) h3 {
+    grid-column: 1 / -1;
     margin-top: 0;
     font-size: 1rem;
   }
@@ -603,18 +604,19 @@
 
   .expertise-card:not([data-layout="feature"]) .premium-card__content {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(3.4rem, 0.34fr);
-    align-items: center;
-  }
-}
-
-@media (min-width: 375px) and (max-width: 639px) {
-  .expertise-card:not([data-layout="feature"]) .premium-card__content {
     grid-template-columns: minmax(0, 1fr);
+    align-items: center;
   }
 
   .expertise-card:not([data-layout="feature"]) .expertise-art {
     width: min(100%, 6rem);
+  }
+}
+
+@media (max-width: 374px) {
+  .expertise-card[data-layout="feature"] h3 {
+    font-size: 1.45rem;
+    overflow-wrap: normal;
   }
 }
 
