@@ -73,10 +73,15 @@ function pagesCaseStudyEntries() {
   };
 }
 
-export default defineConfig(({ mode }) => ({
-  base: mode === "/Kartik-Malusare-Protfolio/",
+export default defineConfig(() => ({
+  base: "/Kartik-Malusare-Protfolio/",
 
-  plugins: [react(), tailwindcss(), preloadCriticalFonts(), mode === "pages" && pagesCaseStudyEntries()],
+  plugins: [
+    react(),
+    tailwindcss(),
+    preloadCriticalFonts(),
+    mode === "pages" && pagesCaseStudyEntries(),
+  ],
 
   test: {
     environment: "jsdom",

@@ -12,8 +12,8 @@ import './utils/gsap.js'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <BrowserRouter basename={import.meta.env.BASE_URL}>
-      <App />
-    </BrowserRouter>
+    <BrowserRouter basename="/Kartik-Malusare-Protfolio">
+  <App />
+</BrowserRouter>
   </React.StrictMode>,
 )
