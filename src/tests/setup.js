@@ -1,5 +1,7 @@
 import '@testing-library/jest-dom/vitest'
 
+HTMLCanvasElement.prototype.getContext = () => null
+
 Object.defineProperty(window, 'matchMedia', {
   writable: true,
   value: vi.fn().mockImplementation((query) => ({

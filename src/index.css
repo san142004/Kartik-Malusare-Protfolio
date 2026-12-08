@@ -871,12 +871,16 @@ textarea {
   isolation: isolate;
   margin-top: -4.5rem;
   color: var(--color-ivory);
-  background: var(--surface-deep);
+  background: #080f19;
 }
 
 .cinematic-hero__layout {
   display: grid;
+  position: relative;
+  z-index: 1;
+  grid-template-rows: 1fr auto;
   align-items: center;
+  min-height: 100svh;
   gap: clamp(1.75rem, 4vw, 4rem);
   padding-block: calc(4.5rem + clamp(2.5rem, 6vw, 5.5rem)) 1.25rem;
 }
@@ -887,6 +891,7 @@ textarea {
   display: grid;
   justify-items: start;
   min-width: 0;
+  max-width: 58rem;
 }
 
 .cinematic-hero__eyebrow {
@@ -927,7 +932,6 @@ textarea {
   letter-spacing: -0.056em;
   word-spacing: 0.025em;
   overflow-wrap: anywhere;
-  text-wrap: balance;
 }
 
 .cinematic-hero__title span {
@@ -968,121 +972,64 @@ textarea {
   min-height: 44px;
 }
 
+.cinematic-hero__actions .button:hover:not(:disabled):not([aria-disabled="true"]) {
+  transform: none;
+}
+
 .cinematic-hero__copy > :last-child:not(.cinematic-hero__actions) {
   margin-top: 1rem;
 }
 
-.hero-animated-background {
+.hero-wave,
+.hero-wave__canvas,
+.hero-wave__fallback,
+.hero-wave__atmosphere,
+.hero-wave__shade {
   position: absolute;
-  z-index: -1;
   inset: 0;
-  overflow: hidden;
   pointer-events: none;
 }
 
-.hero-light,
-.hero-grid {
-  position: absolute;
-  inset: 0;
-}
-
-.hero-light {
-  background:
-    radial-gradient(ellipse at 77% 49%, rgb(22 184 166 / 21%), transparent 46%),
-    radial-gradient(ellipse at 88% 12%, var(--color-surface-dark), transparent 54%),
-    radial-gradient(ellipse at 18% 100%, var(--color-primary), transparent 53%);
-}
-
-.hero-grid {
-  background: repeating-linear-gradient(90deg, rgb(148 163 184 / 9%) 0 1px, transparent 1px 48px),
-    repeating-linear-gradient(rgb(148 163 184 / 9%) 0 1px, transparent 1px 48px);
-  mask-image: radial-gradient(ellipse at 76% 50%, black, transparent 64%);
-}
-
-.hero-spotlight {
-  position: absolute;
-  inset: 0 auto auto 0;
-  width: min(32rem, 65vw);
-  aspect-ratio: 1;
-  background: radial-gradient(circle, rgb(94 234 212 / 17%), transparent 69%);
-  border-radius: 50%;
-  opacity: 0;
-  transform: translate3d(calc(var(--hero-x, 50vw) - 50%), calc(var(--hero-y, 50%) - 50%), 0);
-  transition: transform 140ms var(--ease-premium), opacity 280ms ease;
-}
-
-[data-hero-pointer-active] .hero-spotlight {
-  opacity: 1;
-}
-
-.hero-portrait {
-  position: relative;
-  width: min(100%, 32rem);
-  margin-inline: auto;
-  aspect-ratio: 1 / 1.02;
-  pointer-events: none;
-}
-
-.hero-portrait__planes {
-  position: absolute;
-  inset: 0;
-  transform: translate3d(var(--portrait-x, 0px), var(--portrait-y, 0px), 0);
-  transition: transform 260ms var(--ease-premium);
-}
-
-.hero-orbit {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  color: var(--color-luminous);
-}
-
-.hero-portrait__rim,
-.hero-portrait__frame {
-  position: absolute;
-  border-radius: 48% 48% 4px 4px / 36% 36% 4px 4px;
-}
-
-.hero-portrait__rim {
-  inset: 4% 17% 10% 13%;
-  border: 1px solid rgb(94 234 212 / 43%);
-  box-shadow: 0 0 3rem rgb(22 184 166 / 11%);
-}
-
-.hero-portrait__frame {
-  inset: 7% 19% 8% 15%;
-  display: grid;
+.hero-wave {
   overflow: hidden;
-  border: 1px solid rgb(94 234 212 / 50%);
-  background: var(--color-primary);
 }
 
-.hero-portrait__frame img {
+.hero-wave__canvas {
+  display: block;
   width: 100%;
   height: 100%;
-  min-height: 0;
-  object-fit: cover;
-  object-position: center 35%;
 }
 
-.hero-portrait__frame img.hero-portrait__placeholder {
-  object-fit: contain;
-  object-position: center bottom;
+.hero-wave__canvas[data-ready] + .hero-wave__fallback {
+  display: none;
 }
 
-.hero-portrait__target {
+.hero-wave__fallback {
+  background: repeating-radial-gradient(ellipse at 94% -12%, transparent 0 21px,
+    rgb(94 234 212 / 17%) 22px, transparent 24px 34px);
+  mask-image: radial-gradient(ellipse at 83% 65%, black, transparent 67%);
+}
+
+.hero-wave__atmosphere {
+  background:
+    radial-gradient(ellipse at 81% 61%, rgb(22 184 166 / 16%), transparent 47%),
+    radial-gradient(ellipse at 100% 5%, rgb(16 28 44 / 94%), transparent 65%);
+}
+
+.hero-wave__pointer-light {
   position: absolute;
-  inset: auto auto 16% 6%;
+  top: 0;
+  left: 0;
+  width: min(38vw, 34rem);
+  aspect-ratio: 1;
+  opacity: 0;
+  background: radial-gradient(circle, rgb(94 234 212 / 16%), transparent 68%);
 }
 
-.hero-portrait__signal {
-  position: absolute;
-  inset: auto 0 9% auto;
-  width: 22%;
-  padding: 0.45rem;
-  border: 1px solid rgb(94 234 212 / 28%);
-  background: var(--surface-deep);
-  color: var(--color-luminous);
+.hero-wave__shade {
+  background:
+    linear-gradient(90deg, rgb(8 15 25 / 76%) 0%, rgb(8 15 25 / 57%) 39%, transparent 81%),
+    linear-gradient(0deg, rgb(8 15 25 / 88%) 0%, transparent 32%, transparent 80%, rgb(8 15 25 / 55%));
 }
 
 .cinematic-hero__footer {
@@ -1091,7 +1038,6 @@ textarea {
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0.25rem 1.5rem;
-  grid-column: 1 / -1;
   padding-top: 0.75rem;
   border-top: 1px solid rgb(148 163 184 / 25%);
 }
@@ -1141,14 +1087,31 @@ textarea {
   border-radius: 50%;
 }
 
-@media (min-width: 768px) {
-  .cinematic-hero__layout {
-    grid-template-columns: minmax(0, 1.17fr) minmax(0, 1fr);
-    grid-template-rows: 1fr auto;
-    min-height: min(100svh, 52rem);
-    column-gap: clamp(0.5rem, 2.5vw, 2.5rem);
-  }
+.cinematic-hero__footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
 
+.cinematic-hero__motion {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgb(148 163 184 / 42%);
+  border-radius: 50%;
+  color: var(--color-muted);
+  background: rgb(8 15 25 / 64%);
+  cursor: pointer;
+}
+
+.cinematic-hero__motion:hover,
+.cinematic-hero__motion:focus-visible {
+  color: var(--color-luminous);
+  border-color: currentColor;
+}
+
+@media (min-width: 768px) {
   .cinematic-hero__title {
     font-size: clamp(3rem, 6.2vw, 5.8rem);
   }
@@ -1159,29 +1122,15 @@ textarea {
   }
 }
 
-@media (min-width: 1024px) {
-  .cinematic-hero__layout { min-height: 100svh; }
-}
-
-@media (max-width: 899px) {
-  .hero-portrait__target {
-    display: none;
-  }
-}
-
 @media (max-width: 767px) {
-  .hero-portrait {
-    max-width: 23rem;
+  .hero-wave__shade {
+    background: linear-gradient(180deg, rgb(8 15 25 / 60%), rgb(8 15 25 / 68%) 36%,
+      rgb(8 15 25 / 26%) 76%, rgb(8 15 25 / 92%));
   }
 
   .cinematic-hero__scroll span {
     display: none;
   }
-}
-
-@media (hover: none), (pointer: coarse), (prefers-reduced-motion: reduce) {
-  .hero-spotlight { display: none; }
-  .hero-portrait__planes { transform: none; }
 }
 
 .navbar-link::after {

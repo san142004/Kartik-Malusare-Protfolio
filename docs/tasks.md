@@ -642,3 +642,15 @@ See the [Phase 6B.5 verification report](phase-6b-redesign.md#phase-6b5-verifica
 - Phase 7R was intentionally outside Phase 6B.6 and was executed separately afterward; see the [Phase 7R report](phase-7r-report.md).
 
 Verification: ESLint passed; Vitest passed 106/106; the production build passed at 801,181 bytes; both dependency audits reported zero vulnerabilities; Playwright passed 70 checks with two intentional screenshot-only skips across the three configured browsers. No Lighthouse run was repeated. See the [Phase 6B.6 report and visual evidence](phase-6b-redesign.md#phase-6b6-final-motion-and-creative-polish).
+
+## Hero redesign
+
+- [x] Replace the portrait, orbit, and two-column layout with a full-width Canvas 2D data wave background and coordinated GSAP text entrances.
+- [x] Verify keyboard pause/play and responsive layout from 320px to 1920px, including touch behavior, reduced motion, and the no-canvas fallback.
+- [x] Confirm the wave loop stops offscreen and on a simulated tab visibility change. Verify frame cancellation and observer cleanup under React Strict Mode.
+- [x] Pass lint, all 105 unit tests, the production build, and the GitHub Pages build and preview.
+- [x] Pass all 15 Hero Playwright checks across Chromium, Firefox, and WebKit.
+- [x] Verify all four direct case-study routes, both critical font preloads, demo noindex metadata, and the existing About portrait in the Pages preview.
+- [x] Capture the 375px, 768px, and 1440px Hero screenshots under `reports/hero-wave/` and pass the Hero axe accessibility scan.
+
+Phase 8 and Phase 9 remain on hold.

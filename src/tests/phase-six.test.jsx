@@ -2,7 +2,6 @@ import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import Reveal from '../components/animations/Reveal.jsx'
-import AnimatedBackground from '../components/animations/AnimatedBackground.jsx'
 import Projects from '../components/sections/Projects.jsx'
 import BackToTop from '../components/ui/BackToTop.jsx'
 import Navbar from '../components/layout/Navbar.jsx'
@@ -34,10 +33,6 @@ describe('Phase 6 animation foundation', () => {
     expect(screen.getByText('Reduced motion')).toBeInTheDocument()
   })
 
-  it('marks the animated hero background as decorative', () => {
-    const { container } = render(<AnimatedBackground />)
-    expect(container.firstChild).toHaveAttribute('aria-hidden', 'true')
-  })
 })
 
 describe('Phase 6 interactions', () => {

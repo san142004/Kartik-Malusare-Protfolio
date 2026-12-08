@@ -48,7 +48,7 @@ describe('Phase 2 Hero', () => {
     renderWithRouter(<Hero />)
     expect(screen.getByRole('heading', { level: 1, name: profile.heroHeadline })).toBeInTheDocument()
     expect(screen.getByText(profile.designation)).toBeInTheDocument()
-    expect(screen.getByRole('img', { name: profile.profileImageAlt })).toHaveAttribute('src', profile.profileImage)
+    expect(screen.queryByRole('img', { name: profile.profileImageAlt })).not.toBeInTheDocument()
   })
 
   it('renders only a valid resume link', () => {
