@@ -73,7 +73,7 @@ function pagesCaseStudyEntries() {
   };
 }
 
-export default defineConfig(() => ({
+export default defineConfig(({ mode }) => ({
   base: "/Kartik-Malusare-Protfolio/",
 
   plugins: [
