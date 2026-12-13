@@ -31,6 +31,7 @@
 - The new brief supersedes the previous palette and approves six reported figures for the 6 December webinar only. November remains separate. The figures have not been independently verified.
 - Production and Pages builds, lint and all 103 unit tests passed. Checked the Pages subpath, both case studies, camera reversal, final counters and responsive layouts from 320 to 1920 pixels. Local captures are in `reports/cinematic/`.
 - Pending assets include the portrait, campaign screenshots and credentials. Retained the KM monogram and illustrations. Mobile frame rate remains unverified. No deployment was performed.
+- GitHub Pages deployment fix: enabled automatic `push` triggers on `main` in `.github/workflows/pages.yml` alongside `workflow_dispatch`, and added `404.html` emission in `vite.config.js` for `--mode pages`. Lint, 103 unit tests, and `--mode pages` build passed.
 
 ## Phase 0 - Planning and Documentation
 

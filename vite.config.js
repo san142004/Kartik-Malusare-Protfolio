@@ -69,6 +69,12 @@ function pagesCaseStudyEntries() {
           source: html.source,
         });
       }
+
+      this.emitFile({
+        type: "asset",
+        fileName: "404.html",
+        source: html.source,
+      });
     },
   };
 }
