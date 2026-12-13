@@ -12,25 +12,26 @@ import { gsap, ScrollTrigger } from '../utils/gsap.js'
 afterEach(() => vi.restoreAllMocks())
 
 it('keeps the biography, ordered professional focus list, and portrait alternative', () => {
-  render(<About />)
+  const portrait = { ...profile, aboutImage: '/portrait.webp', aboutImageAlt: 'Profile portrait' }
+  render(<About content={portrait} />)
   profile.biography.forEach((paragraph) => expect(screen.getByText(paragraph)).toBeVisible())
   const focus = within(screen.getByRole('list', { name: 'Professional focus' }))
   expect(focus.getAllByRole('heading').map((heading) => heading.textContent)).toEqual(profile.focusPoints.map(({ title }) => title))
-  expect(screen.getByRole('img', { name: profile.aboutImageAlt })).toHaveAttribute('width', '640')
+  expect(screen.getByRole('img', { name: portrait.aboutImageAlt })).toHaveAttribute('width', '640')
 })
 
-it('uses the local placeholder after a replacement portrait fails', () => {
+it('hides a broken portrait when no fallback is supplied', () => {
   render(<About content={{ ...profile, aboutImage: '/broken.webp', aboutImageAlt: 'Replacement portrait' }} />)
   fireEvent.error(screen.getByRole('img', { name: 'Replacement portrait' }))
-  expect(screen.getByRole('img', { name: profile.aboutImageAlt })).toHaveAttribute('src', profile.aboutImage)
+  expect(screen.queryByRole('img')).toBeNull()
 })
 
-it('renders eight distinct decorative expertise illustrations in data order', () => {
+it('renders four distinct decorative expertise illustrations in data order', () => {
   const { container } = render(<Expertise />)
   expect(screen.getAllByRole('heading', { level: 3 }).map((heading) => heading.textContent)).toEqual(expertise.map(({ title }) => title))
   const graphics = [...container.querySelectorAll('.expertise-art[aria-hidden="true"]')]
-  expect(graphics).toHaveLength(8)
-  expect(new Set(graphics.map((graphic) => graphic.innerHTML)).size).toBe(8)
+  expect(graphics).toHaveLength(4)
+  expect(new Set(graphics.map((graphic) => graphic.innerHTML)).size).toBe(4)
   expect(screen.queryByRole('button')).not.toBeInTheDocument()
 })
 

@@ -2,11 +2,36 @@
 import AxeBuilder from '@axe-core/playwright'
 
 const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']
-const slugs = ['ecommerce-campaign', 'search-advertising', 'brand-awareness', 'performance-analytics']
+const slugs = ['webinar-leads', 'webinar-november']
+
+test('scroll, orbit controls and reported campaign values work with and without motion', async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto('/')
+  const camera = page.locator('.flight-camera')
+  const depth = () => camera.evaluate((node) => new DOMMatrix(getComputedStyle(node).transform).m43)
+  await page.evaluate(() => window.scrollTo({ top: 400, behavior: 'instant' }))
+  await expect.poll(depth).toBeGreaterThan(0)
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+  await expect.poll(depth).toBe(0)
+  const orbit = page.locator('.tool-universe')
+  await orbit.getByRole('button', { name: /Google Ads/ }).focus()
+  await expect(orbit.locator('.tool-caption')).toContainText('Currently learning')
+  await orbit.getByRole('button', { name: /ChatGPT/ }).focus()
+  await expect(orbit.locator('.tool-caption')).toContainText('To explore')
+  const panel = page.locator('#projects .results-panel')
+  await panel.scrollIntoViewIfNeeded()
+  const values = ['156', '₹17.40', '₹2,714.35', '45,901', '38,123', '1.20']
+  await expect(panel.locator('[data-count]')).toHaveText(values)
+  await panel.getByRole('button', { name: 'Frequency 1.20' }).click()
+  await expect(panel.locator('[aria-live]')).toContainText('Average number of impressions')
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await expect(panel.locator('[data-count]')).toHaveText(values)
+  await expect.poll(depth).toBe(0)
+})
 
 test('journey and case study layouts fit all eight widths and short landscape', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  for (const route of ['/#experience', '/projects/ecommerce-campaign']) {
+  for (const route of ['/#experience', '/projects/webinar-leads']) {
     await page.goto(route)
     await expect(page.locator('h1')).toHaveCount(1)
     await page.evaluate(() => document.fonts.ready)
@@ -54,7 +79,7 @@ test('project arrow responds to pointer motion without shifting its link hitbox'
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.emulateMedia({ reducedMotion: 'no-preference' })
   await page.goto('/#projects')
-  const link = page.getByRole('link', { name: 'View Case Study: E-commerce Performance Marketing Campaign' })
+  const link = page.getByRole('link', { name: 'View Case Study: Webinar Lead Generation Campaign' })
   const arrow = link.locator('.showcase-link__icon')
   await arrow.scrollIntoViewIfNeeded()
   const before = await link.boundingBox()
@@ -82,7 +107,7 @@ test('each case opens directly and the next project preserves browser history', 
   await expect(page).toHaveURL(href)
   await expect(page.locator('#main-content')).toBeFocused()
   await page.goBack()
-  await expect(page).toHaveURL('/projects/performance-analytics')
+  await expect(page).toHaveURL('/projects/webinar-november')
   await page.goForward()
   await expect(page).toHaveURL(href)
   await page.getByRole('link', { name: 'Back to Projects' }).click()
@@ -95,12 +120,12 @@ test('mobile project controls and editorial case study pass axe', async ({ page 
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/#projects')
   const filters = page.getByRole('group', { name: 'Filter projects by category' })
-  await filters.getByRole('button', { name: 'Google Ads' }).click()
-  await filters.getByRole('button', { name: 'Analytics' }).click()
-  await expect(filters.getByRole('button', { name: 'Analytics' })).toHaveAttribute('aria-pressed', 'true')
+  await filters.getByRole('button', { name: 'Meta Ads' }).click()
+  await filters.getByRole('button', { name: 'Webinar' }).click()
+  await expect(filters.getByRole('button', { name: 'Webinar' })).toHaveAttribute('aria-pressed', 'true')
   await expect(page.locator('#projects article')).toHaveCount(1)
   expect((await new AxeBuilder({ page }).include('#projects').withTags(tags).analyze()).violations).toEqual([])
-  await page.goto('/projects/ecommerce-campaign')
+  await page.goto('/projects/webinar-leads')
   await expect(page.locator('#case-title')).toBeVisible()
   expect((await new AxeBuilder({ page }).withTags(tags).analyze()).violations).toEqual([])
 })

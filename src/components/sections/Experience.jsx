@@ -29,9 +29,9 @@ function Experience({ items = experience }) {
   return (
     <section ref={ref} id="experience" className="professional-journey" aria-labelledby="experience-heading">
       <Container>
-        <SectionHeading id="experience-heading" number="04" eyebrow="Professional experience"
-          title="My Professional Journey" theme="dark"
-          description="A journey of learning, professional development, and marketing experience." />
+        <SectionHeading id="experience-heading" number="04" eyebrow="Practical experience"
+          title="Experience & Learning" theme="dark"
+          description="College event promotion and my ongoing studies in performance marketing." />
 
         <div className="journey-track" ref={rail}>
           <div className="journey-track__rail" aria-hidden="true"><span ref={fill} /></div>
@@ -41,7 +41,7 @@ function Experience({ items = experience }) {
                 <span className="journey-milestone__marker" aria-hidden="true" />
                 <div className="journey-milestone__date">
                   {item.startDate && <span className="journey-milestone__year" aria-hidden="true">{item.startDate.slice(0, 4)}</span>}
-                  <p>{formatDuration(item)}</p>
+                  <p>{item.context || formatDuration(item)}</p>
                 </div>
                 <Card variant="spotlight" className="journey-milestone__card">
                   <div className="journey-milestone__lead">

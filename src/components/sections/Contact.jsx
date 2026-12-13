@@ -5,7 +5,7 @@ import PremiumIcon from '../ui/PremiumIcon.jsx'
 import Button from '../ui/Button.jsx'
 import { ContactOrbit } from '../graphics/ClosingGraphics.jsx'
 import { profile } from '../../data/profile.js'
-import { publicAssetUrl, emailHref, getSocialLinks, isLocalPdfPath, phoneHref } from '../../utils/urls.js'
+import { publicAssetUrl, emailHref, getSocialLinks, isSafeHttpUrl, isLocalPdfPath, phoneHref } from '../../utils/urls.js'
 import useSectionTimeline, { sectionMotion } from '../../hooks/useSectionTimeline.js'
 import useReducedMotion from '../../hooks/useReducedMotion.js'
 import useSectionSpotlight from '../../hooks/useSectionSpotlight.js'
@@ -36,20 +36,26 @@ export default function Contact({ content = profile }) {
   const email = emailHref(content.email)
   const phone = phoneHref(content.phone)
   const hasAddress = email || phone || content.location
-  const hasSocials = getSocialLinks(content.socialLinks).length > 0
+  const links = isSafeHttpUrl(content.portfolioUrl)
+    ? { ...content.socialLinks, portfolio: content.portfolioUrl }
+    : content.socialLinks
+  const hasSocials = getSocialLinks(links).length > 0
   const resume = isLocalPdfPath(content.resumePath)
 
   return (
     <section ref={ref} id="contact" className="closing-contact" aria-labelledby="contact-heading">
       <div aria-hidden="true" className="contact-field">
         <ContactOrbit />
+        <div className="dust" />
+        <div className="dust dust-far" />
         <div className="contact-field__spotlight" />
       </div>
       <Container className="contact-layout">
         <div className="contact-intro">
-          <p className="closing-label contact-kicker"><span>08</span> Professional connections</p>
+          <p className="closing-label contact-kicker"><span>07</span> Professional connections</p>
           <h2 id="contact-heading" className="contact-title">Let's <span>Connect</span></h2>
-          <p className="contact-intro__description">Open to professional conversations, knowledge sharing, and meaningful connections.</p>
+          <p className="contact-intro__description">{content.contactIntro}</p>
+          {content.opportunities && <p className="contact-intro__description">{content.opportunities}</p>}
         </div>
         <div className="contact-panel">
           {hasAddress && (
@@ -62,7 +68,7 @@ export default function Contact({ content = profile }) {
           {!hasAddress && !hasSocials && (
             <p className="contact-panel__notice">Development demo: approved professional contact information has not been provided yet.</p>
           )}
-          <SocialLinks links={content.socialLinks} className="contact-panel__socials" />
+          <SocialLinks links={links} className="contact-panel__socials" />
           {resume && (
             <Button href={publicAssetUrl(content.resumePath)} download variant="outline" className="button--on-dark contact-panel__resume"
               leadingIcon={<Download size={18} aria-hidden="true" />}>

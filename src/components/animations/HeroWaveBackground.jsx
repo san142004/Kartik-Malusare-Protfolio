@@ -16,11 +16,14 @@ function createMesh(context, width) {
   const xs = positions.map((u) => (u * 1.12 - 0.06) * width)
   const ys = Array.from({ length: rows }, () => new Float32Array(columns + 1))
   const ink = context.createLinearGradient(0, 0, width, 0)
-  ink.addColorStop(0, 'rgba(22, 184, 166, 0.24)')
-  ink.addColorStop(0.43, 'rgba(22, 184, 166, 0.48)')
-  ink.addColorStop(0.82, 'rgba(94, 234, 212, 0.82)')
-  ink.addColorStop(1, 'rgba(22, 184, 166, 0.52)')
-  return { compact, rows, columns, positions, xs, ys, ink }
+  const palette = getComputedStyle(context.canvas)
+  const wine = palette.getPropertyValue('--rgb-wine')
+  const rose = palette.getPropertyValue('--rgb-rose-soft')
+  ink.addColorStop(0, `rgb(${wine} / 24%)`)
+  ink.addColorStop(0.43, `rgb(${wine} / 52%)`)
+  ink.addColorStop(0.82, `rgb(${rose} / 70%)`)
+  ink.addColorStop(1, `rgb(${wine} / 62%)`)
+  return { compact, rows, columns, positions, xs, ys, ink, particles: `rgb(${rose} / 72%)` }
 }
 
 function drawMesh(context, mesh, width, height, time, pointer) {
@@ -31,7 +34,7 @@ function drawMesh(context, mesh, width, height, time, pointer) {
   context.clearRect(0, 0, width, height)
   context.lineWidth = 1
   context.strokeStyle = ink
-  context.fillStyle = ink
+  context.fillStyle = mesh.particles
 
   for (const { depth, speed, amplitude, opacity } of layers) {
     const phase = motionTime * speed + depth * 2.6
@@ -85,7 +88,7 @@ function drawMesh(context, mesh, width, height, time, pointer) {
   context.globalAlpha = 1
 }
 
-export default function HeroWaveBackground({ rootRef, paused, reducedMotion, onCanvasAvailability }) {
+export default function HeroWaveBackground({ rootRef, reducedMotion }) {
   const canvasRef = useRef(null)
   const lightRef = useRef(null)
   const elapsedRef = useRef(0)
@@ -100,7 +103,6 @@ export default function HeroWaveBackground({ rootRef, paused, reducedMotion, onC
     } catch {
       // CSS supplies a static composition when Canvas 2D is unavailable.
     }
-    onCanvasAvailability(Boolean(context))
     if (!context) return undefined
     canvas.setAttribute('data-ready', '')
 
@@ -114,7 +116,7 @@ export default function HeroWaveBackground({ rootRef, paused, reducedMotion, onC
     let visible = typeof IntersectionObserver === 'undefined'
     let frame
     let previousTime
-    const motionAllowed = !paused && !reducedMotion
+    const motionAllowed = !reducedMotion
 
     const draw = () => {
       if (!mesh) return
@@ -167,10 +169,10 @@ export default function HeroWaveBackground({ rootRef, paused, reducedMotion, onC
       }
       pointer.strength += ((pointerEvent ? 1 : 0) - pointer.strength) * ease
       if (!pointerEvent && pointer.strength < 0.002) pointer.strength = 0
-      if (pointer.strength) {
+      if (pointer.strength || light.style.opacity !== '0') {
         light.style.transform = `translate(${pointer.x}px, ${pointer.y}px) translate(-50%, -50%)`
+        light.style.opacity = pointer.strength
       }
-      light.style.opacity = pointer.strength
       draw()
       frame = window.requestAnimationFrame(tick)
     }
@@ -184,7 +186,9 @@ export default function HeroWaveBackground({ rootRef, paused, reducedMotion, onC
       light.style.opacity = 0
     }
 
+    let disposed = false
     const sync = () => {
+      if (disposed) return
       if (motionAllowed && visible && !document.hidden) {
         frame ??= window.requestAnimationFrame(tick)
       } else {
@@ -216,6 +220,7 @@ export default function HeroWaveBackground({ rootRef, paused, reducedMotion, onC
     }
 
     return () => {
+      disposed = true
       stop()
       resizeObserver?.disconnect()
       intersectionObserver?.disconnect()
@@ -228,7 +233,7 @@ export default function HeroWaveBackground({ rootRef, paused, reducedMotion, onC
       window.removeEventListener('blur', clearPointer)
       canvas.removeAttribute('data-ready')
     }
-  }, [rootRef, paused, reducedMotion, onCanvasAvailability])
+  }, [rootRef, reducedMotion])
 
   return (
     <div className="hero-wave" aria-hidden="true">

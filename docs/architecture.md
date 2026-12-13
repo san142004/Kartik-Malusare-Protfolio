@@ -264,3 +264,11 @@ A client-rendered React SPA supplies only one initial HTML shell unless prerende
 - The project-card arrow reuses `useMagneticInteraction` on a decorative icon wrapper, not on the link target. Pointer listeners and CSS variables are cleaned up on exit and unmount, leaving the 44px link hitbox fixed.
 - Expertise uses two columns from 375px through tablet widths and remains one column at 320px. Desktop bento breakpoints and card content are unchanged.
 - No dependencies or network assets were added.
+
+
+## Phase 7T Theme and Build-Base Decisions
+
+- Semantic theme values and translucent RGB channels live in `src/index.css`; Tailwind CSS v4 consumes the same palette through `@theme`. Section CSS, Canvas colors, inline artwork, and local SVG placeholders follow the Wine Red / Ivory / Black client palette.
+- The standard Vite build uses `/`; `--mode pages` uses `/Kartik-Malusare-Protfolio/`. `BrowserRouter` derives its basename from `import.meta.env.BASE_URL`, so direct routes and emitted case-study HTML agree with each build mode.
+- The existing Hero remains a full-width Canvas section. Canvas uses Wine Red waves and restrained Soft Rose particles; existing pointer, visibility, cleanup, pause, and reduced-motion behavior is preserved.
+- No route, demo content, metrics policy, dependency, backend, tracking, or lead-generation behavior was added. Phase 8 and Phase 9 remain on hold.

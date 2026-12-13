@@ -3,13 +3,17 @@ import useReducedMotion from '../../hooks/useReducedMotion.js'
 
 import usePointerEffect from '../../hooks/usePointerEffect.js'
 
-function renderSpotlight(element, x, y) {
+function renderSpotlight(element, x, y, { width, height }) {
+  element.style.setProperty('--tilt-x', (0.5 - y / height) * 8 + 'deg')
+  element.style.setProperty('--tilt-y', (x / width - 0.5) * 9 + 'deg')
   element.style.setProperty('--spotlight-x', x + 'px')
   element.style.setProperty('--spotlight-y', y + 'px')
   element.style.setProperty('--spotlight-opacity', '1')
 }
 
 function resetSpotlight(element) {
+  element.style.removeProperty('--tilt-x')
+  element.style.removeProperty('--tilt-y')
   element.style.removeProperty('--spotlight-x')
   element.style.removeProperty('--spotlight-y')
   element.style.setProperty('--spotlight-opacity', '0')

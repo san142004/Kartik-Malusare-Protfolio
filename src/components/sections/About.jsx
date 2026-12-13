@@ -16,8 +16,8 @@ function animateAbout(timeline, select) {
     .from(select('[data-about-rule]'), { scaleX: 0, duration: motion.duration.reveal }, 0)
   const image = select('[data-about-image]')
   if (image.length) {
-    timeline.fromTo(image, { clipPath: 'inset(0 0 14% 0)' },
-      { clipPath: 'inset(0 0 0% 0)', duration: motion.duration.image }, 0.06)
+    timeline.fromTo(image, { clipPath: 'inset(0 0 14% 0)', scale: 0.88, rotationY: -16 },
+      { clipPath: 'inset(0 0 0% 0)', scale: 1, rotationY: 0, duration: motion.duration.image }, 0.06)
   }
   const copy = select('[data-about-copy]')
   if (copy.length) timeline.from(copy, sectionMotion.item, 0.15)
@@ -36,14 +36,14 @@ function About({ content = profile }) {
       <Container>
         <div className="editorial-about__grid">
           <header className="editorial-about__header">
-            <p className="editorial-kicker" data-about-intro>01 <span>The professional</span></p>
+            <p className="editorial-kicker" data-about-intro>01 <span>Meet the Marketer</span></p>
             {content.isDemo && <p className="editorial-about__demo" data-about-intro>Development demo profile</p>}
             <h2 id="about-heading" data-about-intro>
               {hasAccent ? <>{content.aboutHeading.slice(0, -accent.length)}<span>{accent}</span></> : content.aboutHeading}
             </h2>
           </header>
 
-          {image.src && (
+          {image.src ? (
             <figure className="editorial-about__portrait">
               <span className="editorial-about__folio" aria-hidden="true">01</span>
               <div className="editorial-about__image" data-about-image>
@@ -59,6 +59,10 @@ function About({ content = profile }) {
               </div>
               <figcaption>{content.name}{content.isDemo && <span>Profile placeholder</span>}</figcaption>
             </figure>
+          ) : (
+            <div className="editorial-about__portrait identity-art" aria-hidden="true">
+              <div data-about-image><i /><i /><strong>{content.initials}</strong></div>
+            </div>
           )}
 
           <div className="editorial-about__body">
@@ -67,7 +71,7 @@ function About({ content = profile }) {
             {!!content.focusPoints?.length && (
               <ol className="editorial-about__focus" aria-label="Professional focus">
                 {content.focusPoints.map((point, index) => (
-                  <li key={point.title} data-about-copy>
+                  <li key={point.title} data-about-copy data-depth>
                     <span className="editorial-about__focus-index" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
                     <div>
                       <h3>{point.title}</h3>

@@ -1,6 +1,6 @@
 function Section({ children, variant = 'light', id, className = '', as: Component = 'section', ...props }) {
   const variants = {
-    dark: 'bg-primary text-white',
+    dark: 'bg-primary text-ivory',
     light: 'bg-ivory text-primary',
     soft: 'bg-surface-light text-primary',
   }

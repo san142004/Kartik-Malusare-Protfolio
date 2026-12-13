@@ -9,13 +9,13 @@ import Footer from '../components/layout/Footer.jsx'
 import Navbar from '../components/layout/Navbar.jsx'
 import Home from '../pages/Home.jsx'
 import ProjectDetails from '../pages/ProjectDetails.jsx'
-import { certifications } from '../data/certifications.js'
+import { certifications } from './credentialFixtures.js'
 import { education } from '../data/education.js'
 import { navigation } from '../data/navigation.js'
 
 describe('Phase 5 certifications', () => {
   it('renders the section heading and illustrative certificate cards', () => {
-    render(<MemoryRouter><Certifications /></MemoryRouter>)
+    render(<MemoryRouter><Certifications items={certifications} /></MemoryRouter>)
     expect(screen.getByRole('heading', { level: 2, name: 'Certifications & Achievements' })).toBeInTheDocument()
     certifications.forEach((certificate) => {
       expect(screen.getByRole('heading', { level: 3, name: certificate.title })).toBeInTheDocument()
@@ -39,19 +39,20 @@ describe('Phase 5 certifications', () => {
 })
 
 describe('Phase 5 education', () => {
-  it('renders demo education and optional data safely', () => {
+  it('renders education and optional data safely', () => {
     render(<MemoryRouter><Education /></MemoryRouter>)
     expect(screen.getByRole('heading', { level: 2, name: 'Academic Background' })).toBeInTheDocument()
     education.forEach((item) => {
       expect(screen.getByRole('heading', { level: 3, name: item.qualification })).toBeInTheDocument()
-      expect(screen.getByText(item.institution)).toBeInTheDocument()
+      expect(screen.getByText('Passing year ' + item.passingYear)).toBeVisible()
+      if (item.institution) expect(screen.getByText(item.institution)).toBeInTheDocument()
     })
   })
 })
 
 describe('Phase 5 contact and footer', () => {
   it('renders a demo notice when contact and social data are unavailable', () => {
-    render(<MemoryRouter><Contact /></MemoryRouter>)
+    render(<MemoryRouter><Contact content={{}} /></MemoryRouter>)
     expect(screen.getByText(/approved professional contact information has not been provided/i)).toBeInTheDocument()
   })
 
@@ -80,13 +81,14 @@ describe('Phase 5 navigation and integration', () => {
     const { container } = render(<MemoryRouter><Home /></MemoryRouter>)
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
     const ids = [...container.querySelectorAll('section[id]')].map((section) => section.id)
-    ;['certifications', 'education', 'contact'].forEach((id) => expect(ids).toContain(id))
+    expect(ids).not.toContain('certifications')
+    ;['education', 'contact'].forEach((id) => expect(ids).toContain(id))
     expect(new Set(ids).size).toBe(ids.length)
   })
 
   it('renders the shared footer on a valid case study page', () => {
     render(
-      <MemoryRouter initialEntries={['/projects/ecommerce-campaign']}>
+      <MemoryRouter initialEntries={['/projects/webinar-leads']}>
         <Routes>
           <Route path="/projects/:slug" element={<ProjectDetails />} />
         </Routes>

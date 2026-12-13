@@ -334,3 +334,12 @@ ESLint passed. Vitest passed all 106 tests. The production build passed; full an
 The build output is 801,181 bytes, 1,902 bytes (0.24%) above Phase 6B.5. Initial JavaScript is 469.07 kB raw / 153.84 kB gzip; CSS is 84.50 / 16.95 kB; and lazy case-study JavaScript is 6.19 / 2.39 kB. No dependencies were added. Lighthouse and manual screen-reader testing were not repeated; the previously documented Lighthouse results and screen-reader limitation remain unchanged.
 
 Phase 6B.6 is complete. The subsequent Phase 7R final regression found and corrected a phone-width Expertise heading-wrap issue; see the [Phase 7R report](phase-7r-report.md). Phase 7R does not change the recorded 6B.6 implementation or its original test results.
+
+
+## Phase 7T Client-approved Luxury Theme Migration
+
+The active theme now uses the client-approved Wine Red `#722F37`, Ivory `#F5F0E6`, and Black `#191716` palette. Shared tokens, section surfaces, local SVG artwork, Canvas colors, spots/glows, navigation, controls, credential UI, case studies, footer, favicon, and development design-system preview were migrated. The full-width Hero and its existing pointer-driven Canvas remain in place. The profile illustration, eight skill illustrations, demo data, route behavior, font preloads, animations, cleanup, and reduced-motion behavior are retained.
+
+The standard build now uses a root base path, while Pages mode retains `/Kartik-Malusare-Protfolio/`; React Router follows `import.meta.env.BASE_URL` in both. This repairs the root preview and keeps the existing Pages workflow compatible.
+
+See [the theme migration report](theme-migration-report.md) for actual test results, known WebKit preload warnings, contrast checks, and before/after screenshots. Phases 8 and 9 remain on hold.

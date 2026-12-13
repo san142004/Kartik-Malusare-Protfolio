@@ -1,33 +1,14 @@
 # Design System
 
-## Design Philosophy
+## Cinematic portfolio
 
-The portfolio should feel premium, minimal, editorial, and professional. It should communicate credibility and specialization without visual clutter or aggressive sales tactics.
+The owner’s 3D redesign brief supersedes the Phase 7T palette for the active site. The previous palette and visual comparisons remain in the [migration report](theme-migration-report.md). Historical phase notes below describe their original implementations.
 
-The site is not an agency landing page and must avoid excessive cards, gradients, glassmorphism, neon effects, 3D treatment, and heavy motion.
+Keep the portfolio readable for recruiters. Use near-black `#050912` and navy `#091321` backgrounds, raised navy `#102137` panels, teal `#56F3D4` highlights, cyan `#61DCFF` and violet `#A498FF`. Body copy uses `#BED0E6` or brighter. Maintain 4.5:1 contrast for normal text and 3:1 for large text and meaningful control boundaries. Brand marks use separate local SVGs.
 
-## Color Palette
+Use the semantic roles in `src/index.css` and the composition rules in `src/styles/cinematic.css`. Some legacy variable names remain for component compatibility. The floating header scrolls out of view normally. The Hero uses a CSS perspective camera, real HTML content and one decorative Canvas. GSAP synchronizes the camera, orbital layers, section depth, timeline and particles with native scrolling. Reduced motion keeps all content and the final campaign values visible without animation.
 
-| Role | Color | Hex |
-|---|---|---|
-| Midnight Navy | Primary dark | `#101C2C` |
-| Teal | Accent | `#16B8A6` |
-| Warm Ivory | Light primary | `#F3EBDD` |
-| Dark Surface | Navy surface | `#1C2D40` |
-| Pure White | Surface/text | `#FFFFFF` |
-| Muted Text | Secondary text | `#94A3B8` |
-| Dark Teal | Accessible teal on light surfaces | `#087F73` |
-| Light Border | Dividers/borders | `#D9D2C6` |
-| Soft Ivory | Alternate light surface | `#FBF8F3` |
-
-## Color Usage
-
-- Navbar, hero, experience, projects, and footer: Midnight Navy.
-- About and expertise: Warm Ivory.
-- Tools and education: Soft Ivory.
-- Certifications and contact: Warm Ivory.
-- Use dark teal instead of bright teal when text or meaningful controls require stronger contrast on light backgrounds.
-- Verify all palette combinations against WCAG AA rather than assuming accessibility.
+The portfolio uses a KM monogram until approved photography is available. The dashboard compares reach with impressions for the same campaign. Do not turn a single snapshot into an invented time series. Show reported results separately from credentials or independently verified metrics.
 
 ## Typography
 
@@ -73,17 +54,17 @@ Requirements:
 
 ## Section-Wise Design
 
-- Navbar: compact sticky navy header with clear active sections.
-- Hero: strong navy-to-navy treatment with restrained teal accents and professional portrait.
-- About: warm ivory editorial biography.
-- Expertise: warm ivory grid or structured list.
-- Tools: soft ivory set of recognizable tool marks.
-- Experience: navy vertical timeline with clear milestones.
-- Projects: navy section with refined thumbnails and concise metadata.
-- Certifications: warm ivory previews and verified external links.
-- Education: soft ivory structured timeline or cards.
-- Contact: warm ivory, no lead-generation treatment.
-- Footer: navy completion area with navigation and social links.
+- Navbar: translucent Black capsule, Ivory links, and Soft Rose active indicators.
+- Hero: full-width Deep Black Canvas waves in Wine Red, with Rose particles and Ivory typography.
+- About: Ivory editorial biography and retained local profile illustration.
+- Expertise: Black/Charcoal bento grid with Soft Rose original SVG artwork.
+- Tools: Black ecosystem with Wine Red hub and Rose connectors.
+- Experience: Ivory timeline with Wine Red progress and dark cards.
+- Projects: Black and Deep Wine gallery with recolored original local SVG artwork.
+- Case studies: Black cinematic headers, Wine metadata, and Ivory chapters.
+- Certifications and Education: Ivory editorial surfaces with Black typography.
+- Contact: Wine Red to Deep Wine with Ivory typography.
+- Footer: Black completion area with Ivory text and Soft Rose wordmark.
 
 ## Animation Guidelines
 
@@ -220,3 +201,8 @@ Route changes use a brief opacity and 4px vertical entrance; first render and ha
 ## Phase 7R Responsive Refinement
 
 - On phone widths through 639px, supporting Expertise headings use the full available copy width instead of sharing a narrow row with the icon; their artwork stacks below. At 320px the featured heading uses a slightly smaller size. These adjustments prevent mid-word breaks while retaining the one-column tile grid at 320px and two columns from 375px.
+
+
+## Phase 7T Client Palette Migration
+
+The client replaced the prior Navy/Teal direction with the approved Wine Red, Ivory, and Black palette. The migration recolors shared UI, all portfolio sections, inline graphics, local SVG artwork, Canvas waves, spotlights, and hover states while preserving layout, route behavior, animation timing, reduced-motion handling, locally bundled Manrope/Inter fonts, and all demo-content safeguards. Phase 8 and Phase 9 remain on hold. See [the theme migration report](theme-migration-report.md) for verification and screenshot evidence.

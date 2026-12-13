@@ -4,21 +4,21 @@ import AxeBuilder from '@axe-core/playwright'
 test('redesigned sections fit the full responsive matrix and expose readable content', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/#about')
-  await expect(page.locator('#tools .tool-node')).toHaveCount(8)
+  await expect(page.locator('#tools .tool-node')).toHaveCount(15)
   await page.evaluate(() => document.fonts.ready)
   for (const width of [320, 375, 425, 768, 1024, 1280, 1440, 1920]) {
     await page.setViewportSize({ width, height: width === 768 ? 390 : 900 })
     const audit = await page.evaluate(() => {
       const content = [...document.querySelectorAll('#about h2, #about figure, #expertise article, #tools .tool-node')];
       const rects = content.map((element) => element.getBoundingClientRect())
-      return rects.length === 18 && document.documentElement.scrollWidth <= innerWidth
+      return rects.length === 20 && document.documentElement.scrollWidth <= innerWidth
         && rects.every((rect) => rect.left >= 0 && rect.right <= innerWidth && rect.height > 0)
     })
     expect(audit, 'section bounds at ' + width).toBe(true)
   }
-  await expect(page.locator('#about img')).toHaveAttribute('alt', /placeholder/)
-  await expect(page.locator('#expertise article')).toHaveCount(8)
-  await expect(page.locator('#tools .tool-node')).toHaveCount(8)
+  await expect(page.locator('#about img')).toHaveCount(0)
+  await expect(page.locator('#expertise article')).toHaveCount(4)
+  await expect(page.locator('#tools .tool-node')).toHaveCount(15)
 })
 
 test('expertise tiles use two columns on roomier phones while staying readable', async ({ page }) => {
@@ -52,7 +52,7 @@ test('expertise tiles use two columns on roomier phones while staying readable',
     expect(layout.columns, 'expertise columns at ' + width).toBe(width >= 375 ? 2 : 1)
     expect(layout.readable, 'expertise text at ' + width).toBe(true)
     expect(layout.headingsUnbroken, 'expertise heading word wrapping at ' + width).toBe(true)
-    if (width >= 375) expect(layout.cardWidths[0]).toBeGreaterThan(layout.cardWidths[1] * 1.8)
+    if (width >= 375) expect(layout.cardWidths[0]).toBeCloseTo(layout.cardWidths[1], 0)
   }
 })
 
@@ -76,10 +76,9 @@ test('spotlight resets, normal scroll motion settles, and reduced motion reveals
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/#tools')
   await expect(page.locator('#tools h2')).toBeInViewport()
-  await page.locator('#about img').scrollIntoViewIfNeeded()
-  await expect.poll(() => page.locator('#about img').evaluate((image) => image.complete && image.naturalWidth > 0)).toBe(true)
+  await expect(page.locator('#about .editorial-about__body')).toBeVisible()
   await page.locator('#tools .tool-node').last().scrollIntoViewIfNeeded()
-  await expect.poll(() => page.locator('#tools .tool-node img').evaluateAll((images) => images.every((image) => image.complete && image.naturalWidth > 0))).toBe(true)
+  await expect(page.locator('#tools .tool-node .tool-node__image')).toHaveCount(15)
   await card.hover()
   await expect.poll(() => card.evaluate((element) => element.style.getPropertyValue('--spotlight-opacity'))).not.toBe('1')
   expect(errors).toEqual([])
@@ -89,9 +88,12 @@ test('mobile editorial content passes axe and the tools hash keeps Expertise act
   await page.setViewportSize({ width: 375, height: 850 })
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/#tools')
+  await expect(page.locator('#tools h2')).toBeInViewport()
+  await expect(page.locator('header nav a[href$="#expertise"]')).toHaveAttribute('aria-current', 'location')
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
   const menu = page.getByRole('button', { name: 'Open navigation menu' })
   await menu.click()
-  await expect(page.getByRole('dialog').getByRole('link', { name: 'Expertise' })).toHaveAttribute('aria-current', 'location')
+  await expect(page.getByRole('dialog').getByRole('link', { name: 'Home' })).toHaveAttribute('aria-current', 'location')
   await page.keyboard.press('Escape')
   await expect(menu).toBeFocused()
   const results = await new AxeBuilder({ page }).include('#about').include('#expertise').include('#tools')

@@ -4,7 +4,7 @@
 
 - Read `docs/PRD.md`, `docs/architecture.md`, `docs/design.md`, `docs/rules.md`, `docs/tasks.md`, and `docs/client-content.md` before writing code.
 - Follow the approved React, Vite, JavaScript, Tailwind CSS v4, React Router, GSAP, Lucide, and Vercel stack.
-- Preserve the approved Midnight Navy, Teal, and Warm Ivory design system.
+- Preserve the currently approved Wine Red `#722F37`, Ivory `#F5F0E6`, and Black `#191716` design system, with supporting colors documented in `docs/design.md`.
 - Work on one phase at a time.
 - Stop after completing the requested phase.
 - Wait for explicit approval before starting the next phase.

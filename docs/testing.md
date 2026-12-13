@@ -1,5 +1,17 @@
 # Testing and Quality Assurance
 
+## Phase 7T regression
+
+ESLint passed. Vitest passed 105 tests in 13 files, with zero failures or skips. Both npm audits reported zero vulnerabilities. The first production Playwright pass with three workers recorded 62 passes, 23 failures and two intentional screenshot skips. The Hero spec used the repository URL against a root preview. Its setup now resolves the configured base URL. The other failures reached time limits under load. Running `npm run test:e2e -- --last-failed --workers=1` passed all 23. Prefer a single worker on this machine.
+
+| Browser | Passed after rerun | Failed | Skipped |
+| --- | ---: | ---: | ---: |
+| Chromium | 29 | 0 | 0 |
+| Firefox | 28 | 0 | 1 |
+| WebKit | 28 | 0 | 1 |
+
+This combines the initial and targeted runs. The WebKit preload warning from the earlier migration did not recur in the successful rerun. The existing axe scans, keyboard checks, touch behavior, reduced motion, Canvas fallback and route checks passed across the combined runs. See [the Phase 7T report](phase-7t-report.md) for the viewport matrix and evidence. Full WCAG conformance remains unverified.
+
 ## Unit and Component Testing
 
 - `npm run lint`

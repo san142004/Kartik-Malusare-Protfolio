@@ -8,12 +8,15 @@ import '@fontsource/manrope/latin-600.css'
 import '@fontsource/manrope/latin-700.css'
 import App from './App.jsx'
 import './index.css'
+import './styles/cinematic.css'
 import './utils/gsap.js'
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <BrowserRouter basename="/Kartik-Malusare-Protfolio">
-  <App />
-</BrowserRouter>
+    <BrowserRouter basename={import.meta.env.BASE_URL === '/'
+      ? undefined
+      : import.meta.env.BASE_URL.replace(/\/$/, '')}>
+      <App />
+    </BrowserRouter>
   </React.StrictMode>,
 )

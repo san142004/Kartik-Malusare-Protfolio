@@ -1,6 +1,9 @@
 import { publicAssetUrl, isLocalPdfPath } from '../../utils/urls.js'
-import { useLayoutEffect, useRef, useState } from 'react'
-import { ArrowDown, ArrowUpRight, Download, Pause, Play, ScanSearch, Target, TrendingUp } from 'lucide-react'
+import { useLayoutEffect, useRef } from 'react'
+import { ArrowDown, ArrowUpRight, Download, Users, ScanSearch, Target, TrendingUp } from 'lucide-react'
+import PerformancePanel from '../projects/PerformancePanel.jsx'
+import { projects } from '../../data/projects.js'
+import useMagneticInteraction from '../../hooks/useMagneticInteraction.js'
 import Container from '../ui/Container.jsx'
 import SocialLinks from '../ui/SocialLinks.jsx'
 import Button from '../ui/Button.jsx'
@@ -10,14 +13,27 @@ import HeroWaveBackground from '../animations/HeroWaveBackground.jsx'
 import useReducedMotion from '../../hooks/useReducedMotion.js'
 import { gsap } from '../../utils/gsap.js'
 import { motion } from '../../utils/animationConfig.js'
+import usePointerEffect, { desktopPointer } from '../../hooks/usePointerEffect.js'
 
-const specializationIcons = [Target, ScanSearch, TrendingUp]
+function parallax(node, x, y, bounds) {
+  node.style.setProperty('--look-x', (x / bounds.width - 0.5) * 12 + 'deg')
+  node.style.setProperty('--look-y', (0.5 - y / bounds.height) * 10 + 'deg')
+}
+
+function reset(node) {
+  node.style.removeProperty('--look-x')
+  node.style.removeProperty('--look-y')
+}
+
+const specializationIcons = [Target, ScanSearch, TrendingUp, Users]
 
 function Hero({ content = profile }) {
+  const work = useMagneticInteraction()
+  const connect = useMagneticInteraction()
   const rootRef = useRef(null)
-  const [paused, setPaused] = useState(false)
-  const [canvasAvailable, setCanvasAvailable] = useState(false)
+  const stage = useRef(null)
   const reducedMotion = useReducedMotion()
+  usePointerEffect(stage, !reducedMotion, parallax, reset, desktopPointer)
 
   useLayoutEffect(() => {
     if (reducedMotion) return undefined
@@ -46,8 +62,7 @@ function Hero({ content = profile }) {
 
   return (
     <section ref={rootRef} id="home" className="cinematic-hero" aria-labelledby="hero-heading">
-      <HeroWaveBackground rootRef={rootRef} paused={paused} reducedMotion={reducedMotion}
-        onCanvasAvailability={setCanvasAvailable} />
+      <HeroWaveBackground rootRef={rootRef} reducedMotion={reducedMotion} />
 
       <Container className="cinematic-hero__layout">
         <div className="cinematic-hero__copy">
@@ -66,11 +81,11 @@ function Hero({ content = profile }) {
           <p data-hero-description className="cinematic-hero__description">{content.headline}</p>
 
           <div data-hero-actions className="cinematic-hero__actions">
-            <Button href="#projects" trailingIcon={<ArrowUpRight size={18} aria-hidden="true" />}>
+            <Button ref={work} data-magnetic="" href="#projects" trailingIcon={<ArrowUpRight size={18} aria-hidden="true" />}>
               Explore My Work
             </Button>
-            <Button href="#about" variant="outline" className="button--on-dark">
-              About Me
+            <Button ref={connect} data-magnetic="" href="#contact" variant="outline" className="button--on-dark">
+              Let’s Connect
             </Button>
             {resumeAvailable && (
               <Button href={publicAssetUrl(content.resumePath)} download variant="outline" className="button--on-dark"
@@ -82,6 +97,15 @@ function Hero({ content = profile }) {
           {Object.keys(content.socialLinks ?? {}).length > 0 && <SocialLinks links={content.socialLinks} />}
         </div>
 
+        <div ref={stage} className="flight-stage" aria-hidden="true">
+          <svg className="flight-orbits" viewBox="0 0 500 500" fill="none" aria-hidden="true">
+            <ellipse cx="250" cy="250" rx="276" ry="144" transform="rotate(-34 250 250)" stroke="var(--cyan)" />
+            <ellipse cx="250" cy="250" rx="274" ry="166" transform="rotate(36 250 250)" stroke="var(--violet)" />
+          </svg>
+          <div className="flight-camera">
+            <PerformancePanel project={projects[0]} preview />
+          </div>
+        </div>
         <div className="cinematic-hero__footer">
           <ul className="cinematic-hero__specializations type-mono-label" aria-label="Specializations">
             {content.heroSpecializations.map((item, index) => (
@@ -91,19 +115,10 @@ function Hero({ content = profile }) {
               </li>
             ))}
           </ul>
-          <div className="cinematic-hero__footer-actions">
-            <a className="cinematic-hero__scroll type-mono-label" href="#about" aria-label="Scroll to About Me">
-              <span>Scroll to About Me</span>
-              <ArrowDown size={16} aria-hidden="true" />
-            </a>
-            {canvasAvailable && !reducedMotion && (
-              <button type="button" className="cinematic-hero__motion"
-                aria-label={paused ? 'Play background motion' : 'Pause background motion'}
-                onClick={() => setPaused((value) => !value)}>
-                {paused ? <Play size={16} aria-hidden="true" /> : <Pause size={16} aria-hidden="true" />}
-              </button>
-            )}
-          </div>
+          <a className="cinematic-hero__scroll type-mono-label" href="#about" aria-label="Scroll to About Me">
+            <span>Scroll to About Me</span>
+            <ArrowDown size={16} aria-hidden="true" />
+          </a>
         </div>
       </Container>
     </section>

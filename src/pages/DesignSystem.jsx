@@ -19,18 +19,17 @@ import SectionHeading from '../components/ui/SectionHeading.jsx'
 import useReducedMotion from '../hooks/useReducedMotion.js'
 
 const palette = [
-  { name: 'Deep Navy', hex: '#080F19', color: '#080F19', usage: 'Cinematic foundation' },
-  { name: 'Midnight Navy', hex: '#101C2C', color: '#101C2C', usage: 'Primary brand surface' },
-  { name: 'Luxury Surface', hex: '#1C2D40', color: '#1C2D40', usage: 'Elevated dark panels' },
-  { name: 'Signature Teal', hex: '#16B8A6', color: '#16B8A6', usage: 'Primary accent' },
-  { name: 'Luminous Teal', hex: '#5EEAD4', color: '#5EEAD4', usage: 'Dark-surface highlight' },
-  { name: 'Deep Teal', hex: '#087F73', color: '#087F73', usage: 'Accessible light-surface accent' },
-  { name: 'Warm Ivory', hex: '#F3EBDD', color: '#F3EBDD', usage: 'Editorial surface' },
-  { name: 'Soft Ivory', hex: '#FBF8F3', color: '#FBF8F3', usage: 'Page canvas' },
-  { name: 'Muted Text', hex: '#94A3B8', color: '#94A3B8', usage: 'Secondary dark text' },
-  { name: 'Body Text', hex: '#475569', color: '#475569', usage: 'Readable light-surface copy' },
-  { name: 'Fine Border', hex: '#D9D2C6', color: '#D9D2C6', usage: 'Editorial dividers' },
-  { name: 'White', hex: '#FFFFFF', color: '#FFFFFF', usage: 'High-contrast surface' },
+  { name: 'Wine Red', hex: '#722F37', color: '#722F37', usage: 'Primary brand color' },
+  { name: 'Ivory', hex: '#F5F0E6', color: '#F5F0E6', usage: 'Primary light surface' },
+  { name: 'Black', hex: '#191716', color: '#191716', usage: 'Primary dark surface' },
+  { name: 'Deep Wine', hex: '#42191F', color: '#42191F', usage: 'Atmospheric dark surface' },
+  { name: 'Rose Wine', hex: '#A94D59', color: '#A94D59', usage: 'Accessible hover accent' },
+  { name: 'Soft Rose', hex: '#D99AA3', color: '#D99AA3', usage: 'Dark-surface highlight' },
+  { name: 'Deep Black', hex: '#100E0E', color: '#100E0E', usage: 'Cinematic foundation' },
+  { name: 'Charcoal', hex: '#292423', color: '#292423', usage: 'Elevated dark panels and light text' },
+  { name: 'Muted Ivory', hex: '#C9BFB3', color: '#C9BFB3', usage: 'Secondary dark-surface text' },
+  { name: 'Soft Ivory', hex: '#FFFBF4', color: '#FFFBF4', usage: 'Light surface' },
+  { name: 'Warm Border', hex: '#DED4C7', color: '#DED4C7', usage: 'Editorial dividers' },
 ]
 
 function ColorSwatch({ name, hex, color, usage }) {
@@ -51,7 +50,7 @@ function PreviewSection({ number, eyebrow, title, description, children, theme =
   return (
     <section
       id={id}
-      className={`py-16 sm:py-20 ${dark ? 'bg-primary text-white' : 'bg-surface-light text-primary'}`}
+      className={`py-16 sm:py-20 ${dark ? 'bg-primary text-ivory' : 'bg-surface-light text-primary'}`}
     >
       <Container>
         <SectionHeading
@@ -72,19 +71,19 @@ function DesignSystem() {
 
   return (
     <main id="main-content" className="min-h-screen bg-surface-light">
-      <section className="relative isolate overflow-hidden bg-deep py-20 text-white sm:py-28 lg:py-32">
+      <section className="relative isolate overflow-hidden bg-deep py-20 text-ivory sm:py-28 lg:py-32">
         <div className="premium-texture absolute inset-0 opacity-30" aria-hidden="true" />
         <div className="absolute -right-36 top-0 -z-10 size-[34rem] rounded-full bg-secondary/10 blur-[100px]" aria-hidden="true" />
         <Container>
           <div className="relative max-w-5xl">
             <Badge variant="technical" className="premium-badge--on-dark mb-7">PHASE 6B.1 / DEVELOPMENT PREVIEW ONLY</Badge>
             <p className="type-mono-label mb-5 text-luminous">Cinematic luxury × digital intelligence</p>
-            <h1 className="type-display-xl max-w-5xl font-heading font-bold text-white">
+            <h1 className="type-display-xl max-w-5xl font-heading font-bold text-ivory">
               A system for <span className="text-luminous">signal</span>, not noise.
             </h1>
-            <p className="type-body-large mt-7 max-w-2xl text-slate-300">
+            <p className="type-body-large mt-7 max-w-2xl text-muted">
               An editorial visual language for a digital marketing portfolio: precise typography,
-              cinematic depth, and a quiet, unmistakable teal signature.
+              cinematic depth, and a quiet Wine Red signature.
             </p>
             <div className="mt-9 flex flex-wrap gap-3">
               <Button href="#components" trailingIcon={<ArrowDownRight size={17} aria-hidden="true" />}>
@@ -97,8 +96,8 @@ function DesignSystem() {
             <div className="mt-14 flex items-center gap-4 border-t border-white/10 pt-5">
               <Monogram initials="DM" name="Demo Marketer" size="lg" />
               <div>
-                <p className="font-heading text-sm font-bold text-white">Identity remains data-led</p>
-                <p className="mt-1 text-xs text-slate-400">Temporary demo mark · adapts to approved profile initials</p>
+                <p className="font-heading text-sm font-bold text-ivory">Identity remains data-led</p>
+                <p className="mt-1 text-xs text-muted">Temporary demo mark · adapts to approved profile initials</p>
               </div>
             </div>
           </div>
@@ -110,7 +109,7 @@ function DesignSystem() {
         number="01"
         eyebrow="Foundation / Color"
         title="A deliberate palette."
-        description="Dark, light, and accent colors each have a defined role. Teal is reserved for wayfinding, emphasis, and interaction."
+        description="Dark, light, and accent colors each have a defined role. Wine Red and Soft Rose guide wayfinding, emphasis, and interaction."
       >
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {palette.map((color) => <ColorSwatch key={color.name} {...color} />)}
@@ -128,20 +127,20 @@ function DesignSystem() {
           <Card variant="cinematic" className="min-h-64 p-7 sm:p-9">
             <Badge variant="technical" className="premium-badge--on-dark mb-6">01 / CINEMATIC SURFACE</Badge>
             <h3 className="type-editorial-h3 max-w-md font-heading font-bold">Quiet contrast makes the message memorable.</h3>
-            <p className="mt-4 max-w-lg text-sm leading-7 text-slate-300">
-              Midnight navy, a subtle radial teal light, and just enough elevation to separate content.
+            <p className="mt-4 max-w-lg text-sm leading-7 text-muted">
+              Black, a subtle radial wine light, and just enough elevation to separate content.
             </p>
             <div className="decorative-rule mt-8 max-w-48 text-luminous" />
           </Card>
           <div className="relative overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-br from-surface-dark to-deep p-6">
-            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_100%_0%,rgb(94_234_212/12%),transparent_55%)]" aria-hidden="true" />
+            <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_100%_0%,rgb(217_154_163/12%),transparent_55%)]" aria-hidden="true" />
             <div className="premium-glass relative rounded-xl p-5">
               <Badge variant="technical" className="premium-badge--on-dark mb-4">SELECTIVE GLASS</Badge>
-              <p className="font-heading text-lg font-bold text-white">A translucent layer</p>
-              <p className="mt-2 text-sm leading-6 text-slate-300">Reserved for navigation and focused overlays, with an opaque fallback.</p>
+              <p className="font-heading text-lg font-bold text-ivory">A translucent layer</p>
+              <p className="mt-2 text-sm leading-6 text-muted">Reserved for navigation and focused overlays, with an opaque fallback.</p>
             </div>
             <div className="relative mt-8 h-px bg-gradient-to-r from-luminous/70 to-transparent" />
-            <p className="relative mt-4 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-slate-400">Background / edge / highlight</p>
+            <p className="relative mt-4 font-mono text-[0.65rem] uppercase tracking-[0.14em] text-muted">Background / edge / highlight</p>
           </div>
         </div>
       </PreviewSection>
@@ -224,7 +223,7 @@ function DesignSystem() {
                 <PremiumIcon icon={ChartNoAxesCombined} tone="dark" />
                 <PremiumIcon icon={FlaskConical} tone="dark" />
               </div>
-              <p className="mt-4 max-w-md text-sm leading-6 text-slate-300">Consistent stroke weight, restrained framing, and a small geometric accent. Decorative marks are hidden from assistive technology.</p>
+              <p className="mt-4 max-w-md text-sm leading-6 text-muted">Consistent stroke weight, restrained framing, and a small geometric accent. Decorative marks are hidden from assistive technology.</p>
             </div>
             <div>
               <p className="type-mono-label mb-4 text-luminous">BADGES / STATUS + METADATA</p>
@@ -244,7 +243,7 @@ function DesignSystem() {
               <Card variant="cinematic" className="min-h-40">
                 <Badge variant="technical" className="premium-badge--on-dark">CINEMATIC</Badge>
                 <h3 className="mt-5 font-heading text-lg font-bold">Low-lit depth</h3>
-                <p className="mt-2 text-sm text-slate-300">For dark editorial content.</p>
+                <p className="mt-2 text-sm text-muted">For dark editorial content.</p>
               </Card>
               <Card variant="editorial" className="min-h-40">
                 <Badge variant="outline">EDITORIAL</Badge>
@@ -254,12 +253,12 @@ function DesignSystem() {
               <Card variant="glass" className="min-h-40">
                 <Badge variant="technical" className="premium-badge--on-dark">GLASS</Badge>
                 <h3 className="mt-5 font-heading text-lg font-bold">Selective blur</h3>
-                <p className="mt-2 text-sm text-slate-300">For overlays, not every card.</p>
+                <p className="mt-2 text-sm text-muted">For overlays, not every card.</p>
               </Card>
               <Card variant="spotlight" className="min-h-40">
                 <Badge variant="technical" className="premium-badge--on-dark">SPOTLIGHT</Badge>
                 <h3 className="mt-5 font-heading text-lg font-bold">A guided highlight</h3>
-                <p className="mt-2 text-sm text-slate-300">Pointer-aware, reduced-motion safe.</p>
+                <p className="mt-2 text-sm text-muted">Pointer-aware, reduced-motion safe.</p>
               </Card>
             </div>
           </div>
@@ -283,8 +282,8 @@ function DesignSystem() {
                 <Monogram initials="DM" name="Demo Marketer" size="lg" />
                 <Monogram initials="" name="Kartik Malusare" size="lg" />
                 <div>
-                  <p className="font-heading font-bold text-white">No final logo assumed.</p>
-                  <p className="mt-1 text-sm text-slate-300">The mark adapts from approved profile data.</p>
+                  <p className="font-heading font-bold text-ivory">No final logo assumed.</p>
+                  <p className="mt-1 text-sm text-muted">The mark adapts from approved profile data.</p>
                 </div>
               </div>
             </div>
@@ -302,7 +301,7 @@ function DesignSystem() {
               <p className="type-mono-label mb-4 text-luminous">MOTION / REDUCED-MOTION RESPECTED</p>
               <div className="flex items-center gap-4">
                 <span className={`motion-sample ${reducedMotion ? 'motion-sample--reduced' : ''}`} aria-hidden="true" />
-                <p className="text-sm leading-6 text-slate-300">
+                <p className="text-sm leading-6 text-muted">
                   {reducedMotion ? 'Reduced motion is active; decorative motion is static.' : 'Short transitions use power3/power4 easing and transform/opacity.'}
                 </p>
               </div>
@@ -311,7 +310,7 @@ function DesignSystem() {
         </div>
       </PreviewSection>
 
-      <footer className="bg-deep py-8 text-slate-400">
+      <footer className="bg-deep py-8 text-muted">
         <Container>
           <div className="flex flex-wrap items-center justify-between gap-4 border-t border-white/10 pt-6">
             <p className="font-mono text-[0.65rem] uppercase tracking-[0.15em]">Design system / Preview only</p>

@@ -1,5 +1,28 @@
 # Performance and Bundle Report
 
+## Phase 7T production measurements
+
+Clean root build output was 807,077 bytes, up 5,335 bytes (0.67%) from 7R. Sizes below are decimal kB from Vite.
+
+| Asset | 7R raw / gzip | 7T raw / gzip |
+| --- | ---: | ---: |
+| Initial JS | 469.07 / 153.84 | 471.23 / 155.16 |
+| CSS | 84.93 / 17.01 | 87.97 / 17.21 |
+| Lazy case JS | 6.19 / 2.39 | 6.19 / 2.40 |
+
+Lighthouse 13.7 ran against the root production preview. Two installed Chrome runs per configuration gave the following medians. Accessibility and Best Practices were 100 throughout. SEO was 66 with intentional noindex.
+
+| Page | 7R perf | 7T runs | 7T median | LCP ms | TBT ms | CLS | Speed Index ms |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| Mobile home | 91.5 | 86, 79 | 82.5 | 1354 | 686 | 0 | 2422 |
+| Mobile e-commerce | 98 | 88, 98 | 93 | 2377 | 249 | 0 | 2320 |
+| Desktop home | 100 | 100, 99 | 99.5 | 252 | 80 | 0.00045 | 869 |
+| Desktop e-commerce | 100 | 100, 100 | 100 | 617 | 14 | 0 | 857 |
+
+Mobile home missed 90. Median blocking time rose from 284.5 ms to 686 ms despite faster LCP. The longest tasks attributed to initial JS were 418 and 618 ms in the two runs. The mobile case also had variable blocking time (420 and 77.5 ms). These traces do not isolate a particular component. Initial JS grew 1.32 kB gzip since 7R, of which about 0.07 kB came after the starting Wine Red snapshot. Local font preloads and animations remain enabled.
+
+An additional Playwright Chromium run scored 64, 67, 67 and 74 in the same row order. Its longest tasks were unattributed, including 4,762 ms on mobile home and 2,575 ms on the mobile case without the Hero. The browser spread limits causal conclusions. Keep the mobile regression open for profiling. Local JSON in `reports/phase-7t/` uses `-chrome` and `-chrome2` for installed Chrome and no suffix for bundled Chromium. These are lab measurements.
+
 ## Baseline and Final Build
 
 Run:

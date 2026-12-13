@@ -1,6 +1,7 @@
+import ToolOrbit from '../animations/ToolOrbit.jsx'
 import { publicAssetUrl } from '../../utils/urls.js'
 import { useState } from 'react'
-import { ChartNoAxesCombined, Layers, Network, Palette, Search, Table2, Tag, Wrench } from 'lucide-react'
+import { ChartNoAxesCombined, Layers, Palette, Search, Table2, Tag, Wrench } from 'lucide-react'
 import Container from '../ui/Container.jsx'
 import SectionHeading from '../ui/SectionHeading.jsx'
 import PremiumIcon from '../ui/PremiumIcon.jsx'
@@ -30,7 +31,9 @@ function ToolCard({ tool, grouped = false }) {
       )}
       <div className="tool-node__copy">
         <Heading>{tool.name}</Heading>
+        {tool.purpose && <p className="tool-purpose">{tool.purpose}</p>}
         {!grouped && tool.category && <p>{tool.category}</p>}
+        {tool.status && <p>{tool.status}</p>}
         {tool.isDemo && <span className="sr-only">Demo tool placeholder</span>}
       </div>
     </article>
@@ -40,8 +43,6 @@ function ToolCard({ tool, grouped = false }) {
 function animateTools(timeline, select) {
   timeline
     .from(select('.section-heading__title'), sectionMotion.heading, 0)
-    .from(select('.tools-ecosystem__core'), { scale: 0.94, opacity: 0.65, duration: motion.duration.reveal }, 0.08)
-    .from(select('.tools-ecosystem__orbit'), { opacity: 0, duration: motion.duration.reveal }, 0.14)
     .fromTo(select('.tools-ecosystem__branch'), { strokeDashoffset: 1 },
       { strokeDashoffset: 0, duration: motion.duration.reveal }, 0.17)
     .from(select('[data-tool-node]'), { ...sectionMotion.item, stagger: { amount: 0.23 } }, 0.23)
@@ -62,24 +63,11 @@ function Tools({ items = tools }) {
   return (
     <section ref={ref} id="tools" className="ecosystem-tools" aria-labelledby="tools-heading">
       <Container>
-        <SectionHeading id="tools-heading" number="03" eyebrow="Connected intelligence" title="My Digital Ecosystem"
-          description="Platforms and tools for campaign management, analytics, and creative execution." theme="dark" layout="split" />
+        <SectionHeading id="tools-heading" number="03" eyebrow="Connected intelligence" title="Marketing Toolkit"
+          description="Platforms I’m learning and tools I plan to explore." theme="dark" layout="split" />
 
         <div className="tools-ecosystem">
-          <div className="tools-ecosystem__hub">
-            <svg className="tools-ecosystem__orbit" viewBox="0 0 300 300" fill="none" aria-hidden="true">
-              <circle cx="150" cy="150" r="137" stroke="currentColor" strokeDasharray="2 7" />
-              <circle cx="150" cy="150" r="110" stroke="currentColor" opacity=".43" />
-              <ellipse cx="150" cy="150" rx="143" ry="77" transform="rotate(-36 150 150)" stroke="currentColor" opacity=".58" />
-              <path d="M150 7v21m0 244v21M7 150h21m244 0h21" stroke="currentColor" />
-              <circle cx="261" cy="70" r="3" fill="currentColor" />
-              <circle cx="39" cy="230" r="3" fill="currentColor" />
-            </svg>
-            <div className="tools-ecosystem__core">
-              <PremiumIcon icon={Network} tone="dark" size="sm" iconSize={20} />
-              <p>Digital<br />Marketing</p>
-            </div>
-          </div>
+          <ToolOrbit items={items} />
           <ul className="tools-ecosystem__clusters" aria-label="Tool categories">
             {[...categories].map(([category, entries]) => (
               <li className="tool-cluster" key={category}>

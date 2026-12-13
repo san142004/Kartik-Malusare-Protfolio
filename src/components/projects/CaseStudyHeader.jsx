@@ -1,10 +1,11 @@
-﻿import { ArrowLeft } from 'lucide-react'
+import { ArrowLeft } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Container from '../ui/Container.jsx'
 import ProjectArtwork from './ProjectArtwork.jsx'
 
 function CaseStudyHeader({ project, number }) {
   const facts = [
+    ['Date', project.date],
     ['Industry', project.industry],
     ['Platforms', project.platforms?.join(', ')],
     ['Category', project.category],

@@ -74,7 +74,7 @@ function pagesCaseStudyEntries() {
 }
 
 export default defineConfig(({ mode }) => ({
-  base: "/Kartik-Malusare-Protfolio/",
+  base: mode === "pages" ? "/Kartik-Malusare-Protfolio/" : "/",
 
   plugins: [
     react(),

@@ -4,6 +4,7 @@ import Navbar from '../components/layout/Navbar.jsx'
 import Container from '../components/ui/Container.jsx'
 import CaseStudyHeader from '../components/projects/CaseStudyHeader.jsx'
 import CaseStudySection from '../components/projects/CaseStudySection.jsx'
+import PerformancePanel from '../components/projects/PerformancePanel.jsx'
 import CampaignMetrics from '../components/projects/CampaignMetrics.jsx'
 import ProjectGallery from '../components/projects/ProjectGallery.jsx'
 import RelatedProjects from '../components/projects/RelatedProjects.jsx'
@@ -49,10 +50,11 @@ function CaseStudy({ project, number }) {
   )
   const sections = [
     project.overview && { heading: 'Project Overview', paragraphs: [project.overview] },
+    project.reportedResults && { heading: 'Campaign Performance', children: <PerformancePanel project={project} /> },
     project.objectives?.length > 0 && { heading: 'Campaign Objectives', items: project.objectives },
     project.strategy && { heading: 'Marketing Strategy', paragraphs: [project.strategy] },
     project.execution && { heading: 'Campaign Execution', paragraphs: [project.execution] },
-    { heading: 'Verified Results', children: <CampaignMetrics metrics={project.metrics} isDemo={project.isDemo} /> },
+    project.metrics?.some((metric) => metric.verificationStatus === 'verified' && metric.approved !== false) && { heading: 'Verified Results', children: <CampaignMetrics metrics={project.metrics} isDemo={project.isDemo} /> },
     screenshots.length > 0 && { heading: 'Project Gallery', children: <ProjectGallery screenshots={screenshots} /> },
     project.learnings?.length > 0 && { heading: 'Key Learnings', items: project.learnings },
   ].filter(Boolean)

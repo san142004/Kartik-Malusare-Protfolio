@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useLayoutEffect, useState } from 'react'
+import { ScrollTrigger } from '../../utils/gsap.js'
 import Container from '../ui/Container.jsx'
 import SectionHeading from '../ui/SectionHeading.jsx'
 import ProjectFilter from '../projects/ProjectFilter.jsx'
@@ -19,6 +20,10 @@ function animateShowcase(timeline, select) {
 function Projects({ items = projects }) {
   const ref = useSectionTimeline(animateShowcase, items.length > 0)
   const [selected, setSelected] = useState(all)
+  useLayoutEffect(() => {
+    const frame = requestAnimationFrame(() => ScrollTrigger.refresh())
+    return () => cancelAnimationFrame(frame)
+  }, [selected])
   if (!items.length) return null
 
   const categories = [...new Set([all, ...items.map(({ category }) => category).filter(Boolean)])]
@@ -29,8 +34,8 @@ function Projects({ items = projects }) {
   return (
     <section ref={ref} id="projects" className="project-showcase" aria-labelledby="projects-heading">
       <Container>
-        <SectionHeading id="projects-heading" number="05" eyebrow="Selected work" title="Featured Projects" theme="dark"
-          description="Exploring the intersection of marketing strategy, creativity, and performance." />
+        <SectionHeading id="projects-heading" number="05" eyebrow="Selected work" title="Featured Campaign Work" theme="dark"
+          description="Two webinar campaigns with different ways of measuring results." />
         <ProjectFilter categories={categories} selected={selected} onSelect={setSelected} resultCount={filtered.length} />
 
         {filtered.length ? (

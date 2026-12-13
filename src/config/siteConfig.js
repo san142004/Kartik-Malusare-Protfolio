@@ -1,6 +1,6 @@
 export const siteConfig = {
-  name: 'Marketing Portfolio',
-  description: 'Demo portfolio for a Digital Marketing and Performance Marketing professional.',
+  name: 'Kartik Malusare | Performance Marketing',
+  description: 'Kartik Malusare’s performance marketing portfolio, webinar campaigns, education and experience with Google Ads and Meta Ads.',
   locale: 'en_US',
   siteUrl: '',
   socialImage: '',

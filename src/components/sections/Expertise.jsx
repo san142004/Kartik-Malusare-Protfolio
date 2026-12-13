@@ -15,6 +15,7 @@ const icons = new Map([
 
 function animateExpertise(timeline, select) {
   timeline
+    .from(select('.expertise-card .premium-icon'), { rotationY: -80, scale: 0.7, stagger: 0.08 }, 0.12)
     .from(select('.section-heading__title'), sectionMotion.heading, 0)
     .from(select('.expertise-card'), { ...sectionMotion.item, stagger: { amount: 0.24 } }, 0.08)
     .from(select('[data-art-ink]'), { opacity: 0, y: 4, duration: motion.duration.menu, stagger: { amount: 0.25 } }, 0.16)
@@ -31,11 +32,11 @@ function Expertise({ items = expertise }) {
       <Container>
         <SectionHeading id="expertise-heading" number="02" eyebrow="Digital expertise"
           title="Areas of Expertise" theme="dark" layout="split"
-          description="A combination of strategic thinking, paid media expertise, and analytical skills." />
+          description="Skills I’m developing through campaign analysis, research and practical learning." />
 
         <div className="expertise-bento__grid">
           {items.map((item) => (
-            <Card key={item.id} variant="spotlight" className="expertise-card" data-layout={item.layout}>
+            <Card key={item.id} variant="spotlight" data-depth className="expertise-card" data-layout={item.layout}>
               <div className="expertise-card__copy">
                 <PremiumIcon icon={icons.get(item.icon) ?? Target} size="sm" tone="dark" iconSize={17} />
                 <h3>{item.title}</h3>

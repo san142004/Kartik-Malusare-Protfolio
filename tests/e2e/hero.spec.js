@@ -1,8 +1,25 @@
 import { test, expect, devices } from '@playwright/test'
 
-const base = '/Kartik-Malusare-Protfolio/'
+// Resolve against Playwright's baseURL for both root and repository previews.
+const base = './'
 
-test('hero waves cover the section, follow the pointer, and pause on demand', async ({ page }) => {
+test('navbar scrolls out of view on home and case studies', async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  for (const width of [375, 1440]) {
+    await page.setViewportSize({ width, height: 812 })
+    for (const route of [base, './projects/webinar-leads']) {
+      await page.goto(route)
+      const header = page.getByRole('banner')
+      await expect(header).toBeInViewport()
+      await page.evaluate(() => window.scrollTo({ top: 450, behavior: 'instant' }))
+      await expect(header).not.toBeInViewport()
+      await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }))
+      await expect(header).toBeInViewport()
+    }
+  }
+})
+
+test('hero waves cover the section, follow the pointer, and respect reduced motion without playback controls', async ({ page }) => {
   const errors = []
   page.on('pageerror', (error) => errors.push(error.message))
   page.on('console', (message) => {
@@ -17,8 +34,7 @@ test('hero waves cover the section, follow the pointer, and pause on demand', as
   const canvas = hero.locator('canvas')
   const heading = hero.getByRole('heading', { level: 1 })
   const light = hero.locator('.hero-wave__pointer-light')
-  const pause = hero.getByRole('button', { name: 'Pause background motion' })
-  const play = hero.getByRole('button', { name: 'Play background motion' })
+  await expect(hero.getByRole('button', { name: /background motion/i })).toHaveCount(0)
   const frame = () => canvas.evaluate((element) => element.toDataURL())
 
   await expect(heading).toHaveCSS('transform', 'none')
@@ -41,21 +57,8 @@ test('hero waves cover the section, follow the pointer, and pause on demand', as
   await page.mouse.move(600, 40)
   await expect(light).toHaveCSS('opacity', '0')
 
-  await pause.focus()
-  await page.keyboard.press('Space')
-  await expect(play).toBeFocused()
-  await expect(light).toHaveCSS('opacity', '0')
-  const pausedFrame = await frame()
-  await expect.poll(async () => {
-    await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
-    return frame()
-  }).toBe(pausedFrame)
-  await page.keyboard.press('Enter')
-  await expect(pause).toBeFocused()
-  await expect.poll(frame).not.toBe(pausedFrame)
-
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await expect(pause).toHaveCount(0)
+  await page.evaluate(() => new Promise((resolve) => requestAnimationFrame(() => requestAnimationFrame(resolve))))
   const reducedFrame = await frame()
   await page.mouse.move(1100, 350)
   await expect(light).toHaveCSS('opacity', '0')
@@ -70,8 +73,8 @@ test('hero remains usable without Canvas 2D', async ({ page }) => {
   const hero = page.locator('#home')
   await expect(hero.locator('.hero-wave__fallback')).toBeVisible()
   await expect(hero.getByRole('button', { name: 'Pause background motion' })).toHaveCount(0)
-  await hero.getByRole('link', { name: 'About Me', exact: true }).click()
-  await expect(page).toHaveURL(/#about$/)
+  await hero.getByRole('link', { name: 'Let’s Connect', exact: true }).click()
+  await expect(page).toHaveURL(/#contact$/)
 })
 
 test('hero fits viewport widths from 320px to 1920px', async ({ page }) => {
@@ -94,16 +97,16 @@ test('hero controls work in short landscape and the case study opens from Work',
   const navbar = page.getByRole('banner')
   const heading = hero.getByRole('heading', { level: 1 })
   expect((await heading.boundingBox()).y).toBeGreaterThan((await navbar.boundingBox()).height)
-  await hero.getByRole('link', { name: 'About Me', exact: true }).click()
-  await expect(page).toHaveURL(/#about$/)
+  await hero.getByRole('link', { name: 'Let’s Connect', exact: true }).click()
+  await expect(page).toHaveURL(/#contact$/)
   await page.goto(base)
   await hero.getByRole('link', { name: 'Scroll to About Me' }).click()
   await expect(page).toHaveURL(/#about$/)
   await page.goto(base)
   await hero.getByRole('link', { name: 'Explore My Work' }).click()
   await expect(page).toHaveURL(/#projects$/)
-  await page.locator('#projects a[href$="/projects/ecommerce-campaign"]').first().click()
-  await expect(page).toHaveURL(/\/projects\/ecommerce-campaign$/)
+  await page.locator('#projects a[href$="/projects/webinar-leads"]').first().click()
+  await expect(page).toHaveURL(/\/projects\/webinar-leads$/)
 })
 
 test('touch devices animate without pointer lighting and retain usable hero actions', async ({ browser }, testInfo) => {
@@ -120,8 +123,8 @@ test('touch devices animate without pointer lighting and retain usable hero acti
     await expect(hero.getByRole('heading', { level: 1 })).toBeVisible()
     const frame = () => hero.locator('canvas').evaluate((canvas) => canvas.toDataURL())
     await expect.poll(frame).not.toBe(await frame())
-    await hero.getByRole('link', { name: 'About Me', exact: true }).tap()
-    await expect(page).toHaveURL(/#about$/)
+    await hero.getByRole('link', { name: 'Let’s Connect', exact: true }).tap()
+    await expect(page).toHaveURL(/#contact$/)
     await expect(hero.locator('.hero-wave__pointer-light')).toHaveCSS('opacity', '0')
   } finally {
     await context.close()

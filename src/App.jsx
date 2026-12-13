@@ -71,10 +71,7 @@ function App() {
 
   return (
     <>
-      <SEO
-        title={location.pathname.startsWith('/projects/') ? 'Demo Case Study | Marketing Portfolio' : 'Marketing Portfolio'}
-        description="Demo personal portfolio for a Digital Marketing and Performance Marketing professional."
-      />
+      <SEO />
       <StructuredData />
       <a className="skip-link" href="#main-content">Skip to content</a>
       <div ref={routeContent} className="route-transition-shell">
@@ -83,7 +80,7 @@ function App() {
           <Route
             path="/projects/:slug"
             element={
-              <Suspense fallback={<main className="min-h-screen bg-primary p-8 text-white">Loading case study...</main>}>
+              <Suspense fallback={<main className="min-h-screen bg-primary p-8 text-ivory">Loading case study...</main>}>
                 <ProjectDetails />
               </Suspense>
             }

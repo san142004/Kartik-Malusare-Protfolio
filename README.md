@@ -1,5 +1,13 @@
 # Marketing Portfolio
 
+Kartik Malusare’s [supplied content](docs/client-content.md) is integrated locally. Campaign evidence and final publication approval remain pending. Noindex remains active and deployment is on hold. The [Phase 7T report](docs/phase-7t-report.md) records earlier visual and performance checks.
+
+## Cinematic presentation
+
+The homepage uses CSS perspective and GSAP ScrollTrigger for the dashboard, orbit, depth transitions and timeline. It works without WebGL. Six owner-supplied December webinar results are stored as `reportedResults` in `src/data/projects.js`. The November campaign stays separate. A monogram and themed illustrations stand in for missing photography and campaign screenshots.
+
+Tool SVGs are served locally. The Google Ads, Analytics, Tag Manager, Looker, n8n, OpenAI and TikTok marks come from the Iconify Logos collection (1.2.21). Meta, Canva and Sheets come from Simple Icons (1.2.107). Both collections use CC0. Trademarks belong to their respective owners. Trends uses an illustrative search-trend arrow. The additional logo collections are unnecessary at runtime.
+
 ## Project Description
 
 A premium personal portfolio for a Digital Marketing and Performance Marketing professional specializing in Meta Ads and Google Ads.
@@ -20,10 +28,10 @@ The website will present skills, experience, projects, case studies, certificati
 
 ## Design Theme
 
-- Midnight Navy: `#101C2C`
-- Teal: `#16B8A6`
-- Warm Ivory: `#F3EBDD`
-- Supporting dark, ivory, white, muted, and border tones documented in `docs/design.md`
+- Wine Red: `#722F37`
+- Ivory: `#F5F0E6`
+- Black: `#191716`
+- Supporting Deep Wine, Rose Wine, Soft Rose, Deep Black, Charcoal, Muted Ivory, Soft Ivory, and Warm Border tokens are documented in `docs/design.md` and `docs/theme-migration-report.md`.
 
 ## Planned Features
 
@@ -41,6 +49,8 @@ The website will present skills, experience, projects, case studies, certificati
 
 ## Current Development Phase
 
+**Phase 7T - Client-approved Luxury Theme Migration: Implemented with documented browser limitations**
+
 **Phase 7R - Final Regression and Responsive Quality Pass: Completed with documented limitations**
 
 **Phase 7 - Responsive, Accessibility, Performance, and SEO: Completed**
@@ -57,7 +67,7 @@ The website will present skills, experience, projects, case studies, certificati
 
 **Phase 6B.6 - Advanced Motion, Transitions, and Final Creative Polish: Completed**
 
-Phase 8 and Phase 9 are pending.
+Phase 8 is partially complete. Phase 9 remains on hold.
 
 ## Documentation
 
@@ -94,7 +104,7 @@ The development server uses port 5173. The preview server uses port 4173.
 
 Open `http://localhost:5173/dev/design-system` only during development.
 
-See the [Phase 6B redesign](docs/phase-6b-redesign.md) and [Phase 7R report](docs/phase-7r-report.md) for implementation details, verification, and visual evidence. Phase 8 real-content integration and Phase 9 deployment remain pending.
+See the [Phase 6B redesign](docs/phase-6b-redesign.md), [Phase 7R report](docs/phase-7r-report.md), and [Phase 7T theme migration report](docs/theme-migration-report.md) for historical implementation details, verification, and visual evidence.
 
 ## Deployment Plan
 

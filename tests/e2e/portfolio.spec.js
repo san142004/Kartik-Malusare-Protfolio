@@ -1,15 +1,16 @@
+import { certifications } from '../../src/data/certifications.js'
 import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import fs from 'node:fs'
 
 test('homepage and direct case study routes render', async ({ page }) => {
   await page.goto('/')
-  await expect(page).toHaveTitle(/Marketing Portfolio/)
+  await expect(page).toHaveTitle(/Kartik Malusare/)
   await expect(page.locator('h1')).toHaveCount(1)
   await expect(page.locator('#projects')).toBeVisible()
 
-  await page.goto('/projects/ecommerce-campaign')
-  await expect(page.locator('h1')).toContainText('E-commerce Performance Marketing Campaign')
+  await page.goto('/projects/webinar-leads')
+  await expect(page.locator('h1')).toContainText('Webinar Lead Generation Campaign')
   await expect(page.locator('#main-content')).toBeVisible()
 })
 
@@ -36,9 +37,9 @@ test('route entrances settle, skip hash changes, and recover from interrupted na
   await expect(shell).toHaveCSS('transform', 'none')
 
   await page.locator('#projects').evaluate((section) => section.scrollIntoView({ behavior: 'instant' }))
-  const projectLink = page.getByRole('link', { name: 'View Case Study: E-commerce Performance Marketing Campaign' })
+  const projectLink = page.getByRole('link', { name: 'View Case Study: Webinar Lead Generation Campaign' })
   await projectLink.click()
-  await expect(page).toHaveURL('/projects/ecommerce-campaign')
+  await expect(page).toHaveURL('/projects/webinar-leads')
   await expect.poll(() => page.evaluate(() =>
     window.__routeMotionSamples.some((sample) => Number(sample.opacity) < 1 && sample.transform !== 'none'),
   )).toBe(true)
@@ -52,8 +53,8 @@ test('route entrances settle, skip hash changes, and recover from interrupted na
     window.__routeMotionSamples.slice(from).some((sample) => Number(sample.opacity) < 1 && sample.transform !== 'none'),
   previousSamples)).toBe(true)
   await page.locator('#projects').evaluate((section) => section.scrollIntoView({ behavior: 'instant' }))
-  await page.getByRole('link', { name: 'View Case Study: E-commerce Performance Marketing Campaign' }).click()
-  await expect(page).toHaveURL('/projects/ecommerce-campaign')
+  await page.getByRole('link', { name: 'View Case Study: Webinar Lead Generation Campaign' }).click()
+  await expect(page).toHaveURL('/projects/webinar-leads')
   await expect.poll(() => shell.evaluate((element) => Number(getComputedStyle(element).opacity))).toBe(1)
   await expect(shell).toHaveCSS('transform', 'none')
 
@@ -89,23 +90,24 @@ test('project filters and mobile navigation work', async ({ page }) => {
   await page.keyboard.press('Escape')
   await expect(page.getByRole('button', { name: 'Open navigation menu' })).toBeFocused()
 
-  await page.getByRole('button', { name: 'Meta Ads' }).click()
-  await expect(page.getByRole('button', { name: 'Meta Ads' })).toHaveAttribute('aria-pressed', 'true')
+  await page.getByRole('button', { name: 'Meta Ads', exact: true }).click()
+  await expect(page.getByRole('button', { name: 'Meta Ads', exact: true })).toHaveAttribute('aria-pressed', 'true')
 })
 
 test('certificate dialog opens and closes accessibly', async ({ page }) => {
+  test.skip(!certifications.length, 'No credentials supplied for this portfolio')
   await page.goto('/#certifications')
   const trigger = page.getByRole('button', { name: 'View Certificate' }).first()
   await trigger.click()
-  await expect(page.getByRole('dialog', { name: 'Google Ads Search Certification' })).toBeVisible()
+  await expect(page.getByRole('dialog', { name: certifications[0].title })).toBeVisible()
   await page.keyboard.press('Escape')
-  await expect(page.getByRole('dialog', { name: 'Google Ads Search Certification' })).toHaveCount(0)
+  await expect(page.getByRole('dialog', { name: certifications[0].title })).toHaveCount(0)
 })
 
 test('demo pages expose noindex metadata', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow, noarchive')
-  await page.goto('/projects/ecommerce-campaign')
+  await page.goto('/projects/webinar-leads')
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow, noarchive')
 })
 
@@ -132,7 +134,7 @@ test('captures responsive screenshots', async ({ page }, testInfo) => {
 
   for (const width of [375, 768, 1440]) {
     await page.setViewportSize({ width, height: 900 })
-    await page.goto('/projects/ecommerce-campaign')
+    await page.goto('/projects/webinar-leads')
     await page.screenshot({
       path: `reports/screenshots/case-study-${width}.png`,
       fullPage: false,

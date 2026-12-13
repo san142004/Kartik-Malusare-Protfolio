@@ -9,9 +9,9 @@ import Navbar from '../components/layout/Navbar.jsx'
 import { projects } from '../data/projects.js'
 
 describe('Featured projects', () => {
-  it('renders the project section, category filters, and demo cards', () => {
+  it('renders the project section, category filters, and campaign cards', () => {
     render(<MemoryRouter><Projects /></MemoryRouter>)
-    expect(screen.getByRole('heading', { level: 2, name: 'Featured Projects' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'Featured Campaign Work' })).toBeInTheDocument()
     expect(screen.getByRole('button', { name: 'All Projects' })).toHaveAttribute('aria-pressed', 'true')
     projects.forEach((project) => {
       expect(screen.getByRole('heading', { level: 3, name: project.title })).toBeInTheDocument()
@@ -26,7 +26,7 @@ describe('Featured projects', () => {
     expect(screen.getAllByText('Meta Ads').length).toBeGreaterThan(0)
   })
 
-  it('renders a project card link and demo label', () => {
+  it('renders a project card link and project title', () => {
     render(<MemoryRouter><ProjectCard project={projects[0]} /></MemoryRouter>)
     expect(screen.getByRole('heading', { level: 3, name: projects[0].title })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /View Case Study:/ })).toHaveAttribute('href', `/projects/${projects[0].slug}`)
@@ -49,7 +49,7 @@ describe('Case study routing', () => {
     )
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1)
     expect(screen.getByRole('heading', { level: 1, name: projects[0].title })).toBeInTheDocument()
-    expect(screen.getByText('Verified campaign results are awaiting client approval.')).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: 'Verified Results' })).toBeNull()
   })
 
   it('renders NotFound for an unknown project slug', () => {
@@ -65,11 +65,11 @@ describe('Case study routing', () => {
 
   it('renders main and case study routes through App', async () => {
     render(
-      <MemoryRouter initialEntries={['/projects/search-advertising']}>
+      <MemoryRouter initialEntries={['/projects/webinar-november']}>
         <App />
       </MemoryRouter>,
     )
-    expect(await screen.findByRole('heading', { level: 1, name: 'Google Search Advertising Campaign' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: 'November Webinar Campaign' })).toBeInTheDocument()
   })
 })
 

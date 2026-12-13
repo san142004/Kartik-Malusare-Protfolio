@@ -31,11 +31,12 @@ describe('Expertise section', () => {
 })
 
 describe('Tools section', () => {
-  it('renders tool names, categories, and placeholder logos', () => {
+  it('renders tool names, categories, and learning status', () => {
     render(<Tools />)
-    expect(screen.getByRole('heading', { level: 2, name: 'My Digital Ecosystem' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'Marketing Toolkit' })).toBeInTheDocument()
     tools.forEach((tool) => {
       expect(screen.getByRole('heading', { level: 4, name: tool.name })).toBeInTheDocument()
+      expect(screen.getAllByText(tool.status).length).toBeGreaterThan(0)
       expect(screen.getAllByText(tool.category).length).toBeGreaterThan(0)
     })
   })
@@ -51,13 +52,13 @@ describe('Tools section', () => {
 })
 
 describe('Experience section', () => {
-  it('renders timeline roles and companies as demo entries', () => {
+  it('renders practical experience and learning without invented employers', () => {
     render(<Experience />)
-    expect(screen.getByRole('heading', { level: 2, name: 'My Professional Journey' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { level: 2, name: 'Experience & Learning' })).toBeInTheDocument()
     experience.forEach((item) => {
       expect(screen.getByRole('heading', { level: 3, name: item.designation })).toBeInTheDocument()
-      expect(screen.getByText(item.company)).toBeInTheDocument()
-      item.responsibilities.forEach((responsibility) => {
+      expect(screen.getByText(item.context)).toBeInTheDocument()
+      item.responsibilities?.forEach((responsibility) => {
         expect(screen.getByText(responsibility)).toBeInTheDocument()
       })
     })

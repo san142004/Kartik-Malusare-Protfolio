@@ -117,7 +117,7 @@ function MobileMenu({ items, activeSection, open, onOpenChange }) {
           aria-expanded={open}
           aria-controls="mobile-navigation"
           onClick={() => onOpenChange(!open)}
-          className="inline-flex size-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white transition-colors hover:border-luminous/35 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-secondary"
+          className="inline-flex size-11 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-ivory transition-colors hover:border-luminous/35 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-luminous"
         >
           <Menu aria-hidden="true" />
         </button>
@@ -151,7 +151,7 @@ function MobileMenu({ items, activeSection, open, onOpenChange }) {
                 type="button"
                 aria-label="Dismiss mobile navigation"
                 onClick={closeMenu}
-                className="inline-flex size-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-ivory transition-colors hover:border-luminous/55 hover:text-luminous focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-secondary"
+                className="inline-flex size-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-ivory transition-colors hover:border-luminous/55 hover:text-luminous focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-luminous"
               >
                 <X aria-hidden="true" />
               </button>
@@ -169,7 +169,7 @@ function MobileMenu({ items, activeSection, open, onOpenChange }) {
                           : undefined
                       }
                       onClick={closeMenu}
-                      className="mobile-menu-link rounded-sm focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-secondary"
+                      className="mobile-menu-link rounded-sm focus-visible:outline-none focus-visible:ring-3 focus-visible:ring-luminous"
                     >
                       <span className="mobile-menu-link__number" aria-hidden="true">
                         {String(index + 1).padStart(2, '0')}

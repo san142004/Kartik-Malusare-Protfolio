@@ -9,13 +9,13 @@ import Contact from '../components/sections/Contact.jsx'
 import Education from '../components/sections/Education.jsx'
 import Footer from '../components/layout/Footer.jsx'
 import SocialLinks from '../components/ui/SocialLinks.jsx'
-import { certifications } from '../data/certifications.js'
+import { certifications } from './credentialFixtures.js'
 import { profile } from '../data/profile.js'
 
 afterEach(() => vi.restoreAllMocks())
 
 it('shows demo status for every credential and handles an empty gallery', () => {
-  const { rerender } = render(<Certifications />)
+  const { rerender } = render(<Certifications items={certifications} />)
   expect(screen.getAllByText('Illustrative demo')).toHaveLength(certifications.length)
   expect(screen.getAllByRole('article')).toHaveLength(4)
   rerender(<Certifications items={[]} />)
@@ -94,7 +94,7 @@ it('renders only valid contact links and the configured local PDF', () => {
 })
 
 it('keeps the demo notice and omits unsafe contact details, socials and resume', () => {
-  render(<Contact content={{ ...profile, email: 'user@example.com?x=y', phone: 'tel:++12',
+  render(<Contact content={{ ...profile, location: '', portfolioUrl: '', email: 'user@example.com?x=y', phone: 'tel:++12',
     socialLinks: { linkedin: 'https://trusted.example@unapproved.example/' }, resumePath: '/resume/../file.pdf' }} />)
   expect(screen.queryByRole('link')).toBeNull()
   expect(screen.getByText(/approved professional contact information has not been provided/i)).toBeVisible()
@@ -110,11 +110,11 @@ it('supports approved additional professional platforms and hides empty social g
 
 it('keeps a long footer name readable and the repeated wordmark decorative', () => {
   const name = 'An Extended Placeholder Portfolio Name'
-  const { container } = render(<MemoryRouter initialEntries={['/projects/ecommerce-campaign']}>
+  const { container } = render(<MemoryRouter initialEntries={['/projects/webinar-leads']}>
     <Footer content={{ ...profile, name }} />
   </MemoryRouter>)
   const footer = within(screen.getByRole('contentinfo'))
-  expect(footer.getByRole('link', { name: 'DM ' + name })).toHaveAttribute('href', '/#home')
+  expect(footer.getByRole('link', { name: profile.initials + ' ' + name })).toHaveAttribute('href', '/#home')
   expect(footer.getByRole('link', { name: 'Contact' })).toHaveAttribute('href', '/#contact')
   expect(container.querySelector('.signature-footer__wordmark')).toHaveAttribute('aria-hidden', 'true')
   expect(container.querySelector('.signature-footer__wordmark')).toHaveTextContent(name)

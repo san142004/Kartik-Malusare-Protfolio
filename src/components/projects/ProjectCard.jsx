@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 import Card from '../ui/Card.jsx'
+import PerformancePanel from './PerformancePanel.jsx'
 import ProjectArtwork from './ProjectArtwork.jsx'
 import useMagneticInteraction from '../../hooks/useMagneticInteraction.js'
 
@@ -11,11 +12,14 @@ function ProjectCard({ project, variant = 'editorial', number, related = false }
 
   return (
     <Card variant="spotlight" className="showcase-card" data-layout={layout}>
-      <ProjectArtwork project={project} />
+      {project.reportedResults && !context
+        ? <PerformancePanel project={project} />
+        : <ProjectArtwork project={project} />}
       <div className="showcase-card__copy">
         <p className="showcase-card__meta journey-label">
           {number && <span>{number}</span>}
           {project.category && <span>{project.category}</span>}
+          {project.date && <span>{project.date}</span>}
           {project.isDemo && <span>Demo project</span>}
         </p>
         <h3>{project.title}</h3>

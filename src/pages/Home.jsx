@@ -1,3 +1,4 @@
+import ScrollScene from '../components/animations/ScrollScene.jsx'
 import Navbar from '../components/layout/Navbar.jsx'
 import Hero from '../components/sections/Hero.jsx'
 import About from '../components/sections/About.jsx'
@@ -13,11 +14,8 @@ import SEO from '../components/seo/SEO.jsx'
 
 function Home() {
   return (
-    <>
-      <SEO
-        title="Marketing Portfolio"
-        description="Demo personal portfolio for a Digital Marketing and Performance Marketing professional."
-      />
+    <ScrollScene>
+      <SEO />
       <Navbar />
       <main id="main-content" tabIndex={-1}>
         <Hero />
@@ -31,7 +29,7 @@ function Home() {
         <Contact />
       </main>
       <Footer />
-    </>
+    </ScrollScene>
   )
 }
 

@@ -17,7 +17,7 @@ it('renders long content with one heading and accessible section actions', () =>
   expect(screen.getByText(name)).toBeVisible()
   expect(screen.getByRole('heading', { level: 1, name: headline })).toBeVisible()
   expect(screen.getByRole('link', { name: 'Explore My Work' })).toHaveAttribute('href', '#projects')
-  expect(screen.getByRole('link', { name: 'About Me' })).toHaveAttribute('href', '#about')
+  expect(screen.getByRole('link', { name: 'Let’s Connect' })).toHaveAttribute('href', '#contact')
   expect(screen.getByRole('link', { name: 'Scroll to About Me' })).toHaveAttribute('href', '#about')
 })
 

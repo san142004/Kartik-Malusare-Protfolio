@@ -1,3 +1,4 @@
+import { certifications } from '../../src/data/certifications.js'
 import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 import { projects } from '../../src/data/projects.js'
@@ -87,16 +88,17 @@ test('mobile menu, certificate preview, filtered projects, and not-found pass ax
   expect(await page.evaluate(() => document.body.style.overflow)).toBe('')
 
   const filters = page.getByRole('group', { name: 'Filter projects by category' })
-  await filters.getByRole('button', { name: 'Analytics' }).click()
+  await filters.getByRole('button', { name: 'Webinar' }).click()
   await expect(page.locator('#projects article')).toHaveCount(1)
   expect((await new AxeBuilder({ page }).include('#projects').withTags(accessibilityTags).analyze()).violations).toEqual([])
 
-  await page.goto('/#certifications')
-  await page.getByRole('button', { name: 'View Certificate' }).first().click()
-  await expect(page.getByRole('dialog', { name: 'Google Ads Search Certification' })).toBeVisible()
-  expect((await new AxeBuilder({ page }).withTags(accessibilityTags).analyze()).violations).toEqual([])
-  await page.keyboard.press('Escape')
-
+  if (certifications.length) {
+    await page.goto('/#certifications')
+    await page.getByRole('button', { name: 'View Certificate' }).first().click()
+    await expect(page.getByRole('dialog', { name: certifications[0].title })).toBeVisible()
+    expect((await new AxeBuilder({ page }).withTags(accessibilityTags).analyze()).violations).toEqual([])
+    await page.keyboard.press('Escape')
+  }
   await page.goto('/invalid-route')
   await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible()
   await expect(page.locator('meta[name="robots"]')).toHaveAttribute('content', 'noindex, nofollow, noarchive')
@@ -105,13 +107,14 @@ test('mobile menu, certificate preview, filtered projects, and not-found pass ax
 })
 
 test('certificate dialog controls stay visible at narrow and short viewports', async ({ page }) => {
+  test.skip(!certifications.length, 'No credentials supplied for this portfolio')
   await page.emulateMedia({ reducedMotion: 'reduce' })
   for (const viewport of [{ width: 320, height: 568 }, { width: 667, height: 375 }, { width: 844, height: 390 }]) {
     await page.setViewportSize(viewport)
     await page.goto('/#certifications')
     const trigger = page.getByRole('button', { name: 'View Certificate' }).first()
     await trigger.click()
-    const dialog = page.getByRole('dialog', { name: 'Google Ads Search Certification' })
+    const dialog = page.getByRole('dialog', { name: certifications[0].title })
     const bounds = await dialog.boundingBox()
     const close = dialog.getByRole('button', { name: 'Close certificate preview' })
     const closeBounds = await close.boundingBox()

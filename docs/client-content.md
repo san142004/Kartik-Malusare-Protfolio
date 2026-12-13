@@ -1,5 +1,11 @@
 # Client Content Brief
 
+## Current content review
+
+The owner supplied Kartik_Malusare_Portfolio_Content.pdf for local integration. The working portfolio includes Kartik Malusare’s identity, BMS background, college sponsorship, ongoing studies, four skill groups, a learning toolkit, two webinar summaries and professional contact details. Tool suggestions are separated from active learning. The November payment results and December leads are different outcomes.
+
+The owner explicitly requested the six December webinar figures in the cinematic redesign brief, including spend. The website labels them as reported results. Independent verification is outstanding. November payment counts, combined spend and combined impressions stay out of the dashboard. The supplied materials contain no approved portrait, Ads Manager screenshots, resume, completed credentials, LinkedIn URL or Instagram URL. The checklist below is a collection template, not a publication sign-off.
+
 ## Identity
 
 - [ ] Client name:

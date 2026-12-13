@@ -23,8 +23,8 @@ export default function Education({ items = education }) {
     <section ref={ref} id="education" className="academic-section" aria-labelledby="education-heading">
       <Container>
         <div className="closing-section-intro">
-          <SectionHeading id="education-heading" number="07" eyebrow="Academic foundation"
-            title="Academic Background" description="Academic foundations and professional learning." />
+          <SectionHeading id="education-heading" number="06" eyebrow="Academic foundation"
+            title="Academic Background" description="My education in Maharashtra, from school through my marketing degree." />
           <AcademicGraphic />
         </div>
         <div className="closing-rule" aria-hidden="true" />

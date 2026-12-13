@@ -1,4 +1,4 @@
-﻿import { afterEach } from 'vitest'
+import { afterEach } from 'vitest'
 import { StrictMode, useRef } from 'react'
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
@@ -12,12 +12,14 @@ import RelatedProjects from '../components/projects/RelatedProjects.jsx'
 import ProjectDetails from '../pages/ProjectDetails.jsx'
 import useScrollProgress from '../hooks/useScrollProgress.js'
 import { gsap } from '../utils/gsap.js'
-import { experience } from '../data/experience.js'
 import { projects } from '../data/projects.js'
 
 afterEach(() => vi.restoreAllMocks())
 
 it('keeps the career entries in reverse chronological order, with decorative artwork', () => {
+  const experience = ['2025', '2024', '2023'].map((year) => ({
+    id: year, startDate: year, designation: 'Role ' + year, graphic: 'research', isDemo: true,
+  }))
   const list = experience.slice().reverse()
   const { container, rerender } = render(<Experience items={list} />)
   const timeline = within(screen.getByRole('list', { name: 'Professional experience timeline' }))
@@ -36,13 +38,13 @@ it('keeps project numbers and selection stable across filters and handles a remo
   const { container, rerender } = render(view(projects))
   expect(container.querySelectorAll('[data-layout="featured"]')).toHaveLength(1)
   fireEvent.click(screen.getByRole('button', { name: 'Meta Ads' }))
-  fireEvent.click(screen.getByRole('button', { name: 'Analytics' }))
-  expect(screen.getByRole('button', { name: 'Analytics' })).toHaveAttribute('aria-pressed', 'true')
+  fireEvent.click(screen.getByRole('button', { name: 'Webinar' }))
+  expect(screen.getByRole('button', { name: 'Webinar' })).toHaveAttribute('aria-pressed', 'true')
   const card = within(screen.getByRole('article'))
-  expect(card.getByText('04')).toBeVisible()
-  expect(card.getByRole('link', { name: /Campaign Performance Analytics/ })).toHaveAttribute('href', '/projects/performance-analytics')
+  expect(card.getByText('02')).toBeVisible()
+  expect(card.getByRole('link', { name: /November Webinar Campaign/ })).toHaveAttribute('href', '/projects/webinar-november')
   expect(screen.getByText('1 project shown')).toHaveAttribute('aria-live', 'polite')
-  rerender(view(projects.slice(0, 2)))
+  rerender(view(projects.slice(0, 1)))
   expect(screen.getByText('No projects are available for this category.')).toBeVisible()
   expect(screen.queryByRole('article')).toBeNull()
 })
@@ -85,9 +87,23 @@ it.each(projects)('renders the editorial content, alternative and metadata for $
   </Routes></MemoryRouter>)
   expect(screen.getByRole('heading', { level: 1, name: project.title })).toBeVisible()
   expect(screen.getByText(project.overview)).toBeVisible()
-  expect(screen.getByText(project.role)).toBeVisible()
+  expect(within(screen.getByLabelText('Project information')).getByText(project.date)).toBeVisible()
+  if (project.slug === 'webinar-leads') {
+    const results = within(screen.getByRole('group', { name: /reported results/ }))
+    const names = [
+      'Leads 156', 'Cost per lead ₹17.40', 'Amount spent ₹2,714.35', 'Impressions 45,901', 'Reach 38,123', 'Frequency 1.20',
+    ]
+    expect(results.getAllByRole('button')).toHaveLength(names.length)
+    names.forEach((name) => expect(results.getByRole('button', { name })).toBeVisible())
+    const frequency = results.getByRole('button', { name: 'Frequency 1.20' })
+    fireEvent.click(frequency)
+    expect(frequency).toHaveAttribute('aria-pressed', 'true')
+    expect(results.getByText(/Average number of impressions/)).toBeVisible()
+  } else {
+    expect(screen.queryByRole('group', { name: /reported results/ })).toBeNull()
+  }
   const related = within(screen.getByRole('region', { name: 'Next Project' }))
-  expect(related.getAllByRole('link')).toHaveLength(2)
+  expect(related.getAllByRole('link')).toHaveLength(1)
   expect(related.queryByRole('link', { name: 'View Case Study: ' + project.title })).toBeNull()
   expect(screen.queryByRole('heading', { name: 'Project Gallery' })).toBeNull()
 })

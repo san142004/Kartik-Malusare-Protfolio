@@ -2,7 +2,7 @@
 
 ## Current Project Status
 
-- Current redesign phase: Phase 7R - Final Regression and Responsive Quality Pass
+- Phase 8 content integration is in progress using the owner-supplied PDF. Phase 9 remains on hold. The Phase 7T mobile performance issue remains open.
 - Phase 0 status: Completed
 - Application implementation: Phase 7 complete
 - Phase 1 status: Completed
@@ -20,8 +20,17 @@
 - Phase 7 status: Completed
 - Phase 7: Completed
 - Phase 7R status: Completed with documented limitations
-- Phase 8: Pending
-- Phase 9: Pending
+- Phase 8: Supplied content integrated locally, pending evidence and final approval
+- Phase 9: ON HOLD
+
+### Cinematic portfolio redesign
+
+- Chromium passed 29 browser tests, including automated accessibility checks. Two certificate dialog tests were skipped because there are no published credentials.
+
+- Applied the requested navy, teal and violet theme, scroll-driven CSS 3D dashboard, interactive tool orbit, timeline and contact effects. Kept the navbar in normal page flow and retained reduced-motion support. No WebGL dependency is required.
+- The new brief supersedes the previous palette and approves six reported figures for the 6 December webinar only. November remains separate. The figures have not been independently verified.
+- Production and Pages builds, lint and all 103 unit tests passed. Checked the Pages subpath, both case studies, camera reversal, final counters and responsive layouts from 320 to 1920 pixels. Local captures are in `reports/cinematic/`.
+- Pending assets include the portrait, campaign screenshots and credentials. Retained the KM monogram and illustrations. Mobile frame rate remains unverified. No deployment was performed.
 
 ## Phase 0 - Planning and Documentation
 
@@ -510,7 +519,13 @@ Phase 7 remains completed as originally recorded. Changes to the shared navigati
 - Firefox and WebKit were not rerun for this phase; Chromium was the available browser engine.
 - Phase 7 records are preserved; later Phase 6B stages are not started.
 
-## Phase 8 - Real Client Content Integration
+## Phase 8 - Real Client Content Integration (partial)
+
+Owner-requested navigation and Hero follow-up: the header scrolls with the document on home and case-study pages. Removed the sticky-header anchor offset and moved case reading progress to the top edge. The Hero no longer has a manual pause/play control. Reduced motion and automatic offscreen and hidden-tab suspension remain. Lint, production build and 16 targeted unit tests passed. Six Chromium checks passed initially and the seventh passed after fixing a test selector for the router-generated hash URL.
+
+Local checks passed for ESLint, production build and 103 unit tests. Chromium passed 27 tests with two certificate-only checks skipped because no credentials were supplied. Responsive checks covered 320–1920 px and short landscape. The homepage and both webinar pages had zero violations in the sampled mobile axe scans. Screenshots are in ignored `reports/content/`. Firefox, WebKit, live deployment and the external portfolio destination were not verified for this update.
+
+The owner requested integration of Kartik_Malusare_Portfolio_Content.pdf. This supersedes the earlier Phase 8 hold for that material only. No deployment or indexing was requested.
 
 ### Objectives
 
@@ -518,14 +533,17 @@ Phase 7 remains completed as originally recorded. Changes to the shared navigati
 
 ### Implementation Tasks
 
-- [ ] Update profile data.
-- [ ] Update expertise and tools.
-- [ ] Update employment history.
+- [x] Update profile data.
+- [x] Update expertise and tools. Suggested tools are marked for exploration.
+- [x] Replace fictitious employers with college sponsorship experience and ongoing learning.
 - [ ] Add approved projects and screenshots.
 - [ ] Add verified metrics.
-- [ ] Update certifications and education.
+- [x] Update three education entries and hide the empty certificate gallery.
+- [ ] Obtain completed credential details and approved previews.
 - [ ] Add final social links and resume.
-- [ ] Remove demo labels.
+- [x] Remove demo records and labels from the rendered portfolio.
+
+Both webinar case studies use existing illustrations. The supplied figures are explicitly unverified and remain outside the public site. Evidence and spend disclosure approval, a portrait, professional social links, tool proficiency details, a resume and completed credentials remain pending. The missing certificate gallery is covered with test-only fixtures. See [content review](client-content.md).
 
 ### Testing Checklist
 
@@ -538,7 +556,7 @@ Phase 7 remains completed as originally recorded. Changes to the shared navigati
 - [ ] Published content is approved.
 - [ ] No placeholder or fake result remains.
 
-## Phase 9 - Final Review, Deployment and Handover
+## Phase 9 - Final Review, Deployment and Handover (ON HOLD)
 
 ### Objectives
 
@@ -654,3 +672,39 @@ Verification: ESLint passed; Vitest passed 106/106; the production build passed 
 - [x] Capture the 375px, 768px, and 1440px Hero screenshots under `reports/hero-wave/` and pass the Hero axe accessibility scan.
 
 Phase 8 and Phase 9 remain on hold.
+
+
+## Phase 7T - Client-approved Luxury Theme Migration
+
+### Follow-up on 13 December 2026
+
+- [x] Verify prior theme and full-width Hero, restore borders, refine lighting, contrast and selected states, and check SVGs and animation cleanup.
+- [x] Check all eight widths and short landscape. Capture comparisons in `reports/phase-7t/`.
+- [x] Pass lint, 105 unit tests, root and Pages builds and both audits (zero vulnerabilities). Playwright initially passed 62 with 23 failures and two skips. All 23 passed on serial rerun. The earlier WebKit warning did not recur in the successful case loop.
+- [x] Record Lighthouse and bundle deltas in [performance](performance.md). Mobile home performance is below target at 82.5. Manual screen-reader and physical iOS checks remain open.
+- Owner approval for real content and deployment remains pending. See the [follow-up report](phase-7t-report.md). The original migration record follows.
+
+### Completed work
+
+- [x] Replace the active Navy/Teal theme with the approved Wine Red `#722F37`, Ivory `#F5F0E6`, and Black `#191716` palette and its supporting colors.
+- [x] Centralize Tailwind v4 and CSS semantic tokens, surfaces, typography colors, borders, focus, gradients, selection, spotlight/glow, and shadow values.
+- [x] Recolor the full-width Canvas Hero, navbar, all editorial and cinematic sections, case studies, shared controls, local SVG artwork, placeholders, and favicon.
+- [x] Keep the eight skills, original illustrations, profile image, demo data, routes, metrics safeguards, fonts, animation lifecycle, and reduced-motion behavior.
+- [x] Make Vite base path and router basename agree: `/` for standard builds, repository subpath for Pages builds.
+- [x] Update theme documentation and capture before/after visual evidence.
+
+### Verification
+
+- ESLint passed. Vitest passed 105/105 tests. Standard production build and Pages build passed.
+- Root-based Playwright run: 67 passed, 3 failed, 2 screenshot-only skips. Two Firefox timeout failures passed when rerun individually; one WebKit case-study check reproducibly reports preloaded-font console warnings.
+- Hero Playwright suite: 15/15 passed across Chromium, Firefox, and WebKit on the Pages preview. Root-based responsive, route, axe, keyboard, and reduced-motion checks passed in all browsers except the recorded Firefox contention timeouts, which passed in isolation.
+- Full homepage and representative case-study screenshots are stored in `reports/theme-migration/after/` at 375px, 768px, and 1440px. Existing old-palette baselines are in `docs/phase-6b-reports/final-polish/after/`. These report directories are locally ignored artifacts.
+- Manual screen-reader review, Lighthouse reruns, and physical iOS Safari review were not part of this theme phase.
+
+### Known issues and pending decisions
+
+- WebKit emits delayed warnings that the critical Manrope 700 and Inter 400 preloads were unused during the case-study loop; the check remains documented and visible.
+- Existing Phase 7R screen-reader and physical iOS Safari limitations remain.
+- Phase 8 real client content and Phase 9 deployment remain ON HOLD; no real client content was integrated.
+
+See [the theme migration report](theme-migration-report.md) for palette/contrast notes and full browser evidence.
