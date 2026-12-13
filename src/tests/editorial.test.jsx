@@ -12,7 +12,13 @@ import { gsap, ScrollTrigger } from '../utils/gsap.js'
 afterEach(() => vi.restoreAllMocks())
 
 it('keeps the biography, ordered professional focus list, and portrait alternative', () => {
-  const portrait = { ...profile, aboutImage: '/portrait.webp', aboutImageAlt: 'Profile portrait' }
+  const portrait = {
+    ...profile,
+    aboutImage: '/portrait.webp',
+    aboutImageAlt: 'Profile portrait',
+    aboutImageWidth: 640,
+    aboutImageHeight: 640,
+  }
   render(<About content={portrait} />)
   profile.biography.forEach((paragraph) => expect(screen.getByText(paragraph)).toBeVisible())
   const focus = within(screen.getByRole('list', { name: 'Professional focus' }))

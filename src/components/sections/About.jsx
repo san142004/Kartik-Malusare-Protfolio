@@ -8,7 +8,10 @@ import useSectionTimeline, { sectionMotion } from '../../hooks/useSectionTimelin
 import { motion } from '../../utils/animationConfig.js'
 
 const focusIcons = [BarChart3, BrainCircuit, Sparkles]
-const placeholder = { src: profile.aboutImage, alt: profile.aboutImageAlt }
+const placeholder = {
+  src: '/images/profile/demo-profile.svg',
+  alt: 'Profile illustration placeholder',
+}
 
 function animateAbout(timeline, select) {
   timeline
@@ -29,7 +32,9 @@ function About({ content = profile }) {
   const accent = content.aboutHeadingAccent
   const hasAccent = accent && content.aboutHeading.endsWith(' ' + accent)
   const imageFailed = Boolean(content.aboutImage) && failedImage === content.aboutImage
-  const image = imageFailed ? placeholder : { src: content.aboutImage, alt: content.aboutImageAlt }
+  const image = imageFailed
+    ? (content === profile ? placeholder : null)
+    : { src: content.aboutImage, alt: content.aboutImageAlt }
 
   return (
     <section ref={ref} id="about" className="editorial-about" aria-labelledby="about-heading">
@@ -43,7 +48,7 @@ function About({ content = profile }) {
             </h2>
           </header>
 
-          {image.src ? (
+          {image?.src ? (
             <figure className="editorial-about__portrait">
               <span className="editorial-about__folio" aria-hidden="true">01</span>
               <div className="editorial-about__image" data-about-image>

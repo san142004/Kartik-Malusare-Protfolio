@@ -23,6 +23,13 @@
 - Phase 8: Supplied content integrated locally, pending evidence and final approval
 - Phase 9: ON HOLD
 
+### About portrait follow-up - 14 December 2026
+
+- [x] Added the supplied Kartik profile photograph to the About section.
+- [x] Recorded the portrait source, description and intrinsic dimensions in centralized profile data.
+- [x] Preserved the neutral placeholder fallback and broken-image behavior.
+- [ ] Final portrait crop, alt-text approval and profile publication approval remain pending.
+
 ### Cinematic portfolio redesign
 
 - Chromium passed 29 browser tests, including automated accessibility checks. Two certificate dialog tests were skipped because there are no published credentials.
