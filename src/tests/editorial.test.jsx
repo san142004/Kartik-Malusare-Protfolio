@@ -55,6 +55,10 @@ it('exposes named tools in category groups with no additional controls', () => {
   const categories = within(screen.getByRole('list', { name: 'Tool categories' }))
   expect(categories.getAllByRole('heading', { level: 4 })).toHaveLength(tools.length)
   tools.forEach(({ name }) => expect(categories.getByRole('heading', { name })).toBeVisible())
+  expect(categories.queryByRole('heading', { name: 'Canva' })).not.toBeInTheDocument()
+  expect(categories.queryByRole('heading', { name: 'TikTok Ads' })).not.toBeInTheDocument()
+  expect(categories.getByRole('heading', { name: 'CapCut' })).toBeVisible()
+  expect(categories.getByRole('heading', { name: 'LinkedIn Ads' })).toBeVisible()
   expect(categories.queryByRole('button')).not.toBeInTheDocument()
 })
 
@@ -88,4 +92,19 @@ it('reverts the section trigger through StrictMode remount and final unmount', (
   expect(contexts[1].isReverted).toBe(false)
   unmount()
   expect(contexts[1].isReverted).toBe(true)
+})
+
+it('starts continuous orbit rotation when motion is allowed and cleans up on unmount', () => {
+  vi.spyOn(window, 'matchMedia').mockImplementation(() => ({
+    matches: false, addEventListener: vi.fn(), removeEventListener: vi.fn(),
+  }))
+  const fromTo = vi.spyOn(gsap, 'fromTo')
+  const { unmount } = render(<StrictMode><Tools /></StrictMode>)
+  expect(fromTo).toHaveBeenCalled()
+  const tweens = fromTo.mock.results.map(({ value }) => value)
+  expect(tweens.some((tween) => tween.vars?.repeat === -1)).toBe(true)
+  expect(screen.getByRole('button', { name: /CapCut/i })).toBeVisible()
+  expect(screen.getByRole('button', { name: /LinkedIn Ads/i })).toBeVisible()
+  unmount()
+  expect(tweens.every((tween) => tween._killed || tween.progress() === 0 || !tween.isActive())).toBe(true)
 })

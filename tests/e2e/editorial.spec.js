@@ -4,21 +4,21 @@ import AxeBuilder from '@axe-core/playwright'
 test('redesigned sections fit the full responsive matrix and expose readable content', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/#about')
-  await expect(page.locator('#tools .tool-node')).toHaveCount(15)
+  await expect(page.locator('#tools .tool-node')).toHaveCount(14)
   await page.evaluate(() => document.fonts.ready)
   for (const width of [320, 375, 425, 768, 1024, 1280, 1440, 1920]) {
     await page.setViewportSize({ width, height: width === 768 ? 390 : 900 })
     const audit = await page.evaluate(() => {
       const content = [...document.querySelectorAll('#about h2, #about figure, #expertise article, #tools .tool-node')];
       const rects = content.map((element) => element.getBoundingClientRect())
-      return rects.length === 20 && document.documentElement.scrollWidth <= innerWidth
+      return rects.length === 19 && document.documentElement.scrollWidth <= innerWidth
         && rects.every((rect) => rect.left >= 0 && rect.right <= innerWidth && rect.height > 0)
     })
     expect(audit, 'section bounds at ' + width).toBe(true)
   }
   await expect(page.locator('#about img')).toHaveCount(0)
   await expect(page.locator('#expertise article')).toHaveCount(4)
-  await expect(page.locator('#tools .tool-node')).toHaveCount(15)
+  await expect(page.locator('#tools .tool-node')).toHaveCount(14)
 })
 
 test('expertise tiles use two columns on roomier phones while staying readable', async ({ page }) => {
@@ -78,7 +78,7 @@ test('spotlight resets, normal scroll motion settles, and reduced motion reveals
   await expect(page.locator('#tools h2')).toBeInViewport()
   await expect(page.locator('#about .editorial-about__body')).toBeVisible()
   await page.locator('#tools .tool-node').last().scrollIntoViewIfNeeded()
-  await expect(page.locator('#tools .tool-node .tool-node__image')).toHaveCount(15)
+  await expect(page.locator('#tools .tool-node .tool-node__image')).toHaveCount(14)
   await card.hover()
   await expect.poll(() => card.evaluate((element) => element.style.getPropertyValue('--spotlight-opacity'))).not.toBe('1')
   expect(errors).toEqual([])

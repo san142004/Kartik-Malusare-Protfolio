@@ -1,8 +1,8 @@
-﻿const groups = [
+const groups = [
   ['Advertising Platforms', 'layers', [
     ['Google Ads', 'google-ads', 'Plan paid search campaigns and manage keyword bids.', true],
     ['Meta Ads Manager', 'meta', 'Set up audiences, objectives and lead campaigns.', true],
-    ['TikTok Ads', 'tiktok-icon', 'Plan short-form video advertising.'],
+    ['LinkedIn Ads', 'linkedin', 'Plan B2B and professional audience campaigns.'],
   ]],
   ['Research & Planning', 'search', [
     ['Google Trends', 'google-trends', 'Compare search interest across regions and time periods.'],
@@ -20,9 +20,8 @@
     ['n8n', 'n8n-icon', 'Connect tools and automate reporting tasks.'],
   ]],
   ['Creative & Content', 'palette', [
-    ['Canva', 'canva', 'Design visual assets for social campaigns.'],
+    ['CapCut', 'capcut', 'Edit short-form video content.'],
     ['ChatGPT', 'openai-icon', 'Explore messaging ideas and draft ad copy.'],
-    ['CapCut', '', 'Edit short-form video content.'],
   ]],
 ]
 

@@ -6,7 +6,7 @@ Kartik Malusare’s [supplied content](docs/client-content.md) is integrated loc
 
 The homepage uses CSS perspective and GSAP ScrollTrigger for the dashboard, orbit, depth transitions and timeline. It works without WebGL. Six owner-supplied December webinar results are stored as `reportedResults` in `src/data/projects.js`. The November campaign stays separate. A monogram and themed illustrations stand in for missing photography and campaign screenshots.
 
-Tool SVGs are served locally. The Google Ads, Analytics, Tag Manager, Looker, n8n, OpenAI and TikTok marks come from the Iconify Logos collection (1.2.21). Meta, Canva and Sheets come from Simple Icons (1.2.107). Both collections use CC0. Trademarks belong to their respective owners. Trends uses an illustrative search-trend arrow. The additional logo collections are unnecessary at runtime.
+Tool SVGs are served locally. The Google Ads, Analytics, Tag Manager, Looker, n8n, OpenAI and LinkedIn marks come from the Iconify Logos collection (1.2.21, CC0). Meta and Sheets come from Simple Icons (1.2.107, CC0), and CapCut comes from theSVG via Iconify (MIT). Trademarks belong to their respective owners. Trends uses an illustrative search-trend arrow. The additional logo collections are unnecessary at runtime.
 
 ## Project Description
 

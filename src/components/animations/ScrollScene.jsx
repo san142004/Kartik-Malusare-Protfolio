@@ -27,13 +27,6 @@ export default function ScrollScene({ children }) {
         .to(select('.satellite-meta'), { yPercent: -46, rotation: -9 }, 0)
         .to(select('.hero-wave'), { yPercent: 12, ease: 'none' }, 0)
 
-      for (const ring of select('.tool-ring')) {
-        gsap.fromTo(ring, { '--spin': '0deg' }, {
-          '--spin': ring.dataset.direction + '36deg', ease: 'none',
-          scrollTrigger: scrub(ring.closest('.tools-ecosystem')),
-        })
-      }
-
       const education = select('.academic-section__list')[0]
       if (education) {
         gsap.fromTo(education, { '--timeline-fill': 0 }, {
