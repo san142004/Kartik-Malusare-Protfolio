@@ -60,6 +60,20 @@ function Experience({ items = experience }) {
                       {item.responsibilities.map((point) => <li key={point}>{point}</li>)}
                     </ul>
                   )}
+                  {!!item.tracks?.length && (
+                    <ul className="journey-tracks" aria-label="Learning tracks">
+                      {item.tracks.map((track) => (
+                        <li className="journey-track-item" key={track.id}>
+                          <div className="journey-track-item__head">
+                            <h4>{track.title}</h4>
+                            {track.level && <Badge variant="outline" className="premium-badge--on-dark">{track.level}</Badge>}
+                          </div>
+                          {track.description && <p className="journey-track-item__description">{track.description}</p>}
+                          {track.focus && <p className="journey-track-item__focus">Focus: {track.focus}</p>}
+                        </li>
+                      ))}
+                    </ul>
+                  )}
                   {!item.isDemo && !!item.achievements?.length && (
                     <div className="mt-4">
                       <p className="journey-label">Achievements</p>

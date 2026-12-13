@@ -86,7 +86,7 @@ export default function ToolOrbit({ items }) {
               <button type="button" key={tool.id} style={{ '--angle': i * 360 / ring.length + (index ? 15 : 45) + 'deg' }}
                 aria-label={tool.name + ' — ' + tool.status} aria-pressed={active === tool}
                 onMouseEnter={() => setActive(tool)} onFocus={() => setActive(tool)} onClick={() => setActive(tool)}>
-                <img loading="lazy" src={publicAssetUrl(tool.logoPath)} alt="" width="32" height="32" />
+                <img src={publicAssetUrl(tool.logoPath)} alt="" width="32" height="32" />
               </button>
             ))}
           </div>

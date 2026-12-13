@@ -175,6 +175,49 @@
   color: var(--color-luminous);
 }
 
+.journey-tracks {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.journey-track-item {
+  padding: 0.9rem 1rem;
+  border: 1px solid rgb(var(--rgb-rose-soft) / 18%);
+  border-radius: 0.45rem;
+  background: rgb(var(--rgb-rose-soft) / 5%);
+}
+
+.journey-track-item__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+}
+
+.journey-track-item__head h4 {
+  font: 700 1rem / 1.35 var(--font-heading);
+  color: var(--color-ivory);
+  overflow-wrap: anywhere;
+}
+
+.journey-track-item__description {
+  margin-top: 0.5rem;
+  color: var(--color-muted);
+  font-size: var(--text-small);
+  line-height: 1.6;
+}
+
+.journey-track-item__focus {
+  margin-top: 0.55rem;
+  color: var(--color-luminous);
+  font: 600 var(--text-caption) / 1.5 var(--font-mono);
+  overflow-wrap: anywhere;
+}
+
 .journey-milestone__skills {
   display: flex;
   flex-wrap: wrap;

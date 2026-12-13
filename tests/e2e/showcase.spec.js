@@ -1,4 +1,4 @@
-﻿import { test, expect } from '@playwright/test'
+import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
 
 const tags = ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa']
@@ -15,9 +15,9 @@ test('scroll, orbit controls and reported campaign values work with and without 
   await expect.poll(depth).toBe(0)
   const orbit = page.locator('.tool-universe')
   await orbit.getByRole('button', { name: /Google Ads/ }).focus()
-  await expect(orbit.locator('.tool-caption')).toContainText('Currently learning')
+  await expect(orbit.locator('.tool-caption')).toContainText('Fundamentals')
   await orbit.getByRole('button', { name: /ChatGPT/ }).focus()
-  await expect(orbit.locator('.tool-caption')).toContainText('To explore')
+  await expect(orbit.locator('.tool-caption')).toContainText('Beginner / Exploring')
   const panel = page.locator('#projects .results-panel')
   await panel.scrollIntoViewIfNeeded()
   const values = ['156', '₹17.40', '₹2,714.35', '45,901', '38,123', '1.20']

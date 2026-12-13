@@ -61,6 +61,11 @@ describe('Experience section', () => {
       item.responsibilities?.forEach((responsibility) => {
         expect(screen.getByText(responsibility)).toBeInTheDocument()
       })
+      item.tracks?.forEach((track) => {
+        expect(screen.getByRole('heading', { level: 4, name: track.title })).toBeInTheDocument()
+        expect(screen.getByText(track.level)).toBeInTheDocument()
+        expect(screen.getByText(track.description)).toBeInTheDocument()
+      })
     })
   })
 

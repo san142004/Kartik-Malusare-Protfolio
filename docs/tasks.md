@@ -33,6 +33,7 @@
 - Pending assets include the portrait, campaign screenshots and credentials. Retained the KM monogram and illustrations. Mobile frame rate remains unverified. No deployment was performed.
 - GitHub Pages deployment fix: enabled automatic `push` triggers on `main` in `.github/workflows/pages.yml` alongside `workflow_dispatch`, and added `404.html` emission in `vite.config.js` for `--mode pages`. Lint, 103 unit tests, and `--mode pages` build passed.
 - Toolkit update: replaced Canva with CapCut and TikTok Ads with LinkedIn Ads using local SVG assets (`capcut.svg`, `linkedin.svg`), and switched `ToolOrbit` rings to continuous GSAP rotation with IntersectionObserver, visibilitychange, hover/focus pause, and reduced-motion support. Lint, 104 unit tests, root and `--mode pages` builds, and 4 Chromium editorial e2e checks passed.
+- Content & learning-track update: applied updated toolkit descriptions and skill levels in `src/data/tools.js` (`Fundamentals`, `Junior Level`, `Fundamental Knowledge`, `Learning in Progress`, `Basic Video Editing`, `Beginner / Exploring`), removed lazy-load delay on `ToolOrbit` icons, and added structured learning tracks (`01. Paid Advertising — Meta Ads`, `02. Search Advertising — Google Ads`, `03. AI & Marketing Automation`) in `src/data/experience.js` and `Experience.jsx`. Lint, 104 unit tests, `--mode pages` build, and 10 Chromium editorial/showcase Playwright checks passed.
 
 ## Phase 0 - Planning and Documentation
 
