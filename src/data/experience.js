@@ -33,4 +33,20 @@ export const experience = [
       },
     ],
   },
+  {
+    id: 'google-ads-masterclass-2026',
+    designation: 'Professional Certification',
+    context: '09 October 2026',
+    credential: {
+      title: 'Google Ads MasterClass 2026: All Features & Campaign Setups',
+      issuer: 'Udemy',
+      type: 'Certificate of Completion',
+      instructor: 'Digital School',
+      duration: '9 Hours',
+      status: 'Completed',
+      description: 'Completed Google Ads training focused on advertising features and campaign setups.',
+      focus: 'Google Ads · PPC Advertising · Campaign Setup',
+      url: 'https://www.udemy.com/certificate/UC-80912a97-253b-4c92-98f1-5b2bcd9fe35c/',
+    },
+  },
 ]

@@ -6,7 +6,6 @@ import Expertise from '../components/sections/Expertise.jsx'
 import Tools from '../components/sections/Tools.jsx'
 import Experience from '../components/sections/Experience.jsx'
 import FeaturedCampaignWork from '../components/sections/FeaturedCampaignWork.jsx'
-import Certifications from '../components/sections/Certifications.jsx'
 import Education from '../components/sections/Education.jsx'
 import Contact from '../components/sections/Contact.jsx'
 import Footer from '../components/layout/Footer.jsx'
@@ -24,7 +23,6 @@ function Home() {
         <Tools />
         <Experience />
         <FeaturedCampaignWork />
-        <Certifications />
         <Education />
         <Contact />
       </main>

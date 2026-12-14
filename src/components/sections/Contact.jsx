@@ -66,7 +66,7 @@ export default function Contact({ content = profile }) {
               {phone && <ContactRow icon={Phone} label="Phone" value={content.phone.replace(/^tel:/i, '')} href={phone} />}
               {content.location && <ContactRow icon={MapPin} label="Location" value={content.location} />}
               {hasLinkedIn && <ContactRow icon={Linkedin} label="LinkedIn" value={content.name || 'View profile'}
-                href={linkedin} target="_blank" rel="noopener noreferrer" aria-label="Visit LinkedIn profile" />}
+                href={linkedin} target="_blank" rel="noopener noreferrer" />}
             </address>
           )}
           {!hasAddress && !hasSocials && (

@@ -218,6 +218,22 @@
   overflow-wrap: anywhere;
 }
 
+.journey-milestone[data-credential] .journey-milestone__lead { display: flex; }
+.journey-credential-link {
+  display: inline-flex;
+  align-items: center;
+  gap: .3rem;
+  min-height: 44px;
+  color: var(--color-luminous);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+.journey-credential-link:is(:hover, :focus-visible) { text-decoration: underline; text-underline-offset: .2em; }
+@media (prefers-reduced-motion: no-preference) {
+  .journey-credential-link svg { transition: transform .2s ease; }
+  .journey-credential-link:is(:hover, :focus-visible) svg { transform: translate(2px, -2px); }
+}
+
 .journey-milestone__skills {
   display: flex;
   flex-wrap: wrap;
@@ -612,7 +628,7 @@
     padding-top: 0.6rem;
   }
 
-  .journey-milestone:nth-child(even) .journey-milestone__card {
+  .journey-milestone:is(:nth-child(even), [data-credential]) .journey-milestone__card {
     margin-inline-start: clamp(0.25rem, 2.4vw, 2rem);
   }
 

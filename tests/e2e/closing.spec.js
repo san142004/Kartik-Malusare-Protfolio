@@ -88,3 +88,37 @@ test('closing spotlight tracks live pointer coordinates and resets for reduced m
   await expect(contact.locator('.contact-field__spotlight')).toBeHidden()
   await expect(contact.getByRole('heading', { name: "Let's Connect" })).toHaveCSS('transform', 'none')
 })
+
+test('Udemy credential aligns with learning and opens in a separate tab', async ({ page }) => {
+  test.setTimeout(60000)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.goto('/#experience')
+  const timeline = page.locator('#experience .journey-track')
+  await expect(timeline.locator('h3')).toHaveText(['Sponsorship Outreach', 'Professional Learning', 'Professional Certification'])
+  const entry = timeline.locator('[data-credential]')
+  await expect(entry).toContainText('09 October 2026')
+  await expect(entry).toContainText('Udemy Certificate of Completion')
+  await expect(entry.locator('img, button, [download], iframe')).toHaveCount(0)
+  await expect(page.locator('#certifications')).toHaveCount(0)
+  await page.evaluate(() => document.fonts.ready)
+  for (const width of [320, 375, 768, 1024, 1440]) {
+    await page.setViewportSize({ width, height: 850 })
+    const [, learning, certificate] = await timeline.locator('.journey-milestone__card').evaluateAll(cards =>
+      cards.map(card => [card.offsetLeft, card.offsetWidth]))
+    expect(certificate).toEqual(learning)
+    const nodes = await timeline.locator('.journey-milestone__marker').evaluateAll(markers =>
+      markers.map(marker => marker.getBoundingClientRect().x))
+    expect(nodes).toHaveLength(3)
+    expect(new Set(nodes).size).toBe(1)
+    expect(await entry.evaluate(row => row.scrollWidth <= row.clientWidth)).toBe(true)
+  }
+  const url = 'https://www.udemy.com/certificate/UC-80912a97-253b-4c92-98f1-5b2bcd9fe35c/'
+  const link = entry.getByRole('link', { name: 'View Certificate' })
+  await expect(link).toHaveAttribute('href', url)
+  await expect(link).toHaveAttribute('target', '_blank')
+  await expect(link).toHaveAttribute('rel', 'noopener noreferrer')
+  await page.context().route(url, route => route.fulfill({ body: '' }))
+  const popup = page.waitForEvent('popup')
+  await link.press('Enter')
+  await expect(await popup).toHaveURL(url)
+})

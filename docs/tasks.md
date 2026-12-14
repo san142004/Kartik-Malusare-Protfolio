@@ -2,6 +2,18 @@
 
 ## Current Project Status
 
+### Phase 8 compact certification timeline — 15 December 2026
+
+- [x] Replaced the standalone Udemy layout with the third timeline entry immediately after Professional Learning. The only credential action is the Udemy link. Removed the preview and PDF copies from public assets. The original PDF remains in Downloads.
+- [x] Production build, ESLint and 39 targeted unit tests passed. Chromium verified order, aligned nodes, matching learning and certification card widths at 320, 375, 768, 1024 and 1440 px, and the keyboard-operated new-tab link. No pending content decisions. Deployment remains pending.
+
+### Phase 8 Udemy course — 15 December 2026
+
+- [x] Added Professional Certifications under Experience & Learning. Matched the course details to the supplied PDF, rendered the full page for preview and preserved the original download. The credential is a Udemy Certificate of Completion.
+- [x] ESLint, 107 unit tests, production and GitHub Pages builds passed. Five targeted Chromium checks passed across runs, including eight widths, short landscape, keyboard focus, accessibility, new-tab URL and byte-identical PDF download. Udemy returned HTTP 200 in a separate request. The Pages copy matches the original SHA-256. No type-check script is configured.
+- [x] Fixed the LinkedIn contact row's accessible name and isolated the empty social links test from live profile data.
+- [ ] Deployment is pending. No outstanding credential content decisions.
+
 ### LinkedIn contact update — 15 December 2026
 
 - [x] Added the supplied LinkedIn profile to the contact card and shared footer without tracking parameters. All 19 closing and Phase 5 tests passed. No new pending decisions.

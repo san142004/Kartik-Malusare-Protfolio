@@ -88,7 +88,7 @@ it('renders only valid contact links and the configured local PDF', () => {
   expect(screen.getByRole('link', { name: /person@example.com/ })).toHaveAttribute('href', 'mailto:person@example.com')
   expect(screen.getByRole('link', { name: /555/ })).toHaveAttribute('href', 'tel:+15550101234')
   expect(screen.getByText('Example City')).toBeVisible()
-  expect(screen.getByRole('link', { name: 'Visit LinkedIn profile' })).toHaveAttribute('rel', 'noopener noreferrer')
+  expect(screen.getByRole('link', { name: 'LinkedIn Kartik Malusare' })).toHaveAttribute('rel', 'noopener noreferrer')
   expect(screen.queryByRole('link', { name: /Instagram/ })).toBeNull()
   expect(screen.getByRole('link', { name: 'Download CV' })).toHaveAttribute('download')
 })

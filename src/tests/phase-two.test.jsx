@@ -57,7 +57,7 @@ describe('Phase 2 Hero', () => {
   })
 
   it('renders no external social links when social data is empty', () => {
-    renderWithRouter(<Hero />)
+    renderWithRouter(<Hero content={{ ...profile, socialLinks: {} }} />)
     expect(screen.queryByLabelText('Professional profiles')).not.toBeInTheDocument()
   })
 })
