@@ -1,4 +1,4 @@
-import { ArrowUpRight, Download, Mail, MapPin, Phone } from 'lucide-react'
+import { ArrowUpRight, Download, Linkedin, Mail, MapPin, Phone } from 'lucide-react'
 import Container from '../ui/Container.jsx'
 import SocialLinks from '../ui/SocialLinks.jsx'
 import PremiumIcon from '../ui/PremiumIcon.jsx'
@@ -17,7 +17,7 @@ function animateContact(timeline, select) {
     .from(select('.contact-panel'), { ...sectionMotion.item, y: 5 }, 0.12)
 }
 
-function ContactRow({ icon, label, value, href }) {
+function ContactRow({ icon, label, value, href, ...linkProps }) {
   const content = (
     <>
       <PremiumIcon icon={icon} size="sm" tone="dark" iconSize={17} />
@@ -25,7 +25,7 @@ function ContactRow({ icon, label, value, href }) {
       {href && <ArrowUpRight size={19} aria-hidden="true" />}
     </>
   )
-  return href ? <a href={href} className="contact-row">{content}</a> : <p className="contact-row">{content}</p>
+  return href ? <a href={href} className="contact-row" {...linkProps}>{content}</a> : <p className="contact-row">{content}</p>
 }
 
 export default function Contact({ content = profile }) {
@@ -35,10 +35,12 @@ export default function Contact({ content = profile }) {
 
   const email = emailHref(content.email)
   const phone = phoneHref(content.phone)
-  const hasAddress = email || phone || content.location
+  const { linkedin, ...otherLinks } = content.socialLinks ?? {}
+  const hasLinkedIn = isSafeHttpUrl(linkedin)
+  const hasAddress = email || phone || content.location || hasLinkedIn
   const links = isSafeHttpUrl(content.portfolioUrl)
-    ? { ...content.socialLinks, portfolio: content.portfolioUrl }
-    : content.socialLinks
+    ? { ...otherLinks, portfolio: content.portfolioUrl }
+    : otherLinks
   const hasSocials = getSocialLinks(links).length > 0
   const resume = isLocalPdfPath(content.resumePath)
 
@@ -63,6 +65,8 @@ export default function Contact({ content = profile }) {
               {email && <ContactRow icon={Mail} label="Email" value={content.email} href={email} />}
               {phone && <ContactRow icon={Phone} label="Phone" value={content.phone.replace(/^tel:/i, '')} href={phone} />}
               {content.location && <ContactRow icon={MapPin} label="Location" value={content.location} />}
+              {hasLinkedIn && <ContactRow icon={Linkedin} label="LinkedIn" value={content.name || 'View profile'}
+                href={linkedin} target="_blank" rel="noopener noreferrer" aria-label="Visit LinkedIn profile" />}
             </address>
           )}
           {!hasAddress && !hasSocials && (

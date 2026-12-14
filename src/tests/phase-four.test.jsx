@@ -1,7 +1,7 @@
 import { render, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
-import Projects from '../components/sections/Projects.jsx'
+import Projects from '../components/sections/FeaturedCampaignWork.jsx'
 import ProjectCard from '../components/projects/ProjectCard.jsx'
 import ProjectDetails from '../pages/ProjectDetails.jsx'
 import App from '../App.jsx'
@@ -21,8 +21,8 @@ describe('Featured projects', () => {
   it('filters projects and updates the selected state', async () => {
     const user = userEvent.setup()
     render(<MemoryRouter><Projects /></MemoryRouter>)
-    await user.click(screen.getByRole('button', { name: 'Meta Ads' }))
-    expect(screen.getByRole('button', { name: 'Meta Ads' })).toHaveAttribute('aria-pressed', 'true')
+    await user.click(screen.getByRole('button', { name: 'Lead Generation' }))
+    expect(screen.getByRole('button', { name: 'Lead Generation' })).toHaveAttribute('aria-pressed', 'true')
     expect(screen.getAllByText('Meta Ads').length).toBeGreaterThan(0)
   })
 
@@ -69,7 +69,7 @@ describe('Case study routing', () => {
         <App />
       </MemoryRouter>,
     )
-    expect(await screen.findByRole('heading', { level: 1, name: 'November Webinar Campaign' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { level: 1, name: 'Webinar Payment Campaign' })).toBeInTheDocument()
   })
 })
 

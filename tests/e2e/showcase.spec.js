@@ -18,14 +18,16 @@ test('scroll, orbit controls and reported campaign values work with and without 
   await expect(orbit.locator('.tool-caption')).toContainText('Fundamentals')
   await orbit.getByRole('button', { name: /ChatGPT/ }).focus()
   await expect(orbit.locator('.tool-caption')).toContainText('Beginner / Exploring')
-  const panel = page.locator('#projects .results-panel')
+  await page.getByRole('link', { name: /View Case Study: Webinar Lead/ }).click()
+  const panel = page.locator('.cm-kpis')
   await panel.scrollIntoViewIfNeeded()
-  const values = ['156', '₹17.40', '₹2,714.35', '45,901', '38,123', '1.20']
-  await expect(panel.locator('[data-count]')).toHaveText(values)
+  const values = ['156', '₹17.40', '₹2,714.35', '45,901', '38,123', '1.20', '₹59.13']
+  await expect(panel.locator('strong [aria-hidden]')).toHaveText(values)
   await panel.getByRole('button', { name: 'Frequency 1.20' }).click()
-  await expect(panel.locator('[aria-live]')).toContainText('Average number of impressions')
+  await expect(page.locator('main section > [aria-live]')).toContainText('Average number of impressions')
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await expect(panel.locator('[data-count]')).toHaveText(values)
+  await expect(panel.locator('strong [aria-hidden]')).toHaveText(values)
+  await page.goBack()
   await expect.poll(depth).toBe(0)
 })
 
@@ -38,7 +40,7 @@ test('journey and case study layouts fit all eight widths and short landscape', 
     for (const width of [320, 375, 425, 768, 1024, 1280, 1440, 1920]) {
       await page.setViewportSize({ width, height: width === 768 ? 390 : 900 })
       await expect.poll(() => page.evaluate(() => {
-        const items = [...document.querySelectorAll('.journey-milestone, .showcase-card, .case-chapter, .case-header h1')]
+        const items = [...document.querySelectorAll('.journey-milestone, .cm-card, .case-chapter, .case-header h1')]
         return items.length > 0 && document.documentElement.scrollWidth <= innerWidth &&
           items.every((element) => {
             const bounds = element.getBoundingClientRect()
@@ -59,7 +61,7 @@ test('journey progress, project spotlight and reading progress respond to scroll
   const rail = page.locator('.journey-track__rail span')
   await page.locator('.journey-milestone').last().scrollIntoViewIfNeeded()
   await expect.poll(() => progress(rail)).toBeGreaterThan(0)
-  const card = page.locator('#projects .showcase-card').first()
+  const card = page.locator('#projects .cm-card').first()
   await card.hover({ position: { x: 120, y: 60 } })
   await expect.poll(() => card.evaluate((element) => element.style.getPropertyValue('--spotlight-opacity'))).toBe('1')
   await page.mouse.move(0, 0)
@@ -67,7 +69,7 @@ test('journey progress, project spotlight and reading progress respond to scroll
   await card.getByRole('link').click()
   const bar = page.locator('.case-reading-bar span')
   await expect(page.locator('#main-content')).toBeFocused()
-  await page.locator('.case-body').scrollIntoViewIfNeeded()
+  await page.locator('.cm-gallery').scrollIntoViewIfNeeded()
   await expect.poll(() => progress(bar)).toBeGreaterThan(0)
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await expect(page.locator('.case-reading-bar')).toBeHidden()
@@ -84,7 +86,7 @@ test('project arrow responds to pointer motion without shifting its link hitbox'
   await arrow.scrollIntoViewIfNeeded()
   const before = await link.boundingBox()
 
-  await arrow.hover({ position: { x: 1, y: 1 } })
+  await arrow.hover({ position: { x: 12, y: 15 } })
   await expect.poll(() => arrow.evaluate((element) => element.style.getPropertyValue('--magnetic-x'))).not.toBe('')
   expect(await link.boundingBox()).toEqual(before)
 
@@ -120,9 +122,9 @@ test('mobile project controls and editorial case study pass axe', async ({ page 
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/#projects')
   const filters = page.getByRole('group', { name: 'Filter projects by category' })
-  await filters.getByRole('button', { name: 'Meta Ads' }).click()
-  await filters.getByRole('button', { name: 'Webinar' }).click()
-  await expect(filters.getByRole('button', { name: 'Webinar' })).toHaveAttribute('aria-pressed', 'true')
+  await filters.getByRole('button', { name: 'Lead Generation' }).click()
+  await filters.getByRole('button', { name: 'Payment Results' }).click()
+  await expect(filters.getByRole('button', { name: 'Payment Results' })).toHaveAttribute('aria-pressed', 'true')
   await expect(page.locator('#projects article')).toHaveCount(1)
   expect((await new AxeBuilder({ page }).include('#projects').withTags(tags).analyze()).violations).toEqual([])
   await page.goto('/projects/webinar-leads')

@@ -1,7 +1,7 @@
 export const projects = [
   {
     id: 'webinar-leads', slug: 'webinar-leads', title: 'Webinar Lead Generation Campaign',
-    category: 'Meta Ads', date: '6 December 2026', platforms: ['Meta Ads Manager'],
+    category: 'Meta Ads', date: '06 December 2026', platforms: ['Meta Ads Manager'],
     thumbnail: '/images/projects/brand-awareness.svg',
     thumbnailAlt: 'Illustration of a campaign reaching an audience',
     shortDescription: 'A Meta Ads campaign to generate webinar registrations and enquiries.',
@@ -22,7 +22,7 @@ export const projects = [
     featured: true, isDemo: false, metrics: [], screenshots: [],
   },
   {
-    id: 'webinar-november', slug: 'webinar-november', title: 'November Webinar Campaign',
+    id: 'webinar-november', slug: 'webinar-november', title: 'Webinar Payment Campaign', platforms: ['Meta Ads Manager'],
     layout: 'wide', category: 'Webinar', date: '26 November 2026',
     thumbnail: '/images/projects/performance-analytics.svg',
     thumbnailAlt: 'Illustration of campaign measurement paths',

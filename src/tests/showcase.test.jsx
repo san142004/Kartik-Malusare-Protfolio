@@ -3,7 +3,7 @@ import { StrictMode, useRef } from 'react'
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import Experience from '../components/sections/Experience.jsx'
-import Projects from '../components/sections/Projects.jsx'
+import Projects from '../components/sections/FeaturedCampaignWork.jsx'
 import ProjectArtwork from '../components/projects/ProjectArtwork.jsx'
 import ProjectCard from '../components/projects/ProjectCard.jsx'
 import CampaignMetrics from '../components/projects/CampaignMetrics.jsx'
@@ -12,6 +12,7 @@ import RelatedProjects from '../components/projects/RelatedProjects.jsx'
 import ProjectDetails from '../pages/ProjectDetails.jsx'
 import useScrollProgress from '../hooks/useScrollProgress.js'
 import { gsap } from '../utils/gsap.js'
+import { campaigns } from '../data/campaigns.js'
 import { projects } from '../data/projects.js'
 
 afterEach(() => vi.restoreAllMocks())
@@ -35,16 +36,16 @@ it('keeps the career entries in reverse chronological order, with decorative art
 
 it('keeps project numbers and selection stable across filters and handles a removed category', () => {
   const view = (items) => <MemoryRouter><Projects items={items} /></MemoryRouter>
-  const { container, rerender } = render(view(projects))
+  const { container, rerender } = render(view(campaigns))
   expect(container.querySelectorAll('[data-layout="featured"]')).toHaveLength(1)
-  fireEvent.click(screen.getByRole('button', { name: 'Meta Ads' }))
-  fireEvent.click(screen.getByRole('button', { name: 'Webinar' }))
-  expect(screen.getByRole('button', { name: 'Webinar' })).toHaveAttribute('aria-pressed', 'true')
+  fireEvent.click(screen.getByRole('button', { name: 'Lead Generation' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Payment Results' }))
+  expect(screen.getByRole('button', { name: 'Payment Results' })).toHaveAttribute('aria-pressed', 'true')
   const card = within(screen.getByRole('article'))
   expect(card.getByText('02')).toBeVisible()
-  expect(card.getByRole('link', { name: /November Webinar Campaign/ })).toHaveAttribute('href', '/projects/webinar-november')
+  expect(card.getByRole('link', { name: /Webinar Payment Campaign/ })).toHaveAttribute('href', '/campaigns/webinar-payment')
   expect(screen.getByText('1 project shown')).toHaveAttribute('aria-live', 'polite')
-  rerender(view(projects.slice(0, 1)))
+  rerender(view(campaigns.slice(0, 1)))
   expect(screen.getByText('No projects are available for this category.')).toBeVisible()
   expect(screen.queryByRole('article')).toBeNull()
 })

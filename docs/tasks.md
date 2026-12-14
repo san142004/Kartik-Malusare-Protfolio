@@ -2,6 +2,45 @@
 
 ## Current Project Status
 
+### LinkedIn contact update — 15 December 2026
+
+- [x] Added the supplied LinkedIn profile to the contact card and shared footer without tracking parameters. All 19 closing and Phase 5 tests passed. No new pending decisions.
+
+### Phase 8 Azurro’s awareness campaign — 15 December 2026
+
+- [x] ESLint and all 107 unit tests passed. The Pages build generated all three direct route entries. Chromium gallery tests passed on all three routes with browser-only fixtures for zoom, keyboard navigation, simulated swipe and focus return. No separate type-check script is configured.
+
+- [x] Added the emerald campaign card, filter and case study at `/campaigns/azurro-brand-awareness`. Reused the comparison, budget distribution, navigation and lightbox for three campaigns.
+- [x] Used only 20 November – 3 December 2026 in totals. The earlier 27 October – 25 November report overlaps and is shown separately. Combined spend is ₹10,045.17 and impressions are 546,114. Awareness reach is 411,564. Calculated frequency is 1.12 and CPM is ₹2.70.
+- [x] Production build passed. Chromium checks passed for three campaign routes, refreshes, keyboard navigation, chart values and layouts at 375, 768 and 1440 px.
+- [ ] Only the text brief arrived. Both evidence cards are placeholders. Redact IDs, business and account information, browser details and any private information before adding approved copies under `public/images/campaigns/azurro-brand-awareness/`. Register them in the Azurro’s screenshots array in `src/data/campaigns.js` using the types `Campaign Performance Report` and `Earlier Performance Overview`, with src, alt and approved status. The original November webinar verification remains open.
+
+### Phase 8 campaign comparison and evidence update — 15 December 2026
+
+- [x] All 10 targeted Chromium checks passed across runs. Coverage included both CTAs and refreshes, comparison values, mobile axe scans, reduced motion, navigation, console errors, and keyboard and simulated swipe controls with browser-only images. Fixed a moving link target by applying tilt to the result panel. Rebuilt and reran both pointer checks successfully.
+
+- [x] Added blue and violet campaign cards, separate outcome counts, seven KPIs per case study, a five-metric comparison, and a budget donut. Reach is never summed.
+- [x] Removed the homepage evidence block on request and retained five screenshot categories per case study. The fullscreen gallery supports zoom, keyboard controls, previous and next images, and swipe gestures.
+- [x] ESLint passed. All 106 Vitest tests passed. The production build and Pages build passed with both campaign HTML entries. This JavaScript project has no configured type-check command.
+- [ ] Verify the November estimates and CPM. The supplied ₹150.29 is shown with a note because ₹6,090.30 divided by 40,529 impressions times 1,000 rounds to ₹150.27.
+- [ ] Original platform screenshots are pending. The case studies show labeled placeholders. Only add approved, redacted assets to the public folder.
+
+#### Adding campaign evidence
+
+1. Put original screenshots in `public/images/campaigns/webinar-lead-generation/` or `public/images/campaigns/webinar-payment/`. Use unique filenames.
+2. In `src/data/campaigns.js`, add a `screenshots` array after the matching project spread. Give each image a `type` from `screenshotTypes`, a root-relative `src` starting with `/images/campaigns/`, descriptive `alt` text and `approvalStatus: 'approved'`. Multiple images can share a category.
+
+### Phase 8 campaign portfolio update
+
+- [x] All six additional Chromium showcase checks passed across runs. Two needed updated scroll and pointer targets for the new layout. A repeat unit run timed out loading the development preview under concurrent browser load. All 14 component and campaign tests passed on an isolated rerun.
+
+- [x] Replaced the homepage showcase with two campaign cards, outcome filters, animated totals and links to both campaign reports. Retained the original project URLs.
+- [x] Added responsive spend and impression charts, interactive KPI explanations, campaign navigation and an accessible screenshot dialog. Each campaign has its own folder under `public/images/campaigns/`.
+- [x] Production and GitHub Pages builds passed. Both campaign HTML entries were generated for Pages. ESLint and 106 Vitest tests passed. No type-check script is configured.
+- [x] Chromium campaign tests passed at 375, 768 and 1440 px, including keyboard navigation, console checks, reduced motion, mobile axe scans and a separate lightbox test with a browser-only fixture.
+- [ ] Verify November spend, impressions and cost per result against the original report before publication. Combined spend and impression totals include those estimates. Payment events do not confirm purchases or revenue.
+- [ ] Obtain approved, redacted screenshots. Add each image to its campaign folder and reference it in the campaign screenshots array with a matching screenshot type, src, alt and approvalStatus of approved. The site displays placeholders in the meantime.
+
 - Phase 8 content integration is in progress using the owner-supplied PDF. Phase 9 remains on hold. The Phase 7T mobile performance issue remains open.
 - Phase 0 status: Completed
 - Application implementation: Phase 7 complete
@@ -24,6 +63,9 @@
 - Phase 9: ON HOLD
 
 ### About portrait follow-up - 14 December 2026
+
+- [x] Switched About to the supplied formal portrait (1086 × 1448), updated alt text and adjusted the crop to preserve headroom.
+- [x] Production build and all 10 editorial tests passed. Browser crop review remains pending.
 
 - [x] Added the supplied Kartik profile photograph to the About section.
 - [x] Recorded the portrait source, description and intrinsic dimensions in centralized profile data.

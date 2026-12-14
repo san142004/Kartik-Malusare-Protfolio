@@ -5,7 +5,7 @@ import About from '../components/sections/About.jsx'
 import Expertise from '../components/sections/Expertise.jsx'
 import Tools from '../components/sections/Tools.jsx'
 import Experience from '../components/sections/Experience.jsx'
-import Projects from '../components/sections/Projects.jsx'
+import FeaturedCampaignWork from '../components/sections/FeaturedCampaignWork.jsx'
 import Certifications from '../components/sections/Certifications.jsx'
 import Education from '../components/sections/Education.jsx'
 import Contact from '../components/sections/Contact.jsx'
@@ -23,7 +23,7 @@ function Home() {
         <Expertise />
         <Tools />
         <Experience />
-        <Projects />
+        <FeaturedCampaignWork />
         <Certifications />
         <Education />
         <Contact />

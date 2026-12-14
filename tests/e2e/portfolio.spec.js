@@ -39,7 +39,7 @@ test('route entrances settle, skip hash changes, and recover from interrupted na
   await page.locator('#projects').evaluate((section) => section.scrollIntoView({ behavior: 'instant' }))
   const projectLink = page.getByRole('link', { name: 'View Case Study: Webinar Lead Generation Campaign' })
   await projectLink.click()
-  await expect(page).toHaveURL('/projects/webinar-leads')
+  await expect(page).toHaveURL('/campaigns/webinar-lead-generation')
   await expect.poll(() => page.evaluate(() =>
     window.__routeMotionSamples.some((sample) => Number(sample.opacity) < 1 && sample.transform !== 'none'),
   )).toBe(true)
@@ -47,19 +47,19 @@ test('route entrances settle, skip hash changes, and recover from interrupted na
   await expect(shell).toHaveCSS('transform', 'none')
 
   const previousSamples = await page.evaluate(() => window.__routeMotionSamples.length)
-  await page.getByRole('link', { name: 'Back to Projects' }).click()
+  await page.getByRole('link', { name: 'Back to Featured Campaign Work' }).click()
   await expect(page).toHaveURL('/#projects')
   await expect.poll(() => page.evaluate((from) =>
     window.__routeMotionSamples.slice(from).some((sample) => Number(sample.opacity) < 1 && sample.transform !== 'none'),
   previousSamples)).toBe(true)
   await page.locator('#projects').evaluate((section) => section.scrollIntoView({ behavior: 'instant' }))
   await page.getByRole('link', { name: 'View Case Study: Webinar Lead Generation Campaign' }).click()
-  await expect(page).toHaveURL('/projects/webinar-leads')
+  await expect(page).toHaveURL('/campaigns/webinar-lead-generation')
   await expect.poll(() => shell.evaluate((element) => Number(getComputedStyle(element).opacity))).toBe(1)
   await expect(shell).toHaveCSS('transform', 'none')
 
   await page.emulateMedia({ reducedMotion: 'reduce' })
-  await page.getByRole('link', { name: 'Back to Projects' }).click()
+  await page.getByRole('link', { name: 'Back to Featured Campaign Work' }).click()
   await expect(page).toHaveURL('/#projects')
   await expect(shell).toHaveCSS('opacity', '1')
   await expect(shell).toHaveCSS('transform', 'none')

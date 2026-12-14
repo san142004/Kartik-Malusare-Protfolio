@@ -25,7 +25,7 @@ const caseStudySectionIds = ['work']
 function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const location = useLocation()
-  const isCaseStudy = location.pathname.startsWith('/projects/')
+  const isCaseStudy = /^\/(projects|campaigns)\//.test(location.pathname)
   const availableItems = navigation.filter((item) => item.available)
   const activeSection = useActiveSection(
     isCaseStudy ? caseStudySectionIds : homeSectionIds,

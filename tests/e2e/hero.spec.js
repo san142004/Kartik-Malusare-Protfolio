@@ -105,8 +105,8 @@ test('hero controls work in short landscape and the case study opens from Work',
   await page.goto(base)
   await hero.getByRole('link', { name: 'Explore My Work' }).click()
   await expect(page).toHaveURL(/#projects$/)
-  await page.locator('#projects a[href$="/projects/webinar-leads"]').first().click()
-  await expect(page).toHaveURL(/\/projects\/webinar-leads$/)
+  await page.locator('#projects a[href$="/campaigns/webinar-lead-generation"]').first().click()
+  await expect(page).toHaveURL(/\/campaigns\/webinar-lead-generation$/)
 })
 
 test('touch devices animate without pointer lighting and retain usable hero actions', async ({ browser }, testInfo) => {

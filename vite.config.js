@@ -1,4 +1,5 @@
 import { defineConfig } from "vite";
+import { campaigns } from "./src/data/campaigns.js";
 import { projects } from "./src/data/projects.js";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
@@ -62,10 +63,11 @@ function pagesCaseStudyEntries() {
         this.error("Could not generate GitHub Pages case-study entries.");
       }
 
-      for (const { slug } of projects) {
+      const paths = [...projects.map(item => 'projects/' + item.slug), ...campaigns.map(item => item.path.slice(1))]
+      for (const path of paths) {
         this.emitFile({
           type: "asset",
-          fileName: `projects/${slug}/index.html`,
+          fileName: `${path}/index.html`,
           source: html.source,
         });
       }

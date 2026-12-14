@@ -2,7 +2,7 @@ import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import Reveal from '../components/animations/Reveal.jsx'
-import Projects from '../components/sections/Projects.jsx'
+import Projects from '../components/sections/FeaturedCampaignWork.jsx'
 import BackToTop from '../components/ui/BackToTop.jsx'
 import Navbar from '../components/layout/Navbar.jsx'
 import useReducedMotion from '../hooks/useReducedMotion.js'
@@ -39,10 +39,10 @@ describe('Phase 6 interactions', () => {
   it('keeps project filtering responsive through rapid category switching', async () => {
     const user = userEvent.setup()
     render(<MemoryRouter><Projects /></MemoryRouter>)
-    await user.click(screen.getByRole('button', { name: 'Meta Ads' }))
-    expect(screen.getByRole('button', { name: 'Meta Ads' })).toHaveAttribute('aria-pressed', 'true')
-    await user.click(screen.getByRole('button', { name: 'Webinar' }))
-    expect(screen.getByRole('button', { name: 'Webinar' })).toHaveAttribute('aria-pressed', 'true')
+    await user.click(screen.getByRole('button', { name: 'Lead Generation' }))
+    expect(screen.getByRole('button', { name: 'Lead Generation' })).toHaveAttribute('aria-pressed', 'true')
+    await user.click(screen.getByRole('button', { name: 'Payment Results' }))
+    expect(screen.getByRole('button', { name: 'Payment Results' })).toHaveAttribute('aria-pressed', 'true')
     await user.click(screen.getByRole('button', { name: 'All Projects' }))
     expect(screen.getByRole('button', { name: 'All Projects' })).toHaveAttribute('aria-pressed', 'true')
   })

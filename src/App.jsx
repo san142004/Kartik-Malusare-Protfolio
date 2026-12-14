@@ -12,6 +12,7 @@ const isDevelopment = import.meta.env.DEV
 const DesignSystem = isDevelopment
   ? lazy(() => import('./pages/DesignSystem.jsx'))
   : null
+const CampaignCaseStudy = lazy(() => import('./pages/CampaignCaseStudy.jsx'))
 const ProjectDetails = lazy(() => import('./pages/ProjectDetails.jsx'))
 
 function App() {
@@ -77,6 +78,11 @@ function App() {
       <div ref={routeContent} className="route-transition-shell">
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/campaigns/:slug" element={
+            <Suspense fallback={<main className="min-h-screen">Loading campaign...</main>}>
+              <CampaignCaseStudy />
+            </Suspense>
+          } />
           <Route
             path="/projects/:slug"
             element={

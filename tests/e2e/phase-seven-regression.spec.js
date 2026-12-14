@@ -88,7 +88,7 @@ test('mobile menu, certificate preview, filtered projects, and not-found pass ax
   expect(await page.evaluate(() => document.body.style.overflow)).toBe('')
 
   const filters = page.getByRole('group', { name: 'Filter projects by category' })
-  await filters.getByRole('button', { name: 'Webinar' }).click()
+  await filters.getByRole('button', { name: 'Payment Results' }).click()
   await expect(page.locator('#projects article')).toHaveCount(1)
   expect((await new AxeBuilder({ page }).include('#projects').withTags(accessibilityTags).analyze()).violations).toEqual([])
 

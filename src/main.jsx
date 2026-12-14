@@ -9,6 +9,7 @@ import '@fontsource/manrope/latin-700.css'
 import App from './App.jsx'
 import './index.css'
 import './styles/cinematic.css'
+import './styles/campaigns.css'
 import './utils/gsap.js'
 
 ReactDOM.createRoot(document.getElementById('root')).render(

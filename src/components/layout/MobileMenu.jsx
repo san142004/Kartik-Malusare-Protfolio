@@ -165,7 +165,7 @@ function MobileMenu({ items, activeSection, open, onOpenChange }) {
                       to={location.pathname === '/' ? item.href : `/${item.href}`}
                       aria-current={
                         (activeSection === 'tools' && item.id === 'expertise') || activeSection === item.id
-                          ? (location.pathname.startsWith('/projects/') ? 'page' : 'location')
+                          ? (/^\/(projects|campaigns)\//.test(location.pathname) ? 'page' : 'location')
                           : undefined
                       }
                       onClick={closeMenu}
